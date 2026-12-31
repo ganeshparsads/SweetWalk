@@ -1,10 +1,15 @@
-# Sweet Walk
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/art/logo/name-dark.svg">
+    <img src="docs/art/logo/name.svg" width="320" alt="Sweet Walk">
+  </picture>
+</h1>
 
 **Other apps count your steps. Sweet Walk gives you a reason to take them.**
 
 Sweet Walk is an app for iPhone and iPad that swaps a habit for a walk to something you actually want.
 
-[![Watch the demo: the app suggests a new bakery 12 minutes away](docs/media/demo.jpg)](https://www.youtube.com/watch?v=Xcm0CnquWkU)
+[![Watch the demo: walk to dumplings instead of ordering in](docs/media/demo.jpg)](https://www.youtube.com/watch?v=Xcm0CnquWkU)
 
 [Watch the demo](https://www.youtube.com/watch?v=Xcm0CnquWkU) · [Website](https://sweetwalk.app) · [Try to trick our AI](https://sweetwalk.app/try)
 
