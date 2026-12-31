@@ -1,4 +1,9 @@
-# Sweet Walk
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/art/logo/name-dark.svg">
+    <img src="docs/art/logo/name.svg" width="320" alt="Sweet Walk">
+  </picture>
+</h1>
 
 **Other apps count your steps. Sweet Walk gives you a reason to take them.**
 
