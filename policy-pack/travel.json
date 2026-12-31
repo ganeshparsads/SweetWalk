@@ -1,0 +1,8 @@
+{
+  "with": ["yes", "place", "price", "week", "own", "go", "cancel", "hold", "pages", "private"], "without": ["ask"],
+  "order": "tickets.buy", "check": "fares.check", "yes": "traveler.approve", "go": "manager.release", "cancel": "tickets.refund", "hold": "seats.hold", "release": "seats.release", "read": "web.read",
+  "id": "trip_ref", "amount": "fare_cents", "who": "traveler", "code": "fare_code", "ok": "fare_still_there", "go-code": "release_code",
+  "place": "carrier", "agreed": "approved_carrier", "by": "acted_by", "person": "traveler", "own": "travel_budget",
+  "each": "400", "day": "1000", "week": "2000", "everyone": "20000", "choices": ["500", "1000"], "reads": "10",
+  "things": ["a train ticket", "a seat by the window", "an upgrade"], "places": ["rail.example", "coach.example", "ferry.example"]
+}

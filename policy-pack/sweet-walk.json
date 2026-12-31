@@ -1,0 +1,8 @@
+{
+  "with": "all", "without": ["day", "ask"],
+  "order": "detour.order.place", "check": "detour.weather.check", "yes": "detour.yes.give", "permit": "detour.permit.check", "go": "detour.walk.start", "cancel": "detour.order.cancel", "hold": "detour.booking.hold", "release": "detour.booking.cancel", "read": "detour.page.read", "many": "detour.cards.read",
+  "id": "trip_id", "amount": "cents", "who": "purse", "code": "clearance_code", "ok": "weather_ok", "go-code": "walk_code",
+  "place": "shop", "agreed": "sign_shop", "list": "on_sign", "count": "on_sign_count", "person": "phone",
+  "each": "25", "week": "200", "tell": "50", "everyone": "1000", "choices": ["5", "10", "15", "20", "25", "30", "35", "40", "45", "50", "60", "70", "80", "90", "100", "110", "120", "130", "140", "150", "160", "170", "180", "190"], "reads": "6",
+  "things": ["dumplings", "jasmine tea", "a candle"], "places": ["luckyfold.example", "cornermarket.example", "crumbandsons.example"]
+}

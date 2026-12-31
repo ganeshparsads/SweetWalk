@@ -1,0 +1,5 @@
+/* The questions iOS asks for us. These have to match project.yml. */
+"NSLocationWhenInUseUsageDescription" = "Sweet Walk finds things near you. Only Apple Maps gets your exact location. The forecast and the rest get a rough area.";
+"NSCalendarsFullAccessUsageDescription" = "So it finds the gap for a walk, and the one you pick keeps its place in your day. It only sees when you're busy, never what with.";
+"NSHealthShareUsageDescription" = "To show you the steps and calories from walks you take with Sweet Walk, if you turn that on, and to put what was measured on a walk into Health with it. Nobody else sees them unless you share them.";
+"NSHealthUpdateUsageDescription" = "So a walk you've finished is in Health, and other apps can count it. The steps, distance and calories measured on the way go in with it.";

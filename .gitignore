@@ -1,62 +1,62 @@
-# Xcode
-#
-# gitignore contributors: remember to update Global/Xcode.gitignore, Objective-C.gitignore & Swift.gitignore
+# Dependencies and builds
+node_modules
+build/
+dist/
+coverage/
+__pycache__/
+*.tsbuildinfo
 
-## User settings
+# Secrets and what only this computer has
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+.runtime
+**/.swytchcode/tooling.json.lock
+**/.swytchcode/workspace.json
+mail/.swytchcode/**/*.lock
+
+# Cloudflare
+.wrangler/
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+
+# Editors and macOS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
+
+# Xcode and Swift
+DerivedData/
 xcuserdata/
-
-## Obj-C/Swift specific
-*.hmap
-
-## App packaging
-*.ipa
-*.dSYM.zip
-*.dSYM
-
-## Playgrounds
-timeline.xctimeline
-playground.xcworkspace
-
-# Swift Package Manager
-#
-# Add this line if you want to avoid checking in source code from Swift Package Manager dependencies.
-# Packages/
-# Package.pins
-# Package.resolved
-# *.xcodeproj
-#
-# Xcode automatically generates this directory with a .xcworkspacedata file and xcuserdata
-# hence it is not needed unless you have added a package configuration file to your project
-# .swiftpm
-
 .build/
+.swiftpm/
+*.xcresult
+ios/Local.xcconfig
+# Apple builds the app's project from the repo. Only what XcodeGen makes is kept, and nothing that Xcode adds.
+*.xcodeproj/
+!ios/SweetWalk.xcodeproj/
+ios/SweetWalk.xcodeproj/**
+!ios/SweetWalk.xcodeproj/**/
+!ios/SweetWalk.xcodeproj/project.pbxproj
+!ios/SweetWalk.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+!ios/SweetWalk.xcodeproj/xcshareddata/xcschemes/SweetWalk.xcscheme
+!ios/SweetWalk.xcodeproj/xcshareddata/xcschemes/Released.xcscheme
 
-# CocoaPods
-#
-# We recommend against adding the Pods directory to your .gitignore. However
-# you should judge for yourself, the pros and cons are mentioned at:
-# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
-#
-# Pods/
-#
-# Add this line if you want to avoid checking in source code from the Xcode workspace
-# *.xcworkspace
-
-# Carthage
-#
-# Add this line if you want to avoid checking in source code from Carthage dependencies.
-# Carthage/Checkouts
-
-Carthage/Build/
-
-# fastlane
-#
-# It is recommended to not store the screenshots in the git repo.
-# Instead, use fastlane to re-generate the screenshots whenever they are needed.
-# For more information about the recommended setup visit:
-# https://docs.fastlane.tools/best-practices/source-control/#source-control
-
-fastlane/report.xml
-fastlane/Preview.html
-fastlane/screenshots/**/*.png
-fastlane/test_output
+# Apple's keys, and what's signed with them, never belong here
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.xcarchive/
+*.ipa
+ExportOptions*.plist

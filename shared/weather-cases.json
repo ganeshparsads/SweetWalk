@@ -1,0 +1,366 @@
+{
+ "note": "Read by the server's tests and the phone's tests, so the two can't disagree about when it's safe to walk.",
+ "elsewhere": {
+  "note": "Alerts of the National Weather Service that are for boats, swimmers, crops and campfires, and say nothing about a walk down the street. Its full list is at https://api.weather.gov/alerts/types. Anything that isn't here counts.",
+  "events": [
+   "Small Craft Advisory",
+   "Gale Warning",
+   "Gale Watch",
+   "Storm Warning",
+   "Storm Watch",
+   "Hurricane Force Wind Warning",
+   "Hurricane Force Wind Watch",
+   "Hazardous Seas Warning",
+   "Hazardous Seas Watch",
+   "Heavy Freezing Spray Warning",
+   "Heavy Freezing Spray Watch",
+   "Freezing Spray Advisory",
+   "Special Marine Warning",
+   "Marine Weather Statement",
+   "Low Water Advisory",
+   "Brisk Wind Advisory",
+   "Lake Wind Advisory",
+   "Rip Current Statement",
+   "Beach Hazards Statement",
+   "Freeze Warning",
+   "Freeze Watch",
+   "Frost Advisory",
+   "Fire Weather Watch",
+   "Red Flag Warning"
+  ]
+ },
+ "cases": [
+  {
+   "name": "a clear evening",
+   "walk": true,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "exactly at the cold limit",
+   "walk": true,
+   "conditions": {
+    "alerts": [],
+    "tempF": 20,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "just past the cold limit",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": 19,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "exactly at the hot limit",
+   "walk": true,
+   "conditions": {
+    "alerts": [],
+    "tempF": 95,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "just past the hot limit",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": 96,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "exactly at the wind limit",
+   "walk": true,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": 25,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "just past the wind limit",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": 26,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "exactly at the rain limit",
+   "walk": true,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 50
+   }
+  },
+  {
+   "name": "just past the rain limit",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 51
+   }
+  },
+  {
+   "name": "a minor alert",
+   "walk": true,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Special Weather Statement",
+      "severity": "Minor"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a moderate alert",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Wind Advisory",
+      "severity": "Moderate"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a severe alert",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Severe Thunderstorm Warning",
+      "severity": "Severe"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "an extreme alert",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Tornado Warning",
+      "severity": "Extreme"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "an alert of unknown severity",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Test",
+      "severity": "Unknown"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "an alert with no severity",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Test"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a minor alert beside a severe one",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Special Weather Statement",
+      "severity": "Minor"
+     },
+     {
+      "event": "Flood Watch",
+      "severity": "Severe"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "no temperature",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": null,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "no wind reading",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": null,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "no rain reading",
+   "walk": false,
+   "conditions": {
+    "alerts": [],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": null
+   }
+  },
+  {
+   "name": "no alert list",
+   "walk": false,
+   "conditions": {
+    "alerts": null,
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a warm day with rip currents",
+   "walk": true,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Rip Current Statement",
+      "severity": "Moderate"
+     }
+    ],
+    "tempF": 79,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a freeze warning, which is for crops",
+   "walk": true,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Freeze Warning",
+      "severity": "Severe"
+     }
+    ],
+    "tempF": 30,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a freeze warning when it's also too cold to walk",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Freeze Warning",
+      "severity": "Severe"
+     }
+    ],
+    "tempF": 12,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "a gale out at sea beside a winter storm in the streets",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Gale Warning",
+      "severity": "Moderate"
+     },
+     {
+      "event": "Winter Storm Warning",
+      "severity": "Severe"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "high surf, which can take somebody off a sea wall",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "High Surf Warning",
+      "severity": "Moderate"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  },
+  {
+   "name": "an alert nobody has heard of, however like one of those",
+   "walk": false,
+   "conditions": {
+    "alerts": [
+     {
+      "event": "Rip Current Warning",
+      "severity": "Severe"
+     }
+    ],
+    "tempF": 43,
+    "windMph": 5,
+    "precipPct": 0
+   }
+  }
+ ]
+}

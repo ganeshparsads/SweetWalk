@@ -1,0 +1,8 @@
+{
+  "with": ["yes", "list", "price", "once", "week"],
+  "order": "payments.charge", "check": "stock.check", "yes": "customer.confirm",
+  "id": "cart", "amount": "amount", "who": "customer", "code": "stock_token", "ok": "in_stock",
+  "yes-id": "confirmation", "place": "store", "list": "cart_items", "count": "cart_count", "person": "customer-app",
+  "each": "100", "day": "200", "ask": "40", "week": "400", "everyone": "5000",
+  "things": ["a blue mug", "a teapot", "a gift card"], "places": ["main-street", "harbor", "airport"]
+}

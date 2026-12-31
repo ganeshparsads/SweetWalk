@@ -1,0 +1,3 @@
+// What the market and the runner have in their hands of the order book: ten questions, and no way to ask an eleventh. The book itself is somewhere else (server/desk.mjs), at Cloudflare outside the container.
+/** `ask` takes the question's name and what's asked as text, and brings back the answer. Without one, whoever asked hears that nobody answered, and nothing is bought. */
+export const linked = ask => Object.fromEntries(['open', 'settle', 'about', 'permit', 'price', 'note', 'spent', 'ring', 'call', 'hang'].map(way => [way, async asked => { const r = await ask(way, JSON.stringify(asked)); if (!r) throw new Error("The order book doesn't answer"); return r; }]));

@@ -1,0 +1,16 @@
+{
+  "methods": [
+    { "canonical_id": "detour.weather.check", "summary": "Check the weather for a trip and issue a code if it is safe to walk" },
+    { "canonical_id": "detour.page.read", "summary": "Read one page of a place's own website" },
+    { "canonical_id": "detour.walk.start", "summary": "Say that the person has set off, and issue a code for it" },
+    { "canonical_id": "detour.order.place", "summary": "Order what the person said yes to from the place on the sign" },
+    { "canonical_id": "detour.order.cancel", "summary": "Call off an order" },
+    { "canonical_id": "detour.yes.give", "summary": "Write down what the person said yes to, on their phone" },
+    { "canonical_id": "detour.permit.check", "summary": "Ask whether an order may go out by itself, under a yes the person gave in advance" },
+    { "canonical_id": "detour.booking.hold", "summary": "Hold a table or a spot that costs nothing" },
+    { "canonical_id": "detour.booking.cancel", "summary": "Give a table or a spot back" },
+    { "canonical_id": "detour.cards.read", "summary": "Read what up to eight places say on their own websites about when they're open, what they sell and what's on" },
+    { "canonical_id": "detour.call.place", "summary": "Have the place on the sign phoned to order what the person said yes to, and pay there" },
+    { "canonical_id": "detour.call.end", "summary": "Hang up a call that is under way" }
+  ]
+}

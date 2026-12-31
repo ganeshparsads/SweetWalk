@@ -1,0 +1,8 @@
+{
+  "with": ["yes", "place", "price", "once", "week", "private"], "without": ["ask"],
+  "order": "refunds.send", "check": "cases.open", "yes": "customer.agree", "also": ["cases.reply"], "hide": ["cases.open"],
+  "id": "case_id", "amount": "refund_cents", "who": "customer_id", "code": "case_code", "ok": "still_refundable",
+  "place": "pays_to", "agreed": "paid_from", "items": "refunded_lines", "person": "customer",
+  "each": "50", "day": "75", "week": "150", "everyone": "1000",
+  "things": ["the broken lamp", "its shade", "store credit"], "places": ["card-on-the-order", "another-card", "a-bank-account"]
+}
