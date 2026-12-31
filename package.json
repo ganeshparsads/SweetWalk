@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "devDependencies": {
-    "swytchcode": "2.28.5"
+    "swytchcode": "2.29.2"
   },
   "scripts": {
     "prestart": "node ready.mjs",
