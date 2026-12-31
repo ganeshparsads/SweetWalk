@@ -9,7 +9,7 @@
 
 Sweet Walk is an app for iPhone and iPad that swaps a habit for a walk to something you actually want.
 
-[![Watch the demo: walk to dumplings instead of ordering in](docs/media/demo.jpg)](https://www.youtube.com/watch?v=Xcm0CnquWkU)
+[![Watch the demo: walk to dumplings instead of ordering in](docs/media/watch-the-demo.jpg)](https://www.youtube.com/watch?v=Xcm0CnquWkU)
 
 [Watch the demo](https://www.youtube.com/watch?v=Xcm0CnquWkU) · [Website](https://sweetwalk.app) · [Try to trick our AI](https://sweetwalk.app/try)
 
@@ -25,7 +25,7 @@ Tell it what would get you out the door, such as dumplings, a friend or a pond y
 
 | Pick a trade | Get a suggestion | Go | Arrive |
 | --- | --- | --- | --- |
-| ![Dumplings instead of ordering in, painted across the board](docs/screens/3-instead.jpg) | ![Dumplings, 14 minutes away, with a button that says when to go](docs/screens/4-suggestion.jpg) | ![The walk: a mark for every minute, and nothing else to look at](docs/screens/12-walking.jpg) | ![SWEET! with rays flying out behind it](docs/screens/24a-there.jpg) |
+| ![Dumplings instead of ordering in, painted across the board](docs/screens/3-instead.jpg) | ![Dumplings, a 14 minute walk away, with a button that says let's go](docs/screens/4-suggestion.jpg) | ![The walk: phone away, eyes up, and the order is ready at 11:21](docs/screens/24-ready.jpg) | ![There: say D42 at the counter and the dumplings are yours](docs/screens/24a-there.jpg) |
 
 ## What it does
 
