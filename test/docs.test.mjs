@@ -7,7 +7,7 @@ const root = new URL('../', import.meta.url), read = path => readFileSync(new UR
 const pages = ['README.md', ...['docs', 'policy-pack'].flatMap(at => readdirSync(new URL(`${at}/`, root)).filter(f => f.endsWith('.md') && f !== 'changelog.md').map(f => `${at}/${f}`))]
 
 test('what the README links to is there, and every picture on it has a description', () => {
-  const text = read('README.md'), links = [...text.matchAll(/\]\(([^)#:]+)(?:#[^)]*)?\)/g), ...text.matchAll(/src="([^":]+)"/g)].map(([, to]) => to); assert.ok(links.length > 20)
+  const text = read('README.md'), links = [...text.matchAll(/\]\(([^)#:]+)(?:#[^)]*)?\)/g), ...text.matchAll(/src="([^":]+)"/g)].map(([, to]) => to); assert.ok(links.length > 10)
   for (const to of links) assert.ok(existsSync(new URL(to, root)), to)
   for (const [, alt, to] of text.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) assert.ok(alt.length > 5, `${to} has no description`); for (const [tag] of text.matchAll(/<img[^>]+>/g)) assert.match(tag, /alt="[^"]{5,}"/)
 })

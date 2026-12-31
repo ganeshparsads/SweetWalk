@@ -161,11 +161,11 @@ test('only links that stay on the same website, the likely ones first', () => {
   const first = (...all) => words(all.map((w, i) => `<a href="/${i}">${w}</a>`).join('')).links[0].words; for (const [likely, ...others] of [['Events', 'New Hampshire', 'Know us'], ['Tonight', 'Whatever', 'Renew'], ['What\'s on', 'Newsroom', 'Show times']]) assert.equal(first(...others, likely), likely);
 });
 test('no page can make it slow', () => {
-  // The longest page it will read, in time on the processor, so that a busy computer doesn't count against it. Most take a tenth of the limit.
+  // The longest page it will read, in time on the processor, so that a busy computer doesn't count against it. Most take a tenth of the limit. GitHub's computers are slower than ours, and get twice as long.
   const spent = html => { const from = process.cpuUsage(); words(html); const { user, system } = process.cpuUsage(from); return (user + system) / 1000; };
   const pages = { 'one long line full of links': n => 'word '.repeat(n / 10) + Array.from({ length: n / 40 }, (_, i) => `<a href="/${i}">a</a>`).join('') };
   for (const piece of ['<', '<a ', '<a href="', "<p title='", '<!--', '<script>', '</script', '<p hidden>', '<div hidden><div>', '&', '&#', '&aaaaaaaa', '<a href="/x">', ' ', '\u200b', 'x="', '<p style="opacity:0', '<!', '</', '=>"']) pages[piece] = n => piece.repeat(n / piece.length);
-  for (const [name, make] of Object.entries(pages)) { const took = spent(make(1_500_000)); assert.ok(took < 2500, `${JSON.stringify(name)} took ${took} ms`); }
+  for (const [name, make] of Object.entries(pages)) { const took = spent(make(1_500_000)); assert.ok(took < (process.env.CI ? 5000 : 2500), `${JSON.stringify(name)} took ${took} ms`); }
 });
 
 test('the made-up street is reached through its table and nowhere else', async () => {

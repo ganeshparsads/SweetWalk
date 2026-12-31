@@ -2602,7 +2602,7 @@ const BREAKS = [
   node('a link: a present, a job or a newsletter isn\'t dinner', 'agent/links.mjs', 'NOT.test(words) || NOT_SAID.test(words) || ', '', 'links'),
   node('a link: the runner never reads where one leads', 'server/visible.mjs', 'if (link.stays && words', 'if (words', 'links'),
   node('a link: one with something hidden in it leads nowhere', 'agent/runner.mjs', '(r.data.ways ?? []).filter(l => !l.url.includes(HIDDEN))', '(r.data.ways ?? [])', 'links'),
-  node('documents: where our server is stays out of the first page', 'README.md', '## Try it yourself\n', '## Try it yourself\n\nIt runs at https://detour.somebody.workers.dev.\n', 'docs'),
+  node('documents: where our server is stays out of the first page', 'README.md', '## Demo\n', '## Demo\n\nIt runs at https://detour.somebody.workers.dev.\n', 'docs'),
   // The till: an order at a shop that sells through Square, paid by the person themselves on Square's own page.
   node("till: the container isn't told the shop's key", 'edge/inside.mjs', 'env: { RUNNER_KEY, SWYTCHCODE_TOKEN } }', 'env: { RUNNER_KEY, SWYTCHCODE_TOKEN, SQUARE_TEST_KEY: this.#env.SQUARE_TEST_KEY } }', 'paid'),
   node("till: nor is its code in the image", 'agent/shapes.mjs', "import { LETTER, LONGEST } from '../server/yes.mjs';", "import { LETTER, LONGEST } from '../server/yes.mjs';\nimport '../server/till.mjs';", 'image'),
@@ -3907,7 +3907,7 @@ const BREAKS = [
   node("alerts: emails aren't on before one got out of the server", 'gate/connect.mjs', "if (!run(process.execPath, ['--no-warnings', `${ROOT}edge/cloud.mjs`, '--alert']))", 'if (false)', 'connect', 'first thing that is missing'),
   node('alerts: whoever signs in is asked for, and not the key of the runner', 'gate/rules.mjs', 'const { SWYTCHCODE_TOKEN, ...signedIn } = QUIET;', 'const { SWYTCHCODE_TOKEN } = QUIET, signedIn = QUIET;', 'connect', 'none of it knows the key'),
   node("alerts: the page shows the email as it is", 'gate/report.mjs', "'All of these were stopped. Nothing was bought because of them.'", "'These were all stopped. Nothing was bought because of them.'", 'connect', 'that same email'),
-  node('readme: no server but the one for everybody stands in it', 'README.md', 'at [sweetwalk.app/try](https://sweetwalk.app/try) you write', 'at [sweetwalk.app/try](https://old.sweetwalk.app/try) you write', 'docs', 'the one that is for everybody'),
+  node('readme: no server but the one for everybody stands in it', 'README.md', '[Website](https://sweetwalk.app)', '[Website](https://old.sweetwalk.app)', 'docs', 'the one that is for everybody'),
   node('start: with nobody signed in nothing goes out through Swytchcode', 'dev.mjs', 'alone = !all.offline && out();', 'alone = false;', 'ready', 'nobody signed in'),
   node("pack: the steps on the page work in somebody's empty project", 'policy-pack/README.md', 'npx swy init --non-interactive --mode sandbox --editor none\n', '', 'pack', 'tells somebody to type'),
   node('attacks: the table says the whole name of the rule', 'attacks/run.mjs', "/^[rm]\\d/.test(rule) ? `${rule}: `", "/^[rm]\\d/.test(rule) ? `${rule.split('-')[0]}: `", 'against', 'a good one'),

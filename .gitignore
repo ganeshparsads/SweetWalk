@@ -1,10 +1,48 @@
+# Dependencies and builds
 node_modules
-.DS_Store
+build/
+dist/
+coverage/
+__pycache__/
+*.tsbuildinfo
+
+# Secrets and what only this computer has
 .env
 .env.*
 !.env.example
-*.xcodeproj/
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+.runtime
+**/.swytchcode/tooling.json.lock
+**/.swytchcode/workspace.json
+mail/.swytchcode/**/*.lock
+
+# Cloudflare
+.wrangler/
+
+# Logs and temporary files
+*.log
+*.tmp
+.cache/
+
+# Editors and macOS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
+
+# Xcode and Swift
+DerivedData/
+xcuserdata/
+.build/
+.swiftpm/
+*.xcresult
+ios/Local.xcconfig
 # Apple builds the app's project from the repo. Only what XcodeGen makes is kept, and nothing that Xcode adds.
+*.xcodeproj/
 !ios/Detour.xcodeproj/
 ios/Detour.xcodeproj/**
 !ios/Detour.xcodeproj/**/
@@ -12,18 +50,8 @@ ios/Detour.xcodeproj/**
 !ios/Detour.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 !ios/Detour.xcodeproj/xcshareddata/xcschemes/Detour.xcscheme
 !ios/Detour.xcodeproj/xcshareddata/xcschemes/Released.xcscheme
-DerivedData/
-build/
-xcuserdata/
-*.log
-.runtime
-**/.swytchcode/tooling.json.lock
-**/.swytchcode/workspace.json
-ios/Local.xcconfig
-.build/
-.swiftpm/
-__pycache__/
-# Apple's keys, and what's signed with them, never belong here.
+
+# Apple's keys, and what's signed with them, never belong here
 *.p8
 *.p12
 *.cer
@@ -32,4 +60,3 @@ __pycache__/
 *.xcarchive/
 *.ipa
 ExportOptions*.plist
-mail/.swytchcode/**/*.lock
