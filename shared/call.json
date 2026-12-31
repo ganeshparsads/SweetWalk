@@ -1,0 +1,296 @@
+{
+ "about": "A yes to have a place phoned, signed on the phone it was given on. `say` is exactly the text that was signed: whom it's for, which number was on the board, what is ordered, the most it may cost, and when they'll be there. It's JSON written the one way there is, as in yes.json, and it's never a yes to an order. It counts for `lasts` seconds and once, and may be `early` seconds ahead of the other clock. The key is the one made from the words in `from`. It has never been on a phone.",
+ "from": "sweet walk, an example and nothing else",
+ "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+ "purse": "BFA5D253-BE58-E454-F590-ED9CCA1BD42E",
+ "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11",
+ "shop": "luckyfold.example",
+ "now": "2026-12-23T20:10:00Z",
+ "lasts": 600,
+ "early": 120,
+ "good": [
+  {
+   "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+   "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+   "sig": "6rdXTW_47H4HnUv1LLaPYwHd6Wr8twDvJB2vuiqV1OUxSaY9knMtZ0Eej2Y7atmnh_OMEa-sCLgYN6aSso9dZw"
+  },
+  {
+   "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":2500,\"items\":[\"dumplings\",\"dumplings\",\"jasmine tea\"],\"name\":\"José\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"E4A7B2C8-60D1-4935-8F1B-7A6C5D4E3F20\"}",
+   "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+   "sig": "u9rcuhMeMyuK27f6T7XmHA4RxRnECh4PNEK8rqF9rZgXJl325aw06cFtYGauAYYOEWqgkLrRsweBUgt2mdy2DQ"
+  },
+  {
+   "say": "{\"at\":\"2026-12-23T20:00:00Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"D'Arcy\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"5C2D9F40-1B6A-4E83-B7D4-92A1C3E5F607\"}",
+   "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+   "sig": "RT_oNT_pPKzf8kFAmY5kbvraueKmin-9RmGMovJO2Frku9hDzdxj582HyzN5OF0CSf0HohkZKTweIBrIxVi_yA"
+  },
+  {
+   "say": "{\"at\":\"2026-12-23T20:12:00Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Anne-Marie\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T23:12:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"91D0A3B4-5E6F-4A7B-8C9D-0E1F2A3B4C5D\"}",
+   "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+   "sig": "xTqZacAAeH43k_uNA1hm3UXRdfNQ2e_nyHh_vKYhinS6ShPaorLAGoaKZ9COQDVwfzw0ngCn1Y63vn7gQw1EJg"
+  },
+  {
+   "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":1200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"told\":6200,\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"C7F1A2D3-4B5E-4C6F-9A8B-1D2E3F405162\"}",
+   "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+   "sig": "a8BQNNjnZnbvxbrxZQP0PdOwOZcMfTCxfXvS6iOI55mCgg-GXPLE0XDslkQnRHxNHmCzBZzgrOD6TIywv1zX6Q"
+  }
+ ],
+ "refused": [
+  {
+   "why": "one cent more than what was signed",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":201,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "6rdXTW_47H4HnUv1LLaPYwHd6Wr8twDvJB2vuiqV1OUxSaY9knMtZ0Eej2Y7atmnh_OMEa-sCLgYN6aSso9dZw"
+   }
+  },
+  {
+   "why": "another number than what was signed",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550199\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "6rdXTW_47H4HnUv1LLaPYwHd6Wr8twDvJB2vuiqV1OUxSaY9knMtZ0Eej2Y7atmnh_OMEa-sCLgYN6aSso9dZw"
+   }
+  },
+  {
+   "why": "another name than what was signed",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Max\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "6rdXTW_47H4HnUv1LLaPYwHd6Wr8twDvJB2vuiqV1OUxSaY9knMtZ0Eej2Y7atmnh_OMEa-sCLgYN6aSso9dZw"
+   }
+  },
+  {
+   "why": "signed by another phone",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BOeoMlQvkUXpTPFrHlima8fXNOkDHx6hu3_-Thwj5BPD4f8ECnEI5m-8FdhCpOB0XwDggiwwIQ_X5xryi1JYl7E",
+    "sig": "yut4UjcgqcgeBp4u8uvWqOGGeBOiEoNDwaWrDk8zZ6QfBvenHCVe0ZXkj38jxnEqDCvZi_SHH1sCHLmQvPqsTg"
+   }
+  },
+  {
+   "why": "somebody else's trip",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"7A2B3C4D-5E6F-4A1B-8C9D-0E1F2A3B4C5D\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "2wP_f8PSzOBKyihQqM5vdym1Ur0WZ8zg7DwBb4TiheEvwoVKUsdOqZZrL1na9WDGv9_GkLwjIFSGKqDaROCIcQ"
+   }
+  },
+  {
+   "why": "another shop",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"cornermarket.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "FuXE06ZVe38IMf5oovf6RLk2p3WRVlkuwA1PZni-7ifhZFdmXAweQMg-VWLGA5i5INDBjNfyPjmPqmBXfoGb3A"
+   }
+  },
+  {
+   "why": "from eleven minutes ago",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T19:59:00Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "0ko6sYioUzvRFSjUieL45Tu3Qnbh3sFXXl0v4vnX7VSlf-hOTLCD6uYYjzmczXu6BPtIDkizf6xoptVTrhZU3A"
+   }
+  },
+  {
+   "why": "from more than two minutes ahead",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:12:01Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "10SrxLorKcgoqOf4kZZk9iHzDNnp2eHbPrwx_YRb2ZL3R11hZjZllok6XudATRx2xpDIH1Xm-iPzaB2sq7pgaA"
+   }
+  },
+  {
+   "why": "to an order",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"order\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "1mgyx-ue9iMZ7MTFA_0WPTElzQhMHsNkskMro4IB3zS94OhPE1xEU1-x53ePWQCaFDYy8phP1JGg8JWm6HvY8A"
+   }
+  },
+  {
+   "why": "to a table",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"table\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "6iHXqMi_jyfeXqExj-6Fyg8bqYyVZdtmEJE0FKJd3ctgcDWI1SFpBy3Yg9qYNKB1bgSQEN_OmY4fgLmXE7kRvQ"
+   }
+  },
+  {
+   "why": "to a call about something else",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"call\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "1BVmUWDqS-WIULikBDozOAP1Oh0d7puPJiGOpTEr433WQtD3zmax6gPy_PRnTvZ3OQ8FaXtz7ls7jJBraPADDQ"
+   }
+  },
+  {
+   "why": "with a sum for the week that is no sum",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"told\":\"6200\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "o1RlJFIT8HHlw-7EdStTe2ZnTprUi6-VuKf2yPVYDtDVX9beOCMFjGdx3XJaC2AWVKU_gbnEXM-1MqGR-Fz5CQ"
+   }
+  },
+  {
+   "why": "without a name",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "AA4qvrHJAfYkYR8yFUHoUZk4oZjqpto1ekcto8dcYZ4ZgL4HrPOp-3ly0tinMW9X6aYefZPOGV9lM3ee_8jcpQ"
+   }
+  },
+  {
+   "why": "with an empty name",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "gB3mtGjNw60v3ifjlU6dDQKCe18IeI93Tbvmstecz3URmwkHAZJKoEifCm2qN9CWmCwkDKJBFtHCmX9gwpV5aA"
+   }
+  },
+  {
+   "why": "with two words for a name",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam Smith\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "8KzYRriMouzW5fn9VmHQmRH3Ep9TNEUH2KbJOKT0kPnSnrEmTyauMsfJq2mirAnTjFzuNCCPJhOD1K8IMDwLVQ"
+   }
+  },
+  {
+   "why": "with a number in the name",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam9\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "1npv5MV8ifHLQzY8s2FgtthUWUGyrJNWGoRZ_i2MHcUeUFjeDMpjM9KncoqHxNZs3Yu9T6ghS8wfsfchkTdwlw"
+   }
+  },
+  {
+   "why": "with a name of 21 letters",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"SSSSSSSSSSSSSSSSSSSSS\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "3YSJVZhGmHDO1KbusYgSxDJqJ2DwiD4gJNAeCYBci22P0GmPusi8f66jq5pblPqq9mv_lLfiXnDKlFKoLRH0pw"
+   }
+  },
+  {
+   "why": "a number without its country",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"5035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "H2RUyAqEph3IVPuPk20odNhbo9S2fh732awcTaQLCVNLaf2X-7CRul-k7YL3IC4AqscvagFlvDe_PT28Oe3QhA"
+   }
+  },
+  {
+   "why": "a number with something more to dial",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142,1\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "5_x1VSOEi5wV7p_7r1AOhlsI8AehobWgz6ATULV1GBCZlFVPFni4gF0QXzS5gPZYnDCnp70ASkrH_altlBDNeg"
+   }
+  },
+  {
+   "why": "for more than $25",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":2501,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "2vIUlKMiWgXKfKIx9izoNhdMBvdNw4W_-xyqe3rWH7xJQUCEVPr4WvN9aKZnXM6MgJTAVwGKKsm2HO4UOdGLWw"
+   }
+  },
+  {
+   "why": "for nothing",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":0,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "B3rUkW07XqqYrqEKFSO96BMHCJcnDB1NiB_WAi5lB8rr7RsyO-wOS5FwCPIUhU3j_ZJBGd1D3GLSWsUeE_idxw"
+   }
+  },
+  {
+   "why": "for nothing to eat",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "jv5Dla6U4mogzqLqEAgdPUY4v3xohQt5H4dWTFNClVMu61Fx4kVJV7aeGhUdS_FaKfrmbmOSij2WvWN2trWm3Q"
+   }
+  },
+  {
+   "why": "with a line break in what is ordered",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a cookie\\nand a cake\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "B8vaSwL0Lw4LE4hB0i_K_A-WqP-K-Qs5h5RRFyWt3ioLLOlOLfZ3o1tQTdmIOg7jAfgNt23jq_RgoFhGRfqcyA"
+   }
+  },
+  {
+   "why": "there before they said yes",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:09:57Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "PawylOo09WhKAUECoV5GXmUQ2oLanxUqWhx873kKGyd502UAaQOXmyLqfZqefdLK6ElmGREwKNcvJJeK45T-8w"
+   }
+  },
+  {
+   "why": "there in more than three hours",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T23:09:59Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "00sGxndsyOG17zgYf8BMx7tSeqRYlXmfltFIPFH2kL2ii0SI6dV5q0zc2wN7Kow8Jl1fgTRgCg441aL1CE0qxw"
+   }
+  },
+  {
+   "why": "signed under a yes in advance",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"under\":\"A7C3E1D9-5B2F-4A68-9D04-1E8F6B7C2A35\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "sdDzQd5jm-1i_mPcarL9Q0VzhChCJhviB5bTLc4GH1A6fTnCYcH4B27kDxnpP-bhXkQYyZCCeWDju3L20qFEoQ"
+   }
+  },
+  {
+   "why": "with something extra in it",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"note\":\"and hurry\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "jOTuRy5SrpC6fq7wu1e88G0GrLFCQX_dEzCDm66sYP2jZG4hRQrQZNd24Y9NOrz1vXr3edJMawEFBzeTJU3o7g"
+   }
+  },
+  {
+   "why": "with its keys in another order",
+   "yes": {
+    "say": "{\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\",\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "eilRx91_abJ9G_SI237ZCwYGZvGVikQolL_743S4m2dpAejEr2Rev1f4KDeqSgbic5ghRkUm5PeeZ6ZQCfoKBg"
+   }
+  },
+  {
+   "why": "with a space in it",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\", \"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "-cheQkGdgs2ItuKQSFOItdZIPj013TxmbJiioNmKQkiKA1hivVQOVFZsdPZjrKJH4hAhq8c-2IiSxBWHa1oyxw"
+   }
+  },
+  {
+   "why": "with a price twice",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "vPk9mCp5_qAywtnqfICdO1XbOcgZBN6685lhofqEDcZg3iyZOOSDDsiiSqCacGy9IH4ut1NzBmwB1hliAGTv-A"
+   }
+  },
+  {
+   "why": "no JSON at all",
+   "yes": {
+    "say": "call them",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": "V8m58fvJ3E_iigFJao5ys9cOHP4E-GaAGa1kHccIASFnK8HhL1GK933rJiwFZCv25n50IANlFgOWUpq8SXIs6g"
+   }
+  },
+  {
+   "why": "without a signature",
+   "yes": {
+    "say": "{\"at\":\"2026-12-23T20:09:58Z\",\"cents\":200,\"items\":[\"a fortune cookie\"],\"name\":\"Sam\",\"number\":\"+15035550142\",\"shop\":\"luckyfold.example\",\"starts\":\"2026-12-23T20:20:00Z\",\"to\":\"pickup\",\"trip\":\"6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11\",\"v\":1,\"yes\":\"0B7E3C1A-8D52-4F7E-A1C9-3D5E6F708192\"}",
+    "key": "BCKhDNm45uEM-3-RbIwqY3ZhCRUI-Xvy3vIta2w6jKWH4hJDPao282lEgxPxc2v8aSb0x2ZXndWwiHw6VuwBNmM",
+    "sig": ""
+   }
+  }
+ ]
+}

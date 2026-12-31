@@ -1,0 +1,618 @@
+{
+ "central-park-14-4825-6156": {
+  "landcover": {
+   "classes": {
+    "grass": 150,
+    "rock": 53,
+    "sand": 8,
+    "wood": 96
+   },
+   "features": 307,
+   "parts": 310,
+   "points": 5140,
+   "x": 9898953,
+   "y": 6151731
+  },
+  "landuse": {
+   "classes": {
+    "college": 3,
+    "hospital": 1,
+    "library": 3,
+    "pitch": 19,
+    "playground": 10,
+    "residential": 1,
+    "school": 7,
+    "zoo": 2
+   },
+   "features": 46,
+   "parts": 46,
+   "points": 663,
+   "x": 1170339,
+   "y": 1230952
+  },
+  "poi": {
+   "classes": {
+    "alcohol_shop": 2,
+    "art_gallery": 85,
+    "attraction": 7,
+    "bank": 2,
+    "bar": 2,
+    "baseball": 2,
+    "basketball": 1,
+    "beer": 1,
+    "bicycle_parking": 15,
+    "bicycle_rental": 5,
+    "bollard": 1,
+    "brownfield": 1,
+    "bus": 6,
+    "cafe": 6,
+    "climbing": 1,
+    "clothing_store": 4,
+    "dog_park": 4,
+    "drinking_water": 2,
+    "entrance": 3,
+    "fast_food": 4,
+    "garden": 4,
+    "gate": 1,
+    "grocery": 2,
+    "hairdresser": 2,
+    "hospital": 2,
+    "information": 2,
+    "laundry": 3,
+    "library": 1,
+    "lodging": 3,
+    "museum": 1,
+    "parking": 1,
+    "picnic_site": 2,
+    "pitch": 50,
+    "place_of_worship": 2,
+    "playground": 23,
+    "post": 3,
+    "recycling": 2,
+    "restaurant": 13,
+    "school": 2,
+    "shelter": 1,
+    "shop": 13,
+    "sports_centre": 1,
+    "telephone": 1,
+    "theatre": 2,
+    "waste_basket": 3
+   },
+   "features": 294,
+   "parts": 294,
+   "points": 294,
+   "x": 486531,
+   "y": 583070
+  },
+  "transportation": {
+   "classes": {
+    "bridge": 14,
+    "minor": 107,
+    "path": 155,
+    "primary": 118,
+    "rail": 1,
+    "secondary": 118,
+    "service": 50,
+    "tertiary": 8,
+    "track": 1,
+    "transit": 9
+   },
+   "features": 581,
+   "parts": 1881,
+   "points": 9449,
+   "x": 16536510,
+   "y": 19749298
+  },
+  "water": {
+   "classes": {
+    "lake": 13,
+    "pond": 9
+   },
+   "features": 22,
+   "parts": 30,
+   "points": 945,
+   "x": 1752726,
+   "y": 1525126
+  },
+  "water_name": {
+   "classes": {
+    "bay": 2,
+    "lake": 18
+   },
+   "features": 20,
+   "parts": 20,
+   "points": 20,
+   "x": 51900,
+   "y": 21603
+  }
+ },
+ "central-park-west-14-4824-6156": {
+  "landcover": {
+   "classes": {
+    "grass": 145
+   },
+   "features": 145,
+   "parts": 165,
+   "points": 1366,
+   "x": 3465444,
+   "y": 2987735
+  },
+  "landuse": {
+   "classes": {
+    "college": 1,
+    "hospital": 1,
+    "industrial": 2,
+    "library": 1,
+    "pitch": 24,
+    "playground": 13,
+    "residential": 1,
+    "school": 13,
+    "track": 2,
+    "university": 2
+   },
+   "features": 60,
+   "parts": 65,
+   "points": 462,
+   "x": 1289125,
+   "y": 1006794
+  },
+  "poi": {
+   "classes": {
+    "alcohol_shop": 1,
+    "art_gallery": 41,
+    "attraction": 2,
+    "bakery": 1,
+    "bank": 1,
+    "bar": 2,
+    "baseball": 3,
+    "basketball": 1,
+    "beer": 1,
+    "bicycle": 1,
+    "bicycle_parking": 9,
+    "bicycle_rental": 2,
+    "bollard": 2,
+    "brownfield": 1,
+    "bus": 4,
+    "cafe": 3,
+    "climbing": 1,
+    "clothing_store": 1,
+    "dog_park": 7,
+    "drinking_water": 2,
+    "entrance": 1,
+    "fast_food": 3,
+    "grocery": 1,
+    "hospital": 1,
+    "multi": 1,
+    "office": 1,
+    "park": 1,
+    "parking": 2,
+    "picnic_site": 5,
+    "pitch": 45,
+    "place_of_worship": 1,
+    "playground": 27,
+    "post": 2,
+    "restaurant": 10,
+    "school": 1,
+    "shop": 7,
+    "theatre": 2,
+    "waste_basket": 3,
+    "yoga": 1
+   },
+   "features": 201,
+   "parts": 201,
+   "points": 201,
+   "x": 660441,
+   "y": 445293
+  },
+  "transportation": {
+   "classes": {
+    "bridge": 3,
+    "ferry": 1,
+    "minor": 72,
+    "minor_construction": 1,
+    "motorway": 12,
+    "path": 112,
+    "pier": 13,
+    "primary": 121,
+    "rail": 4,
+    "secondary": 72,
+    "service": 79,
+    "tertiary": 22,
+    "transit": 3,
+    "trunk": 52
+   },
+   "features": 567,
+   "parts": 1587,
+   "points": 5675,
+   "x": 16449989,
+   "y": 12748048
+  },
+  "water": {
+   "classes": {
+    "lake": 5,
+    "ocean": 1,
+    "pond": 1,
+    "river": 1,
+    "swimming_pool": 1
+   },
+   "features": 9,
+   "parts": 9,
+   "points": 190,
+   "x": 465220,
+   "y": 418424
+  },
+  "water_name": {
+   "classes": {
+    "bay": 3,
+    "lake": 14
+   },
+   "features": 17,
+   "parts": 17,
+   "points": 17,
+   "x": 91010,
+   "y": 24562
+  }
+ },
+ "few-14-4825-6156": {
+  "landcover": {
+   "classes": {
+    "grass": 5,
+    "rock": 3,
+    "wood": 5
+   },
+   "features": 13,
+   "parts": 13,
+   "points": 267,
+   "x": 552676,
+   "y": 180650
+  },
+  "landuse": {
+   "classes": {
+    "college": 1,
+    "hospital": 1,
+    "library": 1,
+    "pitch": 8,
+    "playground": 1,
+    "residential": 1,
+    "school": 3
+   },
+   "features": 16,
+   "parts": 16,
+   "points": 143,
+   "x": 368820,
+   "y": 222306
+  },
+  "poi": {
+   "classes": {
+    "art_gallery": 5,
+    "attraction": 1,
+    "bicycle_parking": 1,
+    "hospital": 1,
+    "pitch": 2,
+    "playground": 2,
+    "shop": 1
+   },
+   "features": 13,
+   "parts": 13,
+   "points": 13,
+   "x": 23337,
+   "y": 20189
+  },
+  "transportation": {
+   "classes": {
+    "bridge": 1,
+    "minor": 3,
+    "path": 3,
+    "primary": 2,
+    "secondary": 3,
+    "service": 1
+   },
+   "features": 13,
+   "parts": 17,
+   "points": 111,
+   "x": 137242,
+   "y": 298895
+  },
+  "water": {
+   "classes": {
+    "lake": 13,
+    "pond": 9
+   },
+   "features": 22,
+   "parts": 30,
+   "points": 945,
+   "x": 1752726,
+   "y": 1525126
+  },
+  "water_name": {
+   "classes": {
+    "bay": 2,
+    "lake": 18
+   },
+   "features": 20,
+   "parts": 20,
+   "points": 20,
+   "x": 51900,
+   "y": 21603
+  }
+ },
+ "grant-park-14-4204-6089": {
+  "landcover": {
+   "classes": {
+    "grass": 721,
+    "sand": 16
+   },
+   "features": 737,
+   "parts": 886,
+   "points": 7900,
+   "x": 8785249,
+   "y": 13203768
+  },
+  "landuse": {
+   "classes": {
+    "college": 3,
+    "commercial": 31,
+    "industrial": 1,
+    "library": 1,
+    "neighbourhood": 1,
+    "pitch": 48,
+    "playground": 9,
+    "railway": 4,
+    "residential": 1,
+    "retail": 6,
+    "track": 1,
+    "university": 4
+   },
+   "features": 110,
+   "parts": 145,
+   "points": 1219,
+   "x": 1090243,
+   "y": 2117070
+  },
+  "poi": {
+   "classes": {
+    "alcohol_shop": 2,
+    "aquarium": 2,
+    "art_gallery": 150,
+    "atm": 10,
+    "attraction": 13,
+    "bakery": 6,
+    "bank": 26,
+    "bar": 53,
+    "beer": 9,
+    "bicycle": 3,
+    "bicycle_parking": 311,
+    "bicycle_rental": 43,
+    "bollard": 49,
+    "brownfield": 4,
+    "bus": 150,
+    "cafe": 76,
+    "castle": 1,
+    "chess": 4,
+    "cinema": 2,
+    "clothing_store": 22,
+    "college": 11,
+    "dentist": 7,
+    "doctors": 3,
+    "dog_park": 6,
+    "drinking_water": 26,
+    "entrance": 90,
+    "fast_food": 116,
+    "ferry_terminal": 24,
+    "fire_station": 1,
+    "fuel": 3,
+    "garden": 1243,
+    "gate": 185,
+    "golf": 1,
+    "grocery": 15,
+    "hairdresser": 3,
+    "harbor": 5,
+    "hospital": 5,
+    "ice_cream": 6,
+    "ice_rink": 2,
+    "information": 14,
+    "laundry": 3,
+    "library": 10,
+    "lift_gate": 81,
+    "lodging": 56,
+    "monument": 13,
+    "museum": 10,
+    "music": 1,
+    "office": 113,
+    "park": 35,
+    "parking": 192,
+    "pharmacy": 12,
+    "picnic_site": 10,
+    "pitch": 54,
+    "place_of_worship": 7,
+    "playground": 15,
+    "police": 4,
+    "post": 42,
+    "prison": 1,
+    "railway": 19,
+    "recycling": 14,
+    "restaurant": 174,
+    "running": 1,
+    "school": 6,
+    "shelter": 59,
+    "shop": 102,
+    "sports_centre": 2,
+    "swimming_pool": 31,
+    "theatre": 19,
+    "toilets": 27,
+    "toll_booth": 6,
+    "town_hall": 4,
+    "veterinary": 2,
+    "waste_basket": 83,
+    "yoga": 1
+   },
+   "features": 3911,
+   "parts": 3911,
+   "points": 3911,
+   "x": 1705147,
+   "y": 6238190
+  },
+  "transportation": {
+   "classes": {
+    "bridge": 43,
+    "ferry": 1,
+    "minor": 21,
+    "path": 317,
+    "pier": 23,
+    "rail": 8,
+    "secondary": 171,
+    "service": 124,
+    "tertiary": 46,
+    "track": 2,
+    "transit": 2,
+    "trunk": 36
+   },
+   "features": 794,
+   "parts": 2882,
+   "points": 14505,
+   "x": 16934689,
+   "y": 21622314
+  },
+  "water": {
+   "classes": {
+    "lake": 21,
+    "pond": 15,
+    "swimming_pool": 3
+   },
+   "features": 39,
+   "parts": 42,
+   "points": 492,
+   "x": 845486,
+   "y": 661753
+  },
+  "water_name": {
+   "classes": {
+    "bay": 1,
+    "lake": 22
+   },
+   "features": 23,
+   "parts": 23,
+   "points": 23,
+   "x": 35697,
+   "y": 10238
+  }
+ },
+ "naperville-14-4180-6095": {
+  "landcover": {
+   "classes": {
+    "grass": 57,
+    "wood": 2
+   },
+   "features": 59,
+   "parts": 59,
+   "points": 719,
+   "x": 1392149,
+   "y": 1685194
+  },
+  "landuse": {
+   "classes": {
+    "bus_station": 1,
+    "cemetery": 1,
+    "college": 3,
+    "commercial": 29,
+    "education": 4,
+    "industrial": 3,
+    "library": 2,
+    "pitch": 12,
+    "playground": 9,
+    "railway": 1,
+    "religious": 1,
+    "residential": 1,
+    "retail": 23,
+    "school": 1
+   },
+   "features": 91,
+   "parts": 129,
+   "points": 1098,
+   "x": 1929711,
+   "y": 2309149
+  },
+  "poi": {
+   "classes": {
+    "art_gallery": 19,
+    "attraction": 1,
+    "bar": 1,
+    "baseball": 1,
+    "bicycle_parking": 1,
+    "bollard": 3,
+    "doctors": 1,
+    "fast_food": 1,
+    "hospital": 1,
+    "lift_gate": 2,
+    "lodging": 1,
+    "office": 1,
+    "parking": 6,
+    "pitch": 41,
+    "playground": 16,
+    "restaurant": 2,
+    "school": 1,
+    "shop": 2,
+    "stadium": 1,
+    "veterinary": 1,
+    "waste_basket": 3
+   },
+   "features": 106,
+   "parts": 106,
+   "points": 106,
+   "x": 90153,
+   "y": 246129
+  },
+  "transportation": {
+   "classes": {
+    "bridge": 3,
+    "minor": 38,
+    "path": 25,
+    "primary": 1,
+    "rail": 2,
+    "secondary": 2,
+    "service": 239,
+    "tertiary": 1
+   },
+   "features": 311,
+   "parts": 1605,
+   "points": 6562,
+   "x": 12394098,
+   "y": 14127497
+  },
+  "water": {
+   "classes": {
+    "lake": 5,
+    "pond": 1,
+    "river": 1,
+    "swimming_pool": 18
+   },
+   "features": 25,
+   "parts": 25,
+   "points": 193,
+   "x": 211378,
+   "y": 634161
+  },
+  "water_name": {
+   "classes": {
+    "lake": 3
+   },
+   "features": 3,
+   "parts": 3,
+   "points": 3,
+   "x": 45,
+   "y": 12888
+  }
+ },
+ "pacific-14-2000-8000": {
+  "water": {
+   "classes": {
+    "ocean": 1
+   },
+   "features": 1,
+   "parts": 1,
+   "points": 4,
+   "x": 8192,
+   "y": 8192
+  }
+ }
+}

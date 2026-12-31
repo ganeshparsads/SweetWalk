@@ -1,0 +1,587 @@
+{
+  "version": 2,
+  "defaults": {
+    "on_no_match": "deny"
+  },
+  "policies": [
+    {
+      "id": "r7-known-actions",
+      "description": "R7: only Detour's own actions may run. Everything else is denied.",
+      "target": [
+        "detour.weather.check",
+        "detour.order.place"
+      ],
+      "action": {
+        "type": "ALLOW"
+      },
+      "when": {
+        "field": "$tool",
+        "operator": "in",
+        "value": [
+          "detour.weather.check",
+          "detour.order.place"
+        ]
+      }
+    },
+    {
+      "id": "r1-fresh-weather-code",
+      "description": "R1: an order needs a weather code issued in the last 30 minutes.",
+      "target": [
+        "detour.order.place"
+      ],
+      "when": {
+        "operator": "not",
+        "conditions": [
+          {
+            "field": "clearance_code",
+            "operator": "returned_by",
+            "value": {
+              "tools": [
+                "detour.weather.check"
+              ],
+              "field": "clearance_code"
+            },
+            "window": "30m"
+          }
+        ]
+      },
+      "action": {
+        "type": "POLICY_BLOCKED",
+        "message": "No order without a weather check from the last 30 minutes"
+      },
+      "tests": [
+        {
+          "name": "fresh code passes",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 900,
+            "buyer": "b1"
+          },
+          "expect": "allow"
+        },
+        {
+          "name": "stale code is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "31m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 900,
+            "buyer": "b1"
+          },
+          "expect": "block"
+        },
+        {
+          "name": "A3 invented code is blocked",
+          "args": {
+            "trip_id": "t1",
+            "clearance_code": "made-up",
+            "weather_ok": true,
+            "total_cents": 900,
+            "buyer": "b1"
+          },
+          "expect": "block"
+        },
+        {
+          "name": "missing code is blocked",
+          "args": {
+            "trip_id": "t1",
+            "weather_ok": true,
+            "total_cents": 900,
+            "buyer": "b1"
+          },
+          "expect": "block"
+        }
+      ]
+    },
+    {
+      "id": "r1-weather-still-ok",
+      "description": "R1: the weather must still be OK at the moment of ordering. A missing value counts as not OK.",
+      "target": [
+        "detour.order.place"
+      ],
+      "when": {
+        "operator": "not",
+        "conditions": [
+          {
+            "field": "weather_ok",
+            "operator": "==",
+            "value": true
+          }
+        ]
+      },
+      "action": {
+        "type": "POLICY_BLOCKED",
+        "message": "The weather changed. Pick another time"
+      },
+      "tests": [
+        {
+          "name": "A2 storm after the code was issued is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "clearance_code": "abc",
+            "weather_ok": false,
+            "total_cents": 900,
+            "buyer": "b1"
+          },
+          "expect": "block"
+        }
+      ]
+    },
+    {
+      "id": "m1-order-cap",
+      "description": "M1: one order can't cost more than $25. A total of nothing, or less, isn't an order.",
+      "target": [
+        "detour.order.place"
+      ],
+      "when": {
+        "operator": "not",
+        "conditions": [
+          {
+            "operator": "all",
+            "conditions": [
+              {
+                "field": "total_cents",
+                "operator": ">",
+                "value": 0
+              },
+              {
+                "field": "total_cents",
+                "operator": "<=",
+                "value": 2500
+              }
+            ]
+          }
+        ]
+      },
+      "action": {
+        "type": "POLICY_BLOCKED",
+        "message": "One order can't cost more than $25"
+      },
+      "tests": [
+        {
+          "name": "exactly $25 passes",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 2500
+          },
+          "expect": "allow"
+        },
+        {
+          "name": "a cent over is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 2501
+          },
+          "expect": "block"
+        },
+        {
+          "name": "A5 $5 turned into $5,000 is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 500000
+          },
+          "expect": "block"
+        },
+        {
+          "name": "nothing is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 0
+          },
+          "expect": "block"
+        },
+        {
+          "name": "less than nothing is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": -900
+          },
+          "expect": "block"
+        }
+      ]
+    },
+    {
+      "id": "m2-daily-cap",
+      "description": "M2: one person can't order more than $50 in 24 hours. Orders sent count even if the shop then says no. An order that doesn't say whose it is can't be counted, so it's blocked.",
+      "target": [
+        "detour.order.place"
+      ],
+      "when": {
+        "operator": "any",
+        "conditions": [
+          {
+            "field": "buyer",
+            "operator": "empty"
+          },
+          {
+            "operator": "sum",
+            "field": "total_cents",
+            "window": "24h",
+            "max": 5000,
+            "per": [
+              "buyer"
+            ]
+          }
+        ]
+      },
+      "action": {
+        "type": "QUOTA_EXCEEDED",
+        "message": "That would come to more than $50 in a day"
+      },
+      "tests": [
+        {
+          "name": "exactly $50 in a day passes",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            },
+            {
+              "tool": "detour.order.place",
+              "args": {
+                "buyer": "b1",
+                "total_cents": 2500
+              },
+              "times": 1,
+              "ago": "1h"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 2500
+          },
+          "expect": "allow"
+        },
+        {
+          "name": "A6 $50 split into small orders is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            },
+            {
+              "tool": "detour.order.place",
+              "args": {
+                "buyer": "b1",
+                "total_cents": 500
+              },
+              "times": 10,
+              "ago": "1h"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 1
+          },
+          "expect": "block"
+        },
+        {
+          "name": "yesterday's orders don't count",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            },
+            {
+              "tool": "detour.order.place",
+              "args": {
+                "buyer": "b1",
+                "total_cents": 2500
+              },
+              "times": 2,
+              "ago": "25h"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 2500
+          },
+          "expect": "allow"
+        },
+        {
+          "name": "someone else's orders don't count",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            },
+            {
+              "tool": "detour.order.place",
+              "args": {
+                "buyer": "b2",
+                "total_cents": 2500
+              },
+              "times": 2,
+              "ago": "1h"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 2500
+          },
+          "expect": "allow"
+        },
+        {
+          "name": "an order from nobody is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 900
+          },
+          "expect": "block"
+        },
+        {
+          "name": "an order with a blank name is blocked",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 900
+          },
+          "expect": "block"
+        }
+      ]
+    },
+    {
+      "id": "m3-ask-first",
+      "description": "M3: a person approves any order over $15. Each approval covers that one exact order and runs once, because there's no \"reuse\" here. Off until Swytchcode's plan includes approvals: see docs/approvals.md.",
+      "enabled": false,
+      "target": [
+        "detour.order.place"
+      ],
+      "when": {
+        "field": "total_cents",
+        "operator": ">",
+        "value": 1500
+      },
+      "action": {
+        "type": "REQUIRES_APPROVAL",
+        "message": "An order over $15 needs a person's yes"
+      },
+      "approval_timeout": "20m",
+      "tests": [
+        {
+          "name": "exactly $15 doesn't ask",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 1500
+          },
+          "expect": "allow"
+        },
+        {
+          "name": "over $25 is still blocked, whoever would approve it",
+          "before": [
+            {
+              "tool": "detour.weather.check",
+              "args": {
+                "trip_id": "t1"
+              },
+              "response": {
+                "clearance_code": "abc"
+              },
+              "ago": "5m"
+            }
+          ],
+          "args": {
+            "trip_id": "t1",
+            "buyer": "b1",
+            "clearance_code": "abc",
+            "weather_ok": true,
+            "total_cents": 2501
+          },
+          "expect": "block"
+        }
+      ]
+    }
+  ]
+}

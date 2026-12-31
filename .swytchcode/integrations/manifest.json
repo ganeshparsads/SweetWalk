@@ -1,0 +1,10 @@
+{
+  "detour.detour": {
+    "version": "0.1.0",
+    "sandbox_endpoint": "http://localhost:8787",
+    "production_endpoint": "http://localhost:8787",
+    "methods": 12,
+    "auth": { "type": "none" },
+    "execution_policy": { "max_retries": 2, "base_delay_ms": 250, "max_delay_ms": 1000, "connect_timeout_ms": 2000, "http_timeout_ms": 5000, "total_timeout_ms": 11000, "idempotency": { "mode": "dynamic" } }
+  }
+}

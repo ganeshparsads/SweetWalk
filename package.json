@@ -1,0 +1,32 @@
+{
+  "name": "detour",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "swytchcode": "2.28.5"
+  },
+  "scripts": {
+    "prestart": "node ready.mjs",
+    "start": "node dev.mjs",
+    "answers": "node answers/simulate.mjs",
+    "test": "swy policy validate && node --test 'test/*.test.mjs'",
+    "test:later": "LATER=400 node --import ./test/later.mjs --test test/sealed.test.mjs test/attacks.test.mjs test/runner.test.mjs test/trips.test.mjs",
+    "test:app": "node test/app.mjs",
+    "test:released": "node test/released.mjs",
+    "project": "ios/ci_scripts/project.sh",
+    "rules": "node gate/rules.mjs",
+    "pack": "node policy-pack/make.mjs",
+    "places": "node server/places.mjs",
+    "preattacks": "node ready.mjs",
+    "attacks": "node --no-warnings attacks/run.mjs",
+    "predemo": "node ready.mjs",
+    "demo": "node --no-warnings demo/run.mjs",
+    "check": "node edge/check.mjs",
+    "prealerts": "node ready.mjs",
+    "alerts": "node --no-warnings gate/connect.mjs",
+    "public": "node --no-warnings test/public.mjs",
+    "breaks": "node test/breaks.mjs",
+    "test:live": "node --test 'test-live/*.test.mjs'"
+  }
+}

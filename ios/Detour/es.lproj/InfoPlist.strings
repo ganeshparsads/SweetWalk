@@ -1,0 +1,5 @@
+/* The questions iOS asks for us. */
+"NSLocationWhenInUseUsageDescription" = "Sweet Walk busca cosas cerca de ti. Solo Apple Maps recibe tu ubicación exacta. El pronóstico y los demás reciben una zona aproximada.";
+"NSCalendarsFullAccessUsageDescription" = "Para encontrar el hueco para un paseo, y para guardarle su lugar en tu día al que elijas. Solo ve cuándo tienes algo, nunca qué.";
+"NSHealthShareUsageDescription" = "Para mostrarte los pasos y las calorías de los paseos que das con Sweet Walk, si lo enciendes, y para poner en Salud con cada paseo lo que se midió en él. Nadie más los ve, a menos que tú los compartas.";
+"NSHealthUpdateUsageDescription" = "Para que un paseo que terminaste esté en Salud y otras apps puedan contarlo. Los pasos, la distancia y las calorías que se midieron en el camino van con él.";

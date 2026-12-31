@@ -1,0 +1,108 @@
+{
+  "about": "Real restaurants that take orders through Square, and what a phone and the helper say to each other about them. Before a phone suggests somewhere to eat or drink, it asks which ones there are with sellers: the day it is, and the area rounded to about a kilometer. That it's about eating is all this says. What somebody is after isn't in it, and nothing about them is. The answer has at most 25, the closest first. square is the word the helper knows one by, and it goes along in every later ask about it. names are what it goes by, one or two, and address is its street. A phone shows one only when its own map knows a place by such a name at that address, and then the name, the pin and the way come from the map. sells are kinds of things from shared/note.json that it has, as far as we know, and a wish is held against them on the phone. shut is true for one that's closed on that day. more is true while Square is still being asked. No sellers at all is the same as a helper that's older than this, or one where it's switched off. A card, asked for with square in it, then has today's menu and prices, as shared/cards.json has them, with by: square, and choose on what nobody can order before they've chosen something about it. today is when it's open on the day that was asked about, and says nothing about any other day. takes is true when the helper can have an order made there, and only then may a phone offer that. Without it, ordering is up to them on the restaurant's own page. carts comes with takes from a helper that knows the page such an order has there, and a phone that knows it too answers with carts in its go. No other phone gets as far as an order, because the first ones don't open that page. A helper that's older than this has no carts on its cards, and it never hears the word, which it wouldn't understand. A go to such a place has its square, and dish, the one thing on the sign by the name it has on that menu. Its shop in a yes is square: and that word. What it costs, the yes and setting off are the same as at any shop, and so is pay, up to the link: hosts are the ones it can have. At cash.app it's exactly https://cash.app/$, a name of 1 to 20 letters, digits, _ and - that begins with a letter, /checkout/ and a number of 16 to 64 letters, digits, _ and -. Nothing stands before, between or after. Without /checkout/ and a number it's a page where somebody is simply given money, and nobody is sent there. Square never says whether somebody paid, when it's ready or that it was called off, so paid, back, kept and owed don't come. theirs does: they've had the page, and whether it was paid is between them and the restaurant.",
+  "limits": { "sellers": 25, "names": 2, "address": 100, "sells": 12 },
+  "asks": [
+    { "v": 1, "do": "sellers", "day": "2026-12-27", "area": "45.52,-122.68" },
+    { "v": 1, "do": "cards", "day": "2026-12-27", "places": [{ "name": "Lucky Fold", "area": "45.52,-122.68", "square": "mAdeUp_-fold0001" }, { "name": "Slow Pour", "site": "https://slowpour.example/", "area": "45.52,-122.68", "square": "mAdeUp_-pour0002" }] },
+    { "v": 1, "do": "go", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "want": "dumplings", "items": [], "place": { "name": "Lucky Fold", "area": "45.52,-122.68", "square": "mAdeUp_-fold0001", "dish": "Pork dumplings" }, "leave": "2026-12-27T20:30:00Z", "minutes": 14, "pays": true },
+    { "v": 1, "do": "go", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "want": "dumplings", "items": [], "place": { "name": "Lucky Fold", "area": "45.52,-122.68", "square": "mAdeUp_-fold0001", "dish": "Pork dumplings" }, "leave": "2026-12-27T20:30:00Z", "minutes": 14, "pays": true, "carts": true }
+  ],
+  "refused": [
+    { "why": "what somebody is after stays on the phone", "ask": { "v": 1, "do": "sellers", "day": "2026-12-27", "area": "45.52,-122.68", "want": "dumplings" } },
+    { "why": "where somebody is to the meter", "ask": { "v": 1, "do": "sellers", "day": "2026-12-27", "area": "45.5231,-122.6765" } },
+    { "why": "no area", "ask": { "v": 1, "do": "sellers", "day": "2026-12-27" } },
+    { "why": "a time, which nobody needs", "ask": { "v": 1, "do": "sellers", "day": "2026-12-27T19:10:00Z", "area": "45.52,-122.68" } },
+    { "why": "a trip, which would say that two asks are from the same person", "ask": { "v": 1, "do": "sellers", "day": "2026-12-27", "area": "45.52,-122.68", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11" } },
+    { "why": "a word that isn't one of the helper's", "ask": { "v": 1, "do": "cards", "day": "2026-12-27", "places": [{ "name": "Lucky Fold", "area": "45.52,-122.68", "square": "lucky fold" }] } },
+    { "why": "a dish at a place that has no menu at Square", "ask": { "v": 1, "do": "go", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "want": "dumplings", "items": [], "place": { "name": "Lucky Fold", "site": "https://luckyfold.example/", "area": "45.52,-122.68", "dish": "Pork dumplings" }, "leave": "2026-12-27T20:30:00Z", "minutes": 14, "pays": true } },
+    { "why": "a phone that doesn't know the page doesn't mention it", "ask": { "v": 1, "do": "go", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "want": "dumplings", "items": [], "place": { "name": "Lucky Fold", "area": "45.52,-122.68", "square": "mAdeUp_-fold0001", "dish": "Pork dumplings" }, "leave": "2026-12-27T20:30:00Z", "minutes": 14, "pays": true, "carts": false } },
+    { "why": "whether it knows the page is a yes and nothing else", "ask": { "v": 1, "do": "go", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "want": "dumplings", "items": [], "place": { "name": "Lucky Fold", "area": "45.52,-122.68", "square": "mAdeUp_-fold0001", "dish": "Pork dumplings" }, "leave": "2026-12-27T20:30:00Z", "minutes": 14, "pays": true, "carts": "yes" } },
+    { "why": "whether it knows the page goes with the walk, and with nothing after it", "ask": { "v": 1, "do": "off", "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "pays": true, "carts": true } },
+    { "why": "another version", "ask": { "v": 2, "do": "sellers", "day": "2026-12-27", "area": "45.52,-122.68" } }
+  ],
+  "answers": [
+    { "sellers": [
+      { "square": "mAdeUp_-fold0001", "names": ["Lucky Fold"], "address": "12 Elm St", "sells": ["dumplings", "noodles"] },
+      { "square": "mAdeUp_-pour0002", "names": ["Slow Pour"], "address": "40 W Main St Ste 2", "sells": ["coffee"] },
+      { "square": "mAdeUp_-pour0003", "names": ["Slow Pour"], "address": "900 Hill Rd", "sells": ["coffee"], "shut": true },
+      { "square": "mAdeUp_-scoop004", "names": ["The Old Hall", "Two Scoops"], "address": "7 Market Sq" }
+    ] },
+    { "sellers": [], "more": true },
+    { "sellers": [] }
+  ],
+  "cards": [
+    { "about": "one that takes orders, with today's menu", "answer": { "cards": [
+      { "read": "2026-12-27", "today": [["2026-12-27T11:00", "2026-12-27T14:30"], ["2026-12-27T17:00", "2026-12-27T21:00"]], "menu": { "by": "square", "whole": true, "all": [{ "name": "Pork dumplings", "in": "Dumplings", "cents": 950 }, { "name": "Dan dan noodles", "in": "Noodles", "cents": 1300, "choose": true }, { "name": "Jasmine tea (Large)", "in": "Drinks", "cents": 450 }] }, "takes": true, "carts": true },
+      { "read": "2026-12-26", "hours": { "by": "site", "open": [["2026-12-27T08:00", "2026-12-27T16:00"], ["2026-12-28T08:00", "2026-12-28T16:00"]] }, "today": [["2026-12-27T08:00", "2026-12-27T15:00"]], "menu": { "by": "square", "all": [{ "name": "Flat white", "cents": 450 }] } }
+    ] } },
+    { "about": "one that's closed today, and one that only its own website knows", "answer": { "cards": [
+      { "read": "2026-12-27", "today": [] },
+      { "read": "2026-12-27", "menu": { "all": [{ "name": "Flat white", "cents": 450 }] } }
+    ] } }
+  ],
+  "pay": [
+    { "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "state": "asking", "cents": 950 },
+    { "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "state": "unpaid", "cents": 950, "until": "2026-12-27T20:40:00Z", "link": "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef" },
+    { "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "state": "theirs", "cents": 950 },
+    { "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "state": "late", "cents": 950 },
+    { "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "state": "off", "cents": 950 },
+    { "trip": "6F1C1C62-6C55-4E0B-9B52-0F6D0E1B7A11", "state": "refused", "cents": 950 }
+  ],
+  "hosts": ["square.link", "cash.app"],
+  "links": {
+    "good": ["https://square.link/u/EXAMPLE", "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef"],
+    "refused": [
+      "http://square.link/u/EXAMPLE",
+      "https://cash.app",
+      "https://cash.app/",
+      "https://cash.app/order/EXAMPLE",
+      "https://cash.app/$somebody",
+      "https://cash.app/$somebody/",
+      "https://cash.app/$somebody/25",
+      "https://cash.app/$somebody/checkout",
+      "https://cash.app/$somebody/checkout/",
+      "https://cash.app/%24somebody",
+      "https://cash.app/%24luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef/",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef/more",
+      "https://cash.app/$luckyfold/checkouts/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/pay/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app//$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold//checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/checkout//EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/../checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/./checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef?amount=25",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef?",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef#",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef#pay",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef%20",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE.-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-012345",
+      "https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdefEXAMPLE_-EXAMPLE0123456789abcdefx",
+      "https://cash.app/$/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$1fold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$_fold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$lucky.fold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$luckyfoldluckyfoldxxx/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app/$a$b/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "http://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "HTTPS://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://Cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app./$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app.example/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://evil.cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://someone@cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://someone:word@cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app:8443/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://cash.app:443/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://elsewhere.example/?to=https://cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "https://elsewhere.example/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "javascript:alert(1)//cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      "//cash.app/$luckyfold/checkout/EXAMPLE_-EXAMPLE0123456789abcdef",
+      ""
+    ]
+  }
+}

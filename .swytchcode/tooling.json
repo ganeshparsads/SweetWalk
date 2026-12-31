@@ -1,0 +1,791 @@
+{
+  "editor": "none",
+  "integrations": {
+    "detour.detour": {
+      "version": "0.1.0"
+    }
+  },
+  "mode": "sandbox",
+  "permissions": {
+    "network": [
+      "localhost"
+    ]
+  },
+  "tools": {
+    "detour.booking.cancel": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "booking_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "booking_id",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "5b6c397c5e1dcae6eeec5daccd7bc8c44ee144c742450438da6d775dcd31e7d6",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Give a table or a spot back",
+      "type": "method"
+    },
+    "detour.booking.hold": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "cents": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "party": {
+                  "required": true,
+                  "type": "integer"
+                },
+                "purse": {
+                  "required": true,
+                  "type": "string"
+                },
+                "shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "sign_shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "starts": {
+                  "required": true,
+                  "type": "string"
+                },
+                "still_free": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "what": {
+                  "required": true,
+                  "type": "string"
+                },
+                "within_week": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "yes_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "yes_id",
+                "shop",
+                "sign_shop",
+                "what",
+                "starts",
+                "party",
+                "purse"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "0f64d0dbc7e1b9415b0d30baf1023cde55dc1d08c91b442f88112b48b0a969ae",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Hold a table or a spot that costs nothing",
+      "type": "method"
+    },
+    "detour.call.end": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "yes_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "yes_id",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "a92ded889935afc54776239de81ba7414c4c1f5301c0956a166fbfb3dacfd135",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Hang up a call that is under way",
+      "type": "method"
+    },
+    "detour.call.place": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "cents": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "hour": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "items": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "may_call": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "number": {
+                  "required": true,
+                  "type": "string"
+                },
+                "open": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "own_week": {
+                  "required": true,
+                  "type": "integer"
+                },
+                "place_number": {
+                  "required": false,
+                  "type": "string"
+                },
+                "print": {
+                  "required": true,
+                  "type": "string"
+                },
+                "purse": {
+                  "required": true,
+                  "type": "string"
+                },
+                "shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "sign_shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "starts": {
+                  "required": true,
+                  "type": "string"
+                },
+                "to": {
+                  "required": true,
+                  "type": "string"
+                },
+                "told": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "yes_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "yes_id",
+                "shop",
+                "sign_shop",
+                "number",
+                "items",
+                "starts",
+                "print",
+                "to",
+                "own_week",
+                "purse",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "4188fe9a7d6edf4cb64f266ac7a95b1a2211e6131678bed075e38346a52687b9",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Have the place on the sign phoned to order what the person said yes to, and pay there",
+      "type": "method"
+    },
+    "detour.cards.read": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "addresses": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "areas": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "day": {
+                  "required": true,
+                  "type": "string"
+                },
+                "names": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "own_hosts": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "pages": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "parts": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "sites": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "your_network": {
+                  "required": true,
+                  "type": "[]STRING"
+                }
+              },
+              "required": [
+                "day",
+                "names",
+                "areas",
+                "sites",
+                "pages",
+                "parts",
+                "own_hosts",
+                "addresses",
+                "your_network"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "758b64627df9a0e1b88df30dc7cbad6ce8d2c8860287f9e9b91a2e844485ede5",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Read what up to eight places say on their own websites about when they're open, what they sell and what's on",
+      "type": "method"
+    },
+    "detour.order.cancel": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "order_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "order_id",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "3be69ceefe213dd803f9f17f2c993013fa5507dbd9551c39751336befb326304",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Call off an order",
+      "type": "method"
+    },
+    "detour.order.place": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "cents": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "clearance_code": {
+                  "required": false,
+                  "type": "string"
+                },
+                "items": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "on_sign": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "on_sign_count": {
+                  "required": true,
+                  "type": "integer"
+                },
+                "own_week": {
+                  "required": true,
+                  "type": "integer"
+                },
+                "permit_code": {
+                  "required": false,
+                  "type": "string"
+                },
+                "purse": {
+                  "required": true,
+                  "type": "string"
+                },
+                "shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "sign_shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "told": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "under": {
+                  "required": false,
+                  "type": "string"
+                },
+                "up_to": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "walk_code": {
+                  "required": false,
+                  "type": "string"
+                },
+                "weather_ok": {
+                  "required": false,
+                  "type": "boolean"
+                },
+                "yes_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "yes_id",
+                "shop",
+                "items",
+                "on_sign",
+                "on_sign_count",
+                "sign_shop",
+                "purse",
+                "own_week"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "426cd29667c2d48d0f862b382087c8ea2e7427d97db773e61faed9a08d27bdc1",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Order what the person said yes to from the place on the sign",
+      "type": "method"
+    },
+    "detour.page.read": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "address": {
+                  "required": true,
+                  "type": "string"
+                },
+                "own_hosts": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "url": {
+                  "required": true,
+                  "type": "string"
+                },
+                "your_network": {
+                  "required": true,
+                  "type": "[]STRING"
+                }
+              },
+              "required": [
+                "trip_id",
+                "url",
+                "own_hosts",
+                "address",
+                "your_network"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "e67fbd85d78a4821e86edffaf4e8b3e9712c6d1ccd1c682f50898c329e1a7fda",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Read one page of a place's own website",
+      "type": "method"
+    },
+    "detour.permit.check": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "purse": {
+                  "required": true,
+                  "type": "string"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "under": {
+                  "required": true,
+                  "type": "string"
+                },
+                "up_to": {
+                  "required": true,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "trip_id",
+                "under",
+                "up_to",
+                "purse",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "47a334d9d3dde6f34e701f00d6c240f0d641b564c02325ca2f64d609033a7fb0",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Ask whether an order may go out by itself, under a yes the person gave in advance",
+      "type": "method"
+    },
+    "detour.walk.start": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "a6bbc67347b1db5a323c5c374fa7a6d2feb1399ceb910cd5cc118ef0a2ba21b2",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Say that the person has set off, and issue a code for it",
+      "type": "method"
+    },
+    "detour.weather.check": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "area": {
+                  "required": false,
+                  "type": "string"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "trip_id"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "72658eec5de7c8e32ce2a75733c93271c12df1ddd9109e90109679d33ccd43f3",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Check the weather for a trip and issue a code if it is safe to walk",
+      "type": "method"
+    },
+    "detour.yes.give": {
+      "desc": "",
+      "inputs": [
+        {
+          "body": {
+            "LOCATION": "body",
+            "REQUIRED": true,
+            "TYPE": "OBJECT",
+            "schema": {
+              "properties": {
+                "asked_by": {
+                  "required": true,
+                  "type": "string"
+                },
+                "cents": {
+                  "required": true,
+                  "type": "integer"
+                },
+                "items": {
+                  "required": true,
+                  "type": "[]STRING"
+                },
+                "number": {
+                  "required": false,
+                  "type": "string"
+                },
+                "party": {
+                  "required": true,
+                  "type": "integer"
+                },
+                "print": {
+                  "required": false,
+                  "type": "string"
+                },
+                "shop": {
+                  "required": true,
+                  "type": "string"
+                },
+                "starts": {
+                  "required": true,
+                  "type": "string"
+                },
+                "to": {
+                  "required": true,
+                  "type": "string"
+                },
+                "told": {
+                  "required": false,
+                  "type": "integer"
+                },
+                "trip_id": {
+                  "required": true,
+                  "type": "string"
+                },
+                "under": {
+                  "required": false,
+                  "type": "string"
+                },
+                "what": {
+                  "required": true,
+                  "type": "string"
+                },
+                "yes_id": {
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "yes_id",
+                "trip_id",
+                "to",
+                "shop",
+                "items",
+                "cents",
+                "what",
+                "starts",
+                "party",
+                "asked_by"
+              ]
+            }
+          }
+        }
+      ],
+      "integration": "detour.detour@0.1.0",
+      "method_hash": "3d12ef7374d4abd818db26b847ad864f369d207b7585f11e22f7ff6e296de942",
+      "output": {
+        "schema": {
+          "type": "any"
+        },
+        "status": 0
+      },
+      "summary": "Write down what the person said yes to, on their phone",
+      "type": "method"
+    }
+  },
+  "version": "2.28.5"
+}

@@ -1,0 +1,23 @@
+{
+  "about": "The rules for private answers. The phone and the collector are both tested against this file.",
+  "truthOdds": 0.75,
+  "lifetime": 8,
+  "fewest": 1000,
+  "schedule": ["walk", "worth", "swap", "walk", "worth", "swap", "week7", "worth"],
+  "good": [
+    { "a": true, "day": "sign", "q": "walk", "v": 1 },
+    { "a": false, "day": "quiet", "q": "walk", "v": 1 },
+    { "a": true, "q": "worth", "v": 1 },
+    { "a": false, "q": "swap", "v": 1 },
+    { "a": true, "q": "week7", "v": 1 }
+  ],
+  "bad": [
+    { "why": "walk needs the kind of day", "message": { "a": true, "q": "walk", "v": 1 } },
+    { "why": "only walk has a kind of day", "message": { "a": true, "day": "sign", "q": "worth", "v": 1 } },
+    { "why": "an extra field could name someone", "message": { "a": true, "q": "worth", "v": 1, "id": "phone-7" } },
+    { "why": "an unknown question", "message": { "a": true, "q": "weight", "v": 1 } },
+    { "why": "not a yes or no", "message": { "a": "maybe", "q": "worth", "v": 1 } },
+    { "why": "another version", "message": { "a": true, "q": "worth", "v": 2 } },
+    { "why": "not a message at all", "message": [true] }
+  ]
+}

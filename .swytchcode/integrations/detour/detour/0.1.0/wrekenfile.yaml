@@ -1,0 +1,466 @@
+# The twelve things the runner may ask for. Everything else is refused.
+# Format note: swytchcode 2.28.5 reads ENDPOINT and INPUTS. The PATH and INPUT keys shown in its
+# custom-provider docs load without an error but are dropped, which also makes field rules useless.
+# It doesn't check the types or missing fields of a provider written by hand, so gate/swy.mjs does, from tooling.json.
+# After a change here: npx swy add method <name>, then npx swy policy validate.
+PROJECT: detour
+LIBRARY: detour
+VERSION: 0.1.0
+METHODS:
+  detour.weather.check:
+    SUMMARY: Check the weather for a trip and issue a code if it is safe to walk
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /weather/check
+    INPUTS:
+      - body:
+          TYPE: STRUCT(WeatherCheck)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.page.read:
+    SUMMARY: Read one page of a place's own website
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /pages/read
+    INPUTS:
+      - body:
+          TYPE: STRUCT(PageRead)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.walk.start:
+    SUMMARY: Say that the person has set off, and issue a code for it
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /walks
+    INPUTS:
+      - body:
+          TYPE: STRUCT(WalkStart)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.order.place:
+    SUMMARY: Order what the person said yes to from the place on the sign
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /orders
+    INPUTS:
+      - body:
+          TYPE: STRUCT(OrderPlace)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.order.cancel:
+    SUMMARY: Call off an order
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /orders/cancel
+    INPUTS:
+      - body:
+          TYPE: STRUCT(OrderCancel)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.yes.give:
+    SUMMARY: Write down what the person said yes to, on their phone
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /yes
+    INPUTS:
+      - body:
+          TYPE: STRUCT(YesGive)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.permit.check:
+    SUMMARY: Ask whether an order may go out by itself, under a yes the person gave in advance
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /permits/check
+    INPUTS:
+      - body:
+          TYPE: STRUCT(PermitCheck)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.booking.hold:
+    SUMMARY: Hold a table or a spot that costs nothing
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /bookings
+    INPUTS:
+      - body:
+          TYPE: STRUCT(BookingHold)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.booking.cancel:
+    SUMMARY: Give a table or a spot back
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /bookings/cancel
+    INPUTS:
+      - body:
+          TYPE: STRUCT(BookingCancel)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.cards.read:
+    SUMMARY: Read what up to eight places say on their own websites about when they're open, what they sell and what's on
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /cards/read
+    INPUTS:
+      - body:
+          TYPE: STRUCT(CardsRead)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.call.place:
+    SUMMARY: Have the place on the sign phoned to order what the person said yes to, and pay there
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /calls
+    INPUTS:
+      - body:
+          TYPE: STRUCT(CallPlace)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+  detour.call.end:
+    SUMMARY: Hang up a call that is under way
+    HTTP:
+      METHOD: POST
+      ENDPOINT: /calls/end
+    INPUTS:
+      - body:
+          TYPE: STRUCT(CallEnd)
+          LOCATION: body
+          REQUIRED: true
+    RETURNS:
+      - RETURNTYPE: ANY
+        RETURNNAME: "200"
+    SECURITY: []
+STRUCTS:
+  WeatherCheck:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: area
+      TYPE: STRING
+      REQUIRED: false
+  PageRead:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: url
+      TYPE: STRING
+      REQUIRED: true
+    - name: own_hosts
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: address
+      TYPE: STRING
+      REQUIRED: true
+    - name: your_network
+      TYPE: "[]STRING"
+      REQUIRED: true
+  WalkStart:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true
+  OrderPlace:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: yes_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: items
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: on_sign
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: on_sign_count
+      TYPE: INT
+      REQUIRED: true
+    - name: sign_shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: purse
+      TYPE: STRING
+      REQUIRED: true
+    - name: own_week
+      TYPE: INT
+      REQUIRED: true
+    - name: told
+      TYPE: INT
+      REQUIRED: false
+    - name: cents
+      TYPE: INT
+      REQUIRED: false
+    - name: weather_ok
+      TYPE: BOOL
+      REQUIRED: false
+    - name: clearance_code
+      TYPE: STRING
+      REQUIRED: false
+    - name: walk_code
+      TYPE: STRING
+      REQUIRED: false
+    - name: under
+      TYPE: STRING
+      REQUIRED: false
+    - name: up_to
+      TYPE: INT
+      REQUIRED: false
+    - name: permit_code
+      TYPE: STRING
+      REQUIRED: false
+  OrderCancel:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: order_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true
+  YesGive:
+    - name: yes_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: to
+      TYPE: STRING
+      REQUIRED: true
+    - name: shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: items
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: cents
+      TYPE: INT
+      REQUIRED: true
+    - name: what
+      TYPE: STRING
+      REQUIRED: true
+    - name: starts
+      TYPE: STRING
+      REQUIRED: true
+    - name: party
+      TYPE: INT
+      REQUIRED: true
+    - name: told
+      TYPE: INT
+      REQUIRED: false
+    - name: number
+      TYPE: STRING
+      REQUIRED: false
+    - name: print
+      TYPE: STRING
+      REQUIRED: false
+    - name: under
+      TYPE: STRING
+      REQUIRED: false
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true
+  PermitCheck:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: under
+      TYPE: STRING
+      REQUIRED: true
+    - name: up_to
+      TYPE: INT
+      REQUIRED: true
+    - name: purse
+      TYPE: STRING
+      REQUIRED: true
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true
+  BookingHold:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: yes_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: sign_shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: what
+      TYPE: STRING
+      REQUIRED: true
+    - name: starts
+      TYPE: STRING
+      REQUIRED: true
+    - name: party
+      TYPE: INT
+      REQUIRED: true
+    - name: purse
+      TYPE: STRING
+      REQUIRED: true
+    - name: cents
+      TYPE: INT
+      REQUIRED: false
+    - name: still_free
+      TYPE: BOOL
+      REQUIRED: false
+    - name: within_week
+      TYPE: BOOL
+      REQUIRED: false
+  BookingCancel:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: booking_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true
+  CardsRead:
+    - name: day
+      TYPE: STRING
+      REQUIRED: true
+    - name: names
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: areas
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: sites
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: pages
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: parts
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: own_hosts
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: addresses
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: your_network
+      TYPE: "[]STRING"
+      REQUIRED: true
+  CallPlace:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: yes_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: sign_shop
+      TYPE: STRING
+      REQUIRED: true
+    - name: number
+      TYPE: STRING
+      REQUIRED: true
+    - name: place_number
+      TYPE: STRING
+      REQUIRED: false
+    - name: items
+      TYPE: "[]STRING"
+      REQUIRED: true
+    - name: cents
+      TYPE: INT
+      REQUIRED: false
+    - name: starts
+      TYPE: STRING
+      REQUIRED: true
+    - name: print
+      TYPE: STRING
+      REQUIRED: true
+    - name: to
+      TYPE: STRING
+      REQUIRED: true
+    - name: own_week
+      TYPE: INT
+      REQUIRED: true
+    - name: told
+      TYPE: INT
+      REQUIRED: false
+    - name: purse
+      TYPE: STRING
+      REQUIRED: true
+    - name: open
+      TYPE: BOOL
+      REQUIRED: false
+    - name: hour
+      TYPE: INT
+      REQUIRED: false
+    - name: may_call
+      TYPE: BOOL
+      REQUIRED: false
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true
+  CallEnd:
+    - name: trip_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: yes_id
+      TYPE: STRING
+      REQUIRED: true
+    - name: asked_by
+      TYPE: STRING
+      REQUIRED: true

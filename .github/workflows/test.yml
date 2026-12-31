@@ -1,0 +1,37 @@
+name: test
+on: [push, pull_request]
+# Nothing here can change the repo, and nothing here has a secret. A release doesn't wait for this either: Apple's computers run the same checks themselves, and the app's own tests too (docs/releasing.md).
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-26.04
+    # A small computer runs the files one after another, and on a slow day that takes more than 15 minutes. This only ends a run that hangs.
+    timeout-minutes: 25
+    env:
+      SWYTCHCODE_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  # A test with a date in it can pass today and fail for whoever tries it next week. So the helper's own run once more as if it were a year from now.
+  later:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      SWYTCHCODE_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+      - run: npm ci --ignore-scripts
+      - run: npm run test:later
+  # The app's own tests aren't here. They need a Mac, and a small computer took more than 25 minutes for them. docs/releasing.md says how to run them.

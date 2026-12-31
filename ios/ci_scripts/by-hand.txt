@@ -1,0 +1,4 @@
+# Builds that somebody sent to TestFlight by hand: a version, and the highest number it has there. A release of the same version has to be higher.
+0.1.0 202612271442
+0.1.0 202612290012
+0.1.0 202612291241

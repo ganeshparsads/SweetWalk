@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "defaults": {
+    "on_no_match": "deny"
+  },
+  "policies": [
+    {
+      "id": "a1-only-send",
+      "description": "A1: this folder can send an email and do nothing else. It can't read, search or delete one.",
+      "target": ["gmail.user.send.create1"],
+      "when": { "field": "$tool", "operator": "==", "value": "gmail.user.send.create1" },
+      "action": { "type": "ALLOW" },
+      "tests": [
+        { "name": "sending is allowed", "args": { "userId": "me", "raw": "x" }, "expect": "allow" }
+      ]
+    },
+    {
+      "id": "a2-daily-emails",
+      "description": "A2: at most 40 emails in 24 hours. The server already sends far fewer, so this only matters if it's broken.",
+      "target": ["gmail.user.send.create1"],
+      "when": { "operator": "rate", "window": "24h", "max": 40 },
+      "action": { "type": "RATE_LIMITED", "message": "That's 40 alerts in a day already" },
+      "tests": [
+        { "name": "the 40th goes", "before": [{ "tool": "gmail.user.send.create1", "times": 39, "ago": "1h" }], "args": { "userId": "me", "raw": "x" }, "expect": "allow" },
+        { "name": "the 41st doesn't", "before": [{ "tool": "gmail.user.send.create1", "times": 40, "ago": "1h" }], "args": { "userId": "me", "raw": "x" }, "expect": "block" }
+      ]
+    }
+  ]
+}

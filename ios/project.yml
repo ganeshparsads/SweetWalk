@@ -1,0 +1,187 @@
+# npm run project makes Detour.xcodeproj from this. Commit both: Apple builds the one in the repo.
+name: Detour
+options:
+  bundleIdPrefix: app.sweetwalk
+  deploymentTarget:
+    iOS: "27.0"
+packages:
+  DetourKit:
+    path: DetourKit
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+configFiles:
+  Debug: Detour.xcconfig
+  Release: Detour.xcconfig
+targets:
+  Detour:
+    type: application
+    platform: iOS
+    sources:
+      - Detour
+      - Shared
+      # Which of the places a map finds go with what was asked. The small model's test goes by the same file.
+      - path: ../shared/places.json
+        buildPhase: resources
+    dependencies:
+      - package: DetourKit
+      - target: DetourWidgets
+      - target: DetourKnock
+    # Has to stay the last step. Apple uploads whatever comes out of here, so a wrong app has to end the build now. On your own Mac it does nothing.
+    postBuildScripts:
+      - name: Look at what was built
+        script: '"${SRCROOT:?}/ci_scripts/built.sh"'
+        inputFiles: [$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH), $(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)]
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+    info:
+      path: Detour/Info.plist
+      properties:
+        CFBundleDisplayName: Sweet Walk
+        CFBundleName: Sweet Walk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # Only the color. The app's own first picture begins without the logo, because that lands in it. See Opening.
+        UILaunchScreen:
+          UIColorName: LaunchGround
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSSupportsLiveActivities: true
+        # Now and then iOS wakes it for a moment while it's closed, to look at the day ahead. When that is is up to iOS. OnPhone.look has the same name.
+        UIBackgroundModes: [fetch, remote-notification]
+        # The second one goes on while a place is being phoned for somebody who has put the phone away. CallWatch.name has the same name, and each call puts something of its own in place of the star.
+        BGTaskSchedulerPermittedIdentifiers: [app.sweetwalk.ios.look, app.sweetwalk.ios.call.*]
+        # The language is chosen in the phone's Settings, also by somebody who has only one language there.
+        UIPrefersShowingLanguageSettings: true
+        # Two things can be opened from outside, and neither changes anything by itself: practice, at sweetwalk://practice, and the page behind a friend's link, which gets here by sweetwalk://friend. In a copy without friends nothing comes of the second.
+        # The other apps for maps a place can open in. iOS says whether one is there only for these. MapsApp has the same names.
+        LSApplicationQueriesSchemes: [comgooglemaps, waze, tel, instagram-stories]
+        CFBundleURLTypes:
+          - CFBundleURLName: app.sweetwalk.ios
+            CFBundleURLSchemes: [sweetwalk]
+        ITSAppUsesNonExemptEncryption: false
+        NSLocationWhenInUseUsageDescription: Sweet Walk finds things near you. Only Apple Maps gets your exact location. The forecast and the rest get a rough area.
+        NSCalendarsFullAccessUsageDescription: So it finds the gap for a walk, and the one you pick keeps its place in your day. It only sees when you're busy, never what with.
+        # Two for Apple Health: reading what was measured during a walk, and putting the walk in with it. Only a copy with the right to it ever asks.
+        NSHealthShareUsageDescription: To show you the steps and calories from walks you take with Sweet Walk, if you turn that on, and to put what was measured on a walk into Health with it. Nobody else sees them unless you share them.
+        NSHealthUpdateUsageDescription: So a walk you've finished is in Health, and other apps can count it. The steps, distance and calories measured on the way go in with it.
+        # Lets it talk to a helper on this very network without a certificate, and changes nothing about the internet. The app as Apple gets it is tried out with one on the same Mac (npm run test:released).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        DetourHome: $(DETOUR_HOME)
+        DetourKey: $(DETOUR_KEY)
+        DetourRunner: $(DETOUR_RUNNER)
+        DetourRunnerKey: $(DETOUR_RUNNER_KEY)
+        DetourFriends: $(DETOUR_FRIENDS)
+        # Where in the keychain the app leaves the names beside the bells: in the place of its own that DetourKnock has. Apple's number for the team comes first, and only Xcode knows that.
+        DetourKnock: $(AppIdentifierPrefix)app.sweetwalk.ios.knock
+        # The very setting that signs it with its rights, so a copy knows whether it may ask Apple who somebody is.
+        DetourRights: $(DETOUR_RIGHTS)
+        # The ways back from Google's and Facebook's pages into this copy. iOS closes such a page only for the address it was opened with, so neither has to be among those above, and nothing outside can open the app by one.
+        DetourGoogle: $(DETOUR_GOOGLE)
+        DetourFacebook: $(DETOUR_FACEBOOK)
+        DetourMail: $(DETOUR_MAIL)
+        DetourPlus: $(DETOUR_PLUS)
+        DetourShared: $(DETOUR_SHARED)
+        DetourCommit: $(DETOUR_COMMIT)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # What friends and signing in take, and nothing else is ever asked for: a friend's link opens it right from a message, a friend's phone can ring this one and DetourKnock finds the names beside the bells, and whoever likes can sign in with Apple. Only a copy with a real address for friends asks for any of it.
+        CODE_SIGN_ENTITLEMENTS: $(DETOUR_RIGHTS)
+      configs:
+        # Only a copy for trying things out can have its helper on the same network, so only that one ever asks for it. inside.py stops a release that does.
+        Debug:
+          GENERATE_INFOPLIST_FILE: YES
+          INFOPLIST_KEY_NSLocalNetworkUsageDescription: To reach your helper, if it's on this network. Sweet Walk talks to nothing else on your network.
+  DetourWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [DetourWidgets, Shared]
+    dependencies:
+      - package: DetourKit
+    info:
+      path: DetourWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Sweet Walk
+        CFBundleName: Sweet Walk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios.widgets
+  # Opens what a friend's phone has sent and says it in our own words, before iOS shows anything. It asks for no right of its own, so all it has is one small place in the keychain. It takes the rules along and nothing that draws.
+  DetourKnock:
+    type: app-extension
+    platform: iOS
+    sources: [DetourKnock]
+    dependencies:
+      - package: DetourKit
+        product: DetourCore
+    info:
+      path: DetourKnock/Info.plist
+      properties:
+        CFBundleDisplayName: Sweet Walk
+        CFBundleName: Sweet Walk
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: DetourKnock.Knock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios.knock
+  DetourTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - DetourTests
+      - Journeys
+      # A shop on this very Mac, for the tests about paying. It's Apple's own way to try that out, and nobody is ever charged by it. No app has this file in it.
+      - path: Shop.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Detour
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  DetourUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [DetourUITests, Journeys]
+    dependencies:
+      - target: Detour
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Detour:
+    build:
+      targets:
+        Detour: all
+        DetourTests: [test]
+        DetourUITests: [test]
+    test:
+      targets: [DetourTests, DetourUITests]
+      # Without VoiceOver or a touch test the app doesn't say what's on its screen, and some logic tests press buttons by their names.
+      commandLineArguments:
+        "-ApplicationAccessibilityEnabled '<true/>'": true
+        "-AccessibilityEnabled '<true/>'": true
+  # The app as Apple gets it, with nothing staged in it, for the tests that `npm run test:released` does by touch.
+  Released:
+    build:
+      targets:
+        Detour: all
+        DetourUITests: [test]
+    run:
+      config: Release
+    test:
+      config: Release
+      targets: [DetourUITests]
+      # Somebody who's being a person in here (test/hands.mjs) can take an hour, and Xcode would film all of it.
+      captureScreenshotsAutomatically: false
+      preferredScreenCaptureFormat: screenshots

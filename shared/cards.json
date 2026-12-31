@@ -1,0 +1,665 @@
+{
+ "about": "What a place itself says about when it's open, what it sells and what's on, for the places a phone might suggest. The phone asks with cards, before it suggests anything, and what somebody is after isn't in it: the phone holds the answer against that by itself. At most eight places an ask, each with its name, the website the map lists, if there is one, and the area rounded to about a kilometer. day is the day it is where they are. The answer has one card for each place, in the same order. A card is null when nobody publishes anything about that place. more is true while some haven't been read yet, because that takes a while or went wrong, and then the same ask a few seconds later can know more. It's true or it isn't there. Times are what a clock at the place shows, without a zone, for the eight days from day on. hours.open is every stretch it's open in those days, in order, none touching the next, and one that goes past midnight ends on the next day. An empty list is a place that's shut on all of them. No hours at all means that we couldn't find any, not that they don't say. hours.by is site for their own website and map for OpenStreetMap. menu.all is what's on their own menu, with the part of the menu it's in and what it costs in cents. There's no price when it isn't clear which one it is. menu.whole is true only when all of the menu was read, and only then does something that isn't in it say anything. on.all is what's on in those days: when it starts, or only the day with allDay, and state is sold or off when nobody can get in. on.whole is true only when their calendar was read for all of those days, and only then does a day without anything say that nothing's on. on.by is site or Ticketmaster. still says whether a place is still there. still.is is gone for one that has closed for good, away for one on that list that's closed for now, and there for one that somebody has confirmed. still.by is site for their own website and Overture for the open list of places that Overture Maps Foundation publishes. A card only has there when it says nothing else, because everything else on it says so, too. still.at is where the closed one was on that list, as up to four spots that are right to about ten meters. The phone only says where a place is to about a kilometer, so only the phone can tell whether that's the very spot, and when it's more than 80 meters away, still doesn't count. A place that says on its own website that it has closed for good has hours without a stretch as well, so an app that doesn't know still takes it for shut. ways are where they take orders, tables and sign-ups, the same as links in shared/runner.json. The url of a show is its own page: on the place's website, or at a service that sells its tickets or takes its sign-ups. read is the day it was read, which can be some days ago. Everything that isn't known is left out. limits says how much there can be of anything, and neither side takes more. An app that's older than this never asks, and a helper that's older says no, which is the same as knowing nothing. call is where somebody can ask for a table or a spot, when they have no page for it: a US phone number in its three parts, by site or by map, and the phone looks at it again before it shows it. texts is true only when their own website says that they read texts there, and otherwise it's a call.",
+ "limits": {
+  "places": 8,
+  "days": 8,
+  "stretches": 32,
+  "dishes": 60,
+  "shows": 20,
+  "ways": 4,
+  "name": 60,
+  "url": 300
+ },
+ "asks": [
+  {
+   "v": 1,
+   "do": "cards",
+   "day": "2026-12-27",
+   "places": [
+    {
+     "name": "Lucky Fold",
+     "site": "https://luckyfold.example/",
+     "area": "45.52,-122.68"
+    },
+    {
+     "name": "The Kettle",
+     "site": "https://thekettle.example/",
+     "area": "45.52,-122.67"
+    },
+    {
+     "name": "Crumb & Sons",
+     "site": "https://crumbandsons.example/",
+     "area": "45.53,-122.68"
+    },
+    {
+     "name": "Slow Pour",
+     "area": "45.52,-122.68"
+    }
+   ]
+  },
+  {
+   "v": 1,
+   "do": "cards",
+   "day": "2026-12-27",
+   "places": [
+    {
+     "name": "Lucky Fold",
+     "site": "https://luckyfold.example/",
+     "area": "45.52,-122.68"
+    }
+   ]
+  }
+ ],
+ "refused": [
+  {
+   "why": "what somebody is after stays on the phone",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-12-27",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68",
+      "want": "dumplings"
+     }
+    ]
+   }
+  },
+  {
+   "why": "where a place is to the meter",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-12-27",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.5231,-122.6765"
+     }
+    ]
+   }
+  },
+  {
+   "why": "nine places",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-12-27",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     },
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     }
+    ]
+   }
+  },
+  {
+   "why": "no place at all",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-12-27",
+    "places": []
+   }
+  },
+  {
+   "why": "a day that isn't one",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-02-30",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     }
+    ]
+   }
+  },
+  {
+   "why": "a time, which nobody needs",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-12-27T19:10:00Z",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     }
+    ]
+   }
+  },
+  {
+   "why": "a website that isn't one",
+   "ask": {
+    "v": 1,
+    "do": "cards",
+    "day": "2026-12-27",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "file:///etc/passwd",
+      "area": "45.52,-122.68"
+     }
+    ]
+   }
+  },
+  {
+   "why": "another version",
+   "ask": {
+    "v": 2,
+    "do": "cards",
+    "day": "2026-12-27",
+    "places": [
+     {
+      "name": "Lucky Fold",
+      "site": "https://luckyfold.example/",
+      "area": "45.52,-122.68"
+     }
+    ]
+   }
+  }
+ ],
+ "numbers": {
+  "about": "What can be a place's own number. Everything under is rings at a door in the US or Canada, and nothing under never is ever shown or dialed.",
+  "is": [["503", "555", "0142"], ["212", "555", "0100"], ["800", "555", "0199"], ["604", "555", "0123"]],
+  "never": [["*72", "555", "0142"], ["503", "555", "014#"], ["503", "555", "0142,1"], ["503", "555"], ["503", "555", "0142", "9"], ["5035550142"], ["503", "5550", "142"], ["50", "3555", "0142"], ["103", "555", "0142"], ["003", "555", "0142"], ["503", "155", "0142"], ["911", "555", "0142"], ["503", "911", "0142"], ["555", "555", "0142"], ["503", "555", "1234"], ["503", "555", "5555"], ["900", "555", "0142"], ["503", "976", "0142"], ["809", "555", "0142"], ["876", "555", "0142"], ["473", "555", "0142"], ["441", "555", "0142"], ["\u0665\u0660\u0663", "555", "0142"], ["503", "555", "\uff10\uff11\uff14\uff12"], ["503", " 55", "0142"], ["", "", ""], []]
+ },
+ "answers": [
+  {
+   "about": "everything there can be",
+   "answer": {
+    "cards": [
+     {
+      "read": "2026-12-27",
+      "hours": {
+       "by": "site",
+       "open": [
+        [
+         "2026-12-27T11:00",
+         "2026-12-27T21:30"
+        ],
+        [
+         "2026-12-28T11:00",
+         "2026-12-28T21:30"
+        ],
+        [
+         "2026-12-29T11:00",
+         "2026-12-29T21:30"
+        ],
+        [
+         "2026-12-30T11:00",
+         "2026-12-30T21:30"
+        ],
+        [
+         "2026-12-31T11:00",
+         "2026-12-31T15:00"
+        ],
+        [
+         "2027-01-02T11:00",
+         "2027-01-02T22:30"
+        ],
+        [
+         "2027-01-03T11:00",
+         "2027-01-03T21:30"
+        ]
+       ]
+      },
+      "menu": {
+       "whole": true,
+       "all": [
+        {
+         "name": "Pork dumplings",
+         "in": "Dumplings",
+         "cents": 950
+        },
+        {
+         "name": "Chili crisp wontons",
+         "in": "Dumplings",
+         "cents": 1100
+        },
+        {
+         "name": "Dan dan noodles",
+         "in": "Noodles",
+         "cents": 1300
+        },
+        {
+         "name": "Tea of the day"
+        }
+       ]
+      },
+      "ways": [
+       {
+        "to": "order",
+        "url": "https://luckyfold.example/order"
+       }
+      ],
+      "call": {
+       "by": "site",
+       "number": [
+        "503",
+        "555",
+        "0142"
+       ],
+       "texts": true
+      }
+     },
+     {
+      "read": "2026-12-26",
+      "hours": {
+       "by": "map",
+       "open": [
+        [
+         "2026-12-27T17:00",
+         "2026-12-28T02:00"
+        ],
+        [
+         "2026-12-30T17:00",
+         "2026-12-30T23:00"
+        ],
+        [
+         "2026-12-31T17:00",
+         "2027-01-01T03:00"
+        ],
+        [
+         "2027-01-02T17:00",
+         "2027-01-03T02:00"
+        ],
+        [
+         "2027-01-03T17:00",
+         "2027-01-04T02:00"
+        ]
+       ]
+      },
+      "on": {
+       "whole": true,
+       "by": "site",
+       "all": [
+        {
+         "name": "Jo & the Slow Dogs",
+         "starts": "2026-12-27T20:00",
+         "ends": "2026-12-27T22:30",
+         "cents": 1500,
+         "url": "https://thekettle.example/jo"
+        },
+        {
+         "name": "Open mic",
+         "starts": "2026-12-30T19:00",
+         "cents": 0
+        },
+        {
+         "name": "New Year's Eve with Side B",
+         "starts": "2026-12-31T21:00",
+         "cents": 4000,
+         "state": "sold"
+        },
+        {
+         "name": "Priya's Piano Hour",
+         "starts": "2027-01-02T18:00",
+         "state": "off"
+        },
+        {
+         "name": "Poster show",
+         "starts": "2027-01-03",
+         "allDay": true,
+         "cents": 0
+        }
+       ]
+      },
+      "call": {
+       "by": "map",
+       "number": [
+        "503",
+        "555",
+        "0143"
+       ]
+      }
+     },
+     {
+      "read": "2026-12-27",
+      "hours": {
+       "by": "site",
+       "open": []
+      }
+     },
+     null
+    ]
+   }
+  },
+  {
+   "about": "one says that it has closed for good, a list says so about the next one, and the other two are still there",
+   "answer": {
+    "cards": [
+     {
+      "read": "2026-12-27",
+      "hours": {
+       "by": "site",
+       "open": []
+      },
+      "still": {
+       "is": "gone",
+       "by": "site"
+      }
+     },
+     {
+      "read": "2026-12-26",
+      "hours": {
+       "by": "map",
+       "open": [
+        [
+         "2026-12-27T11:00",
+         "2026-12-27T21:30"
+        ],
+        [
+         "2026-12-28T11:00",
+         "2026-12-28T21:30"
+        ],
+        [
+         "2026-12-29T11:00",
+         "2026-12-29T21:30"
+        ],
+        [
+         "2026-12-30T11:00",
+         "2026-12-30T21:30"
+        ]
+       ]
+      },
+      "still": {
+       "is": "gone",
+       "by": "Overture",
+       "at": [
+        "45.5204,-122.6702"
+       ]
+      }
+     },
+     {
+      "read": "2026-12-27",
+      "still": {
+       "is": "there",
+       "by": "site"
+      }
+     },
+     {
+      "read": "2026-12-02",
+      "still": {
+       "is": "there",
+       "by": "Overture"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "about": "a list says that one is closed for now, and there are two spots with that name",
+   "answer": {
+    "cards": [
+     {
+      "read": "2026-12-02",
+      "still": {
+       "is": "away",
+       "by": "Overture",
+       "at": [
+        "45.5204,-122.6802",
+        "45.5171,-122.6838"
+       ]
+      }
+     },
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "about": "two are still being read",
+   "answer": {
+    "cards": [
+     {
+      "read": "2026-12-27",
+      "hours": {
+       "by": "site",
+       "open": [
+        [
+         "2026-12-27T11:00",
+         "2026-12-27T21:30"
+        ],
+        [
+         "2026-12-28T11:00",
+         "2026-12-28T21:30"
+        ],
+        [
+         "2026-12-29T11:00",
+         "2026-12-29T21:30"
+        ],
+        [
+         "2026-12-30T11:00",
+         "2026-12-30T21:30"
+        ],
+        [
+         "2026-12-31T11:00",
+         "2026-12-31T15:00"
+        ],
+        [
+         "2027-01-02T11:00",
+         "2027-01-02T22:30"
+        ],
+        [
+         "2027-01-03T11:00",
+         "2027-01-03T21:30"
+        ]
+       ]
+      }
+     },
+     null,
+     null,
+     null
+    ],
+    "more": true
+   }
+  },
+  {
+   "about": "nobody publishes anything",
+   "answer": {
+    "cards": [
+     null
+    ]
+   }
+  },
+  {
+   "about": "everybody's looks at websites are used up for the day, so it's only what a map file has, and nothing more is on its way",
+   "answer": {
+    "cards": [
+     {
+      "read": "2026-12-27",
+      "hours": {
+       "by": "map",
+       "open": [
+        [
+         "2026-12-27T07:00",
+         "2026-12-27T15:00"
+        ]
+       ]
+      }
+     },
+     null
+    ]
+   }
+  }
+ ],
+ "holds": {
+  "about": "What a card means for somebody who gets there at arrive and stays for stay minutes, or the 20 that everybody gets. open is true, false, or null when nobody can say. until is when it shuts.",
+  "cases": [
+   {
+    "card": 0,
+    "arrive": "2026-12-27T12:00",
+    "open": true,
+    "until": "2026-12-27T21:30"
+   },
+   {
+    "card": 0,
+    "arrive": "2026-12-27T10:59",
+    "open": false
+   },
+   {
+    "card": 0,
+    "arrive": "2026-12-27T21:10",
+    "open": true,
+    "until": "2026-12-27T21:30"
+   },
+   {
+    "card": 0,
+    "arrive": "2026-12-27T21:11",
+    "open": false
+   },
+   {
+    "card": 0,
+    "arrive": "2027-01-01T13:00",
+    "open": false
+   },
+   {
+    "card": 1,
+    "arrive": "2026-12-28T01:30",
+    "open": true,
+    "until": "2026-12-28T02:00"
+   },
+   {
+    "card": 1,
+    "arrive": "2026-12-28T20:00",
+    "open": false
+   },
+   {
+    "card": 2,
+    "arrive": "2026-12-29T12:00",
+    "open": false
+   },
+   {
+    "card": 3,
+    "arrive": "2026-12-29T12:00",
+    "open": null
+   },
+   {
+    "card": 0,
+    "arrive": "2027-01-05T12:00",
+    "open": null
+   }
+  ]
+ },
+ "stays": {
+  "about": "What still means for a place at spot. is is gone, away or there, or null when nothing of it counts, because the closed one was somewhere else.",
+  "cases": [
+   {
+    "answer": 1,
+    "card": 0,
+    "spot": "45.523100,-122.676500",
+    "is": "gone"
+   },
+   {
+    "answer": 1,
+    "card": 1,
+    "spot": "45.520400,-122.670200",
+    "is": "gone"
+   },
+   {
+    "answer": 1,
+    "card": 1,
+    "spot": "45.521050,-122.670200",
+    "is": "gone"
+   },
+   {
+    "answer": 1,
+    "card": 1,
+    "spot": "45.521200,-122.670200",
+    "is": null
+   },
+   {
+    "answer": 1,
+    "card": 1,
+    "spot": "45.520400,-122.671150",
+    "is": "gone"
+   },
+   {
+    "answer": 1,
+    "card": 1,
+    "spot": "45.520400,-122.671400",
+    "is": null
+   },
+   {
+    "answer": 1,
+    "card": 2,
+    "spot": "45.530000,-122.680000",
+    "is": "there"
+   },
+   {
+    "answer": 1,
+    "card": 3,
+    "spot": "45.520000,-122.680000",
+    "is": "there"
+   },
+   {
+    "answer": 2,
+    "card": 0,
+    "spot": "45.517200,-122.683700",
+    "is": "away"
+   },
+   {
+    "answer": 2,
+    "card": 0,
+    "spot": "45.519000,-122.682000",
+    "is": null
+   },
+   {
+    "answer": 0,
+    "card": 0,
+    "spot": "45.523100,-122.676500",
+    "is": null
+   }
+  ]
+ }
+}
