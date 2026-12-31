@@ -71,13 +71,13 @@ export async function take(commit, { pace = { least: 2500, most: 20_000 } } = {}
   if ((await tool('git', '-C', ROOT, 'status', '--porcelain')).trim()) no('Something in this copy is changed, so the pictures would be of another app.');
   await room(); const kept = resolve(process.env.PICTURES_DIR || join(ROOT, '.build/pictures')), built = join(kept, 'built'), out = join(kept, head.slice(0, 8)), half = `${out}.half`; rmSync(half, { recursive: true, force: true });
   // The staged boards are only in a copy for development. None of our addresses and keys goes into it.
-  await tool('xcodebuild', 'build', '-project', join(ROOT, 'ios/Detour.xcodeproj'), '-scheme', 'Detour', '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', built, 'ONLY_ACTIVE_ARCH=YES', ...['HOME', 'KEY', 'SHARED', 'FRIENDS', 'RIGHTS', 'MAIL', 'RUNNER', 'RUNNER_KEY', 'COMMIT'].map(name => `DETOUR_${name}=`));
+  await tool('xcodebuild', 'build', '-project', join(ROOT, 'ios/SweetWalk.xcodeproj'), '-scheme', 'SweetWalk', '-configuration', 'Debug', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', built, 'ONLY_ACTIVE_ARCH=YES', ...['HOME', 'KEY', 'SHARED', 'FRIENDS', 'RIGHTS', 'MAIL', 'RUNNER', 'RUNNER_KEY', 'COMMIT'].map(name => `SWEETWALK_${name}=`));
   for (const { folder, like, size } of DEVICES) {
     const name = `Sweet Walk pictures, ${like}`, { devices } = JSON.parse(await sim('list', '-j')), udid = Object.values(devices).flat().find(d => d.name === name && d.isAvailable !== false)?.udid ?? (await sim('create', name, like)).trim(); mkdirSync(join(half, folder), { recursive: true });
     try {
       await sim('bootstatus', udid, '-b'); await sim('ui', udid, 'appearance', 'light'); await sim('ui', udid, 'content_size', 'large');
       await sim('status_bar', udid, 'override', '--time', '9:41', '--batteryState', 'charged', '--batteryLevel', '100', '--wifiBars', '3', '--cellularBars', '4', '--dataNetwork', 'wifi');
-      await sim('install', udid, join(built, 'Build/Products/Debug-iphonesimulator/Detour.app'));
+      await sim('install', udid, join(built, 'Build/Products/Debug-iphonesimulator/SweetWalk.app'));
       for (const [picture, staged] of Object.entries(PICTURES)) {
         await sim('launch', '--terminate-running-process', udid, APP, '-staged', ...staged, '-AppleLanguages', '(en)', '-AppleLocale', 'en_US'); const file = join(half, folder, `${picture}.png`), it = await still(udid, file, pace);
         try { writeFileSync(file, flat(it, size)); } catch (e) { if (e instanceof Told) no(`${folder}, ${picture}: ${e.message}`); throw e; }

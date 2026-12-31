@@ -24,8 +24,8 @@ export async function helper({ pays = 4000 } = {}) {
 }
 
 /** What Xcode is told. A copy for the pretend helper gets its address and its key, which is another one each time, and none of those in ios/Local.xcconfig. Without a commit it isn't a release for anybody, so nothing looks at it as one. */
-export const told = ({ where = PHONE, keep, at, runnerKey, todo = 'test', tests = 'ReleasedTests' }) => [todo, '-project', 'ios/Detour.xcodeproj', '-scheme', 'Released', '-destination', where, '-derivedDataPath', keep, `-only-testing:DetourUITests/${tests}`, 'DETOUR_COMMIT=',
-  ...(at ? ['DETOUR_HOME=', 'DETOUR_KEY=', 'DETOUR_SHARED=', 'DETOUR_FRIENDS=', 'DETOUR_RIGHTS=', 'DETOUR_MAIL=', 'DETOUR_GOOGLE=', 'DETOUR_FACEBOOK=', 'DETOUR_PLUS=', 'DETOUR_FINAL=', `DETOUR_RUNNER=${at}`, `DETOUR_RUNNER_KEY=${runnerKey}`] : [])];
+export const told = ({ where = PHONE, keep, at, runnerKey, todo = 'test', tests = 'ReleasedTests' }) => [todo, '-project', 'ios/SweetWalk.xcodeproj', '-scheme', 'Released', '-destination', where, '-derivedDataPath', keep, `-only-testing:SweetWalkUITests/${tests}`, 'SWEETWALK_COMMIT=',
+  ...(at ? ['SWEETWALK_HOME=', 'SWEETWALK_KEY=', 'SWEETWALK_SHARED=', 'SWEETWALK_FRIENDS=', 'SWEETWALK_RIGHTS=', 'SWEETWALK_MAIL=', 'SWEETWALK_GOOGLE=', 'SWEETWALK_FACEBOOK=', 'SWEETWALK_PLUS=', 'SWEETWALK_FINAL=', `SWEETWALK_RUNNER=${at}`, `SWEETWALK_RUNNER_KEY=${runnerKey}`] : [])];
 /** The lines somebody wants to see, of all that Xcode says. */
 export const isNews = line => /^(NOW|TOOK) |^test case .* (passed|failed|skipped)\b|\berror: |^\*\* TEST /i.test(line);
 

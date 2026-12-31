@@ -31,7 +31,7 @@ A copy that can't sign anybody in has no guests. There everything is as it was, 
 - **Profile and Settings** have it, and so does My data.
 - **Once by itself,** on the start board: after a guest's first finished walk, or the next time the app opens for whoever has had it for longer. Any answer is the end of it.
 
-**Only what works stands on the board.** When it comes up, the app asks our server which ways it has: Apple, Google, Facebook, email, always in that order. A server that doesn't answer, or one that's older than the question, has Apple alone. Google and Facebook also take [a way back](#what-each-way-takes) that this copy of the app was built with. The rule is one function, `shown` in [`Member.swift`](../ios/DetourKit/Sources/DetourCore/Member.swift).
+**Only what works stands on the board.** When it comes up, the app asks our server which ways it has: Apple, Google, Facebook, email, always in that order. A server that doesn't answer, or one that's older than the question, has Apple alone. Google and Facebook also take [a way back](#what-each-way-takes) that this copy of the app was built with. The rule is one function, `shown` in [`Member.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Member.swift).
 
 **Two ways are two accounts.** Nothing puts them together, because nobody could prove that they're one person's. So the app remembers on the device which way it was, also after signing out. Whoever takes another one then reads "An account for you exists through Google", with that way first and a new account second. It's forgotten when the account is deleted.
 
@@ -212,8 +212,8 @@ Apple works as soon as the server has the owner's key. The others are off until 
 
 | Way | On the server | In the app, in `ios/Local.xcconfig` |
 | --- | --- | --- |
-| Google | `GOOGLE_CLIENT`, the number of an iOS client at Google for the app's name. It has no secret | `DETOUR_GOOGLE`, the same number turned round: `com.googleusercontent.apps.` and what's before `.apps.googleusercontent.com` |
-| Facebook | `FACEBOOK_APP`, the app's number there | `DETOUR_FACEBOOK`, which is `fb` and that number |
+| Google | `GOOGLE_CLIENT`, the number of an iOS client at Google for the app's name. It has no secret | `SWEETWALK_GOOGLE`, the same number turned round: `com.googleusercontent.apps.` and what's before `.apps.googleusercontent.com` |
+| Facebook | `FACEBOOK_APP`, the app's number there | `SWEETWALK_FACEBOOK`, which is `fb` and that number |
 | Email | The binding `EMAIL`, which `node edge/cloud.mjs --email on` puts in. The domain has to be set up for sending at Cloudflare first, and only the owner can do that. The message comes from `signin` at the first address of ours | Nothing |
 
 `node edge/cloud.mjs` says which ways there are and how to put in the ones that are missing. None of the numbers is in the repo. When Xcode Cloud builds the app, the two for the app are `HELPER_GOOGLE` and `HELPER_FACEBOOK` ([Releasing](releasing.md)). Without one, that button isn't there.
@@ -226,7 +226,7 @@ Apple works as soon as the server has the owner's key. The others are off until 
 
 Made-up accounts come without Apple, without Google or Facebook, without a keychain, without a server and without an email, in a test copy: `-staged start -page signin`. With `-account out`, `offline`, `noapple`, `nohelper`, `refused`, `full`, `old`, `device`, `exists`, `nomail` or `often` nobody is signed in yet, and that's how it ends when you press the button. The code by email is always 135790. With `-ways apple,email` the made-up server has only those. With `-account in`, `ends`, `two`, `much`, `silent`, `away`, `key`, `stopped` or `elsewhere` somebody is, and that's how it stands with them. `-page account` is the page about it, and `-page deleteaccount` the last question before it's gone. The other places that ask are `-page betterplans`, `signinhelper` and `signinfriends`, and the boards of the first screens are `-staged door`, `guest` and `picks`.
 
-For the real thing a copy of the app has to have the right to ask Apple. That's the same line in `ios/Local.xcconfig` that lets a friend's link open it: `DETOUR_RIGHTS = Detour/Friends.entitlements`. Then switch on Sign in with Apple for the app's ID in your Apple account. A copy without that right says nothing about accounts. Neither does one with another name, like the one the tests use, because our server takes Apple's answer for this app only. That goes for Google, Facebook and email as well: without the right to ask Apple there are no accounts at all.
+For the real thing a copy of the app has to have the right to ask Apple. That's the same line in `ios/Local.xcconfig` that lets a friend's link open it: `SWEETWALK_RIGHTS = SweetWalk/Friends.entitlements`. Then switch on Sign in with Apple for the app's ID in your Apple account. A copy without that right says nothing about accounts. Neither does one with another name, like the one the tests use, because our server takes Apple's answer for this app only. That goes for Google, Facebook and email as well: without the right to ask Apple there are no accounts at all.
 
 `npm start` on your own computer can sign somebody in, too. The key for scrambling is made the first time and lies in `.runtime/people-key`. With `--offline` nobody can, and the app says so. At Cloudflare it's made from the owner's key, which `node edge/cloud.mjs` puts there anyway.
 
@@ -240,11 +240,11 @@ For the real thing a copy of the app has to have the right to ask Apple. That's 
 | How it ends at Apple | [`server/apple.mjs`](../server/apple.mjs) |
 | A code by email, and how many go out | [`server/codes.mjs`](../server/codes.mjs) |
 | The message | [`edge/letter.mjs`](../edge/letter.mjs) |
-| What the app keeps, and whom it asks in which order | [`Account.swift`](../ios/DetourKit/Sources/DetourCore/Account.swift), [`AccountKeeper.swift`](../ios/DetourKit/Sources/DetourCore/AccountKeeper.swift) |
-| Who is a guest, and what follows from that | [`Guest.swift`](../ios/DetourKit/Sources/DetourCore/Guest.swift) |
-| Which ways in stand on a board | [`Member.swift`](../ios/DetourKit/Sources/DetourCore/Member.swift) |
-| Apple's sheet | [`AppleSignIn.swift`](../ios/Detour/Services/AppleSignIn.swift) |
-| What Google's and Facebook's pages are asked, and the page itself | [`SignInPage.swift`](../ios/DetourKit/Sources/DetourCore/SignInPage.swift), [`WebSignIn.swift`](../ios/Detour/Services/WebSignIn.swift) |
-| The boards that ask, and what a guest reads | [`SignIn.swift`](../ios/Detour/Screens/SignIn.swift), and for an email address [`ByEmail.swift`](../ios/Detour/Screens/ByEmail.swift) |
-| The pages about an account | [`AccountPages.swift`](../ios/Detour/Screens/AccountPages.swift) |
-| The tests | [`test/people.test.mjs`](../test/people.test.mjs), [`test/workerd.test.mjs`](../test/workerd.test.mjs), [`AccountTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/AccountTests.swift) and [`WaysInTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/WaysInTests.swift) for the engine and [one more](../ios/DetourTests/AccountTests.swift) for the app, [`GuestTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/GuestTests.swift) for guests |
+| What the app keeps, and whom it asks in which order | [`Account.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Account.swift), [`AccountKeeper.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/AccountKeeper.swift) |
+| Who is a guest, and what follows from that | [`Guest.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Guest.swift) |
+| Which ways in stand on a board | [`Member.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Member.swift) |
+| Apple's sheet | [`AppleSignIn.swift`](../ios/SweetWalk/Services/AppleSignIn.swift) |
+| What Google's and Facebook's pages are asked, and the page itself | [`SignInPage.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/SignInPage.swift), [`WebSignIn.swift`](../ios/SweetWalk/Services/WebSignIn.swift) |
+| The boards that ask, and what a guest reads | [`SignIn.swift`](../ios/SweetWalk/Screens/SignIn.swift), and for an email address [`ByEmail.swift`](../ios/SweetWalk/Screens/ByEmail.swift) |
+| The pages about an account | [`AccountPages.swift`](../ios/SweetWalk/Screens/AccountPages.swift) |
+| The tests | [`test/people.test.mjs`](../test/people.test.mjs), [`test/workerd.test.mjs`](../test/workerd.test.mjs), [`AccountTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/AccountTests.swift) and [`WaysInTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/WaysInTests.swift) for the engine and [one more](../ios/SweetWalkTests/AccountTests.swift) for the app, [`GuestTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/GuestTests.swift) for guests |

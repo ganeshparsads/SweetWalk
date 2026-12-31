@@ -1,41 +1,41 @@
 """Looks at what a release is made of and says everything that's wrong with it. It names a thing, and never shows what it holds.
 
   inside.py settings            the helper's address and keys, the way the workflow has them
-  inside.py built Detour.app    the app, before Apple signs it
-  inside.py signed Detour.app   the app that Apple signed
-  inside.py by-hand Detour.app  an app that somebody archived on their own Mac (docs/releasing.md)
-  inside.py final Detour.app    an app for the App Store, before it's signed. built.sh asks for it when DETOUR_FINAL is set
-  inside.py for-review Detour.app  an app for the App Store the way Apple would get it
+  inside.py built SweetWalk.app    the app, before Apple signs it
+  inside.py signed SweetWalk.app   the app that Apple signed
+  inside.py by-hand SweetWalk.app  an app that somebody archived on their own Mac (docs/releasing.md)
+  inside.py final SweetWalk.app    an app for the App Store, before it's signed. built.sh asks for it when SWEETWALK_FINAL is set
+  inside.py for-review SweetWalk.app  an app for the App Store the way Apple would get it
   inside.py words               everything a release could say, in the repo as it is now. npm test asks for it
 """
 import json, os, plistlib, re, struct, subprocess, sys
 from pathlib import Path
 
-REPO, APP, WIDGETS, KNOCK = Path(__file__).resolve().parents[2], 'app.sweetwalk.ios', 'PlugIns/DetourWidgets.appex', 'PlugIns/DetourKnock.appex'
+REPO, APP, WIDGETS, KNOCK = Path(__file__).resolve().parents[2], 'app.sweetwalk.ios', 'PlugIns/SweetWalkWidgets.appex', 'PlugIns/SweetWalkKnock.appex'
 # Where the helper lives: the name of a public computer, without https://, a number or a slash.
 HOST = re.compile(r'(?!.*\.(?:local|localhost|lan|home|internal|test|example|invalid)$)(?!(?:.*\.)?example\.)(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}')
 KEY = re.compile(r'[A-Za-z0-9_-]{43}')
-SETTINGS = {'DETOUR_HOME': HOST, 'DETOUR_KEY': KEY, 'DETOUR_RUNNER': HOST, 'DETOUR_RUNNER_KEY': KEY}
+SETTINGS = {'SWEETWALK_HOME': HOST, 'SWEETWALK_KEY': KEY, 'SWEETWALK_RUNNER': HOST, 'SWEETWALK_RUNNER_KEY': KEY}
 # Where the letters between friends lie. It may be missing, and then there are no friends in the app.
-FRIENDS = 'DETOUR_FRIENDS'
+FRIENDS = 'SWEETWALK_FRIENDS'
 # Where people can write to us. It may be missing too, and then the app says nothing about that.
-MAIL = 'DETOUR_MAIL'
+MAIL = 'SWEETWALK_MAIL'
 LETTERS = re.compile(rf'[A-Za-z0-9._+-]+@{HOST.pattern}')
 # The ways back from Google's and Facebook's pages about signing in. Either may be missing, and then nobody signs in that way.
-GOOGLE, FACEBOOK = 'DETOUR_GOOGLE', 'DETOUR_FACEBOOK'
+GOOGLE, FACEBOOK = 'SWEETWALK_GOOGLE', 'SWEETWALK_FACEBOOK'
 BACKS = {GOOGLE: re.compile(r'com\.googleusercontent\.apps\.\d{6,20}-[a-z0-9]{10,64}'), FACEBOOK: re.compile(r'fb\d{5,20}')}
 # What Apple sells in the app. It may be missing as well, and then there's nothing to buy in it and no board about money.
-PLUS = 'DETOUR_PLUS'
+PLUS = 'SWEETWALK_PLUS'
 GOODS = re.compile(rf'{re.escape(APP)}(?:\.[a-z0-9]+)+')
 MAYBE = {FRIENDS: HOST, MAIL: LETTERS, **BACKS, PLUS: GOODS}
 # The one address the app keeps for good, as somebody has decided it. It isn't in the repo, and naming it is what says that an app is for the App Store.
-FINAL = 'DETOUR_FINAL'
+FINAL = 'SWEETWALK_FINAL'
 # Addresses that a host gives away with an account. They're gone or somebody else's when the account is, and every copy of the app would go on asking there.
 LENT = re.compile(r'(?:.*\.)?(?:workers\.dev|pages\.dev|trycloudflare\.com|onrender\.com|ngrok(?:-free)?\.(?:app|io|dev)|ts\.net|vercel\.app|netlify\.app|fly\.dev|herokuapp\.com|railway\.app)')
 # What the app may do on a phone beyond what every app may. Apple adds these four itself.
 RIGHTS = {'application-identifier', 'com.apple.developer.team-identifier', 'get-task-allow', 'beta-reports-active'}
 # And these five come with friends: a link to our own address opens the app, their phones can ring this one, the part that opens what they've sent finds the names beside the bells in its own place in the keychain, somebody can sign in with Apple, and finished walks can go into Apple Health. They're in one file, and the app offers the last two only when it was signed with that.
-LINKS, PUSH, PLACES, SIGN_IN, HEALTH, FILE = 'com.apple.developer.associated-domains', 'aps-environment', 'keychain-access-groups', 'com.apple.developer.applesignin', 'com.apple.developer.healthkit', 'Detour/Friends.entitlements'
+LINKS, PUSH, PLACES, SIGN_IN, HEALTH, FILE = 'com.apple.developer.associated-domains', 'aps-environment', 'keychain-access-groups', 'com.apple.developer.applesignin', 'com.apple.developer.healthkit', 'SweetWalk/Friends.entitlements'
 # Apple's number for the team, which comes before everything that's the team's. Nobody but Xcode knows it, and nothing here says it.
 TEAM = '$(AppIdentifierPrefix)'
 PROGRAM, OTHER_PROGRAMS = b'\xcf\xfa\xed\xfe', (b'\xce\xfa\xed\xfe', b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca', b'\xca\xfe\xba\xbf')
@@ -45,13 +45,13 @@ PRIVATE_ADDRESS = re.compile(rb'(?<![\d.])(?:10\.\d{1,3}|127\.\d{1,3}|192\.168|1
 STORE = ('final', 'for-review')
 # Apple takes no app that calls itself unfinished, and nobody should read what this one was called before. Swift keeps short words where a look at the program can't find them, so both the repo and the program are gone through.
 UNFINISHED = re.compile(r'\b(?:betas?|tests?|testing|testers?|demos?|trials?|coming soon|samples?|hackathons?|detours?|de prueba|de muestra|demostraci(?:o|ó)n(?:es)?|próximamente)\b', re.I)
-OUR_FILES = re.compile(r'(?:\S+ @ )?(?:ios/)?Detour/[\w./-]+:?')
+OUR_FILES = re.compile(r'(?:\S+ @ )?(?:ios/)?SweetWalk/[\w./-]+:?')
 # Practice says that its money is for testing, because it has to. Those sentences are the only exception, one by one. The names are for programs, and no person reads them.
 SAID = json.loads((REPO / 'ios/ci_scripts/words.json').read_text(encoding='utf-8'))
 wrong = []
 
 
-def theirs(name): return name.replace('DETOUR', 'HELPER')
+def theirs(name): return name.replace('SWEETWALK', 'HELPER')
 
 
 # Xcode may start this with a language in which our own files can't be read, so it's always said how they are written.
@@ -84,13 +84,13 @@ def final():
 
 def right_values(how):
     """What each setting has to be. For an app made by hand nobody knows the values, so only their shape counts."""
-    version = re.search(r'^MARKETING_VERSION = (.+)$', text(REPO / 'ios/Detour.xcconfig'), re.M)[1]
+    version = re.search(r'^MARKETING_VERSION = (.+)$', text(REPO / 'ios/SweetWalk.xcconfig'), re.M)[1]
     if how in STORE:
         # All three lead to the one address, and somebody has to be there who can be written to.
         known = final(); front = re.compile(re.escape(known)) if known else HOST
-        return {**right_values('by-hand'), 'DETOUR_HOME': front, 'DETOUR_RUNNER': front, FRIENDS: re.compile(f'(?:{front.pattern})?')}
-    if how == 'by-hand': return {**SETTINGS, FRIENDS: re.compile(f'(?:{HOST.pattern})?'), 'DETOUR_RIGHTS': re.compile(f'(?:{re.escape(FILE)})?'), MAIL: re.compile(f'(?:{LETTERS.pattern})?'), **{s: re.compile(f'(?:{way.pattern})?') for s, way in BACKS.items()}, PLUS: re.compile(f'(?:{GOODS.pattern})?'), 'DETOUR_SHARED': 'YES', 'DETOUR_COMMIT': re.compile('[0-9a-f]*'), 'MARKETING_VERSION': version, 'CURRENT_PROJECT_VERSION': re.compile('[1-9][0-9]*')}
-    return {**{s: os.environ[theirs(s)] for s in SETTINGS}, FRIENDS: os.environ.get(theirs(FRIENDS), ''), 'DETOUR_RIGHTS': FILE if os.environ.get(theirs(FRIENDS)) else '', MAIL: os.environ.get(theirs(MAIL), ''), **{s: os.environ.get(theirs(s), '') for s in BACKS}, PLUS: os.environ.get(theirs(PLUS), ''), 'DETOUR_SHARED': 'YES', 'DETOUR_COMMIT': os.environ['CI_COMMIT'], 'MARKETING_VERSION': version, 'CURRENT_PROJECT_VERSION': os.environ['CI_BUILD_NUMBER']}
+        return {**right_values('by-hand'), 'SWEETWALK_HOME': front, 'SWEETWALK_RUNNER': front, FRIENDS: re.compile(f'(?:{front.pattern})?')}
+    if how == 'by-hand': return {**SETTINGS, FRIENDS: re.compile(f'(?:{HOST.pattern})?'), 'SWEETWALK_RIGHTS': re.compile(f'(?:{re.escape(FILE)})?'), MAIL: re.compile(f'(?:{LETTERS.pattern})?'), **{s: re.compile(f'(?:{way.pattern})?') for s, way in BACKS.items()}, PLUS: re.compile(f'(?:{GOODS.pattern})?'), 'SWEETWALK_SHARED': 'YES', 'SWEETWALK_COMMIT': re.compile('[0-9a-f]*'), 'MARKETING_VERSION': version, 'CURRENT_PROJECT_VERSION': re.compile('[1-9][0-9]*')}
+    return {**{s: os.environ[theirs(s)] for s in SETTINGS}, FRIENDS: os.environ.get(theirs(FRIENDS), ''), 'SWEETWALK_RIGHTS': FILE if os.environ.get(theirs(FRIENDS)) else '', MAIL: os.environ.get(theirs(MAIL), ''), **{s: os.environ.get(theirs(s), '') for s in BACKS}, PLUS: os.environ.get(theirs(PLUS), ''), 'SWEETWALK_SHARED': 'YES', 'SWEETWALK_COMMIT': os.environ['CI_COMMIT'], 'MARKETING_VERSION': version, 'CURRENT_PROJECT_VERSION': os.environ['CI_BUILD_NUMBER']}
 
 
 def listed(folder, source, values):
@@ -123,8 +123,8 @@ def loaded(program):
 
 
 def lines():
-    """Every line that the app is made of, with its file, and whether it's only for us: in ios/Detour/Debug, or behind #if DEBUG anywhere else."""
-    folders = [REPO / 'ios' / d for d in ('Detour', 'Shared', 'DetourWidgets', 'DetourKnock', 'DetourKit/Sources')]
+    """Every line that the app is made of, with its file, and whether it's only for us: in ios/SweetWalk/Debug, or behind #if DEBUG anywhere else."""
+    folders = [REPO / 'ios' / d for d in ('SweetWalk', 'Shared', 'SweetWalkWidgets', 'SweetWalkKnock', 'SweetWalkKit/Sources')]
     for d in folders:
         if not any(d.rglob('*.swift')): wrong.append(f"nobody could tell which parts are only for us, because {d.relative_to(REPO)} has none")
     for f in (f for d in folders for f in d.rglob('*.swift')):
@@ -168,7 +168,7 @@ def unfinished(said):
 
 def values(it):
     """Everything a list says, however deep. Our own settings are looked at one by one elsewhere, and what they hold is never told."""
-    if isinstance(it, dict): return [v for k, x in it.items() if not k.startswith('Detour') for v in values(x)]
+    if isinstance(it, dict): return [v for k, x in it.items() if not k.startswith('SweetWalk') for v in values(x)]
     return [v for x in it for v in values(x)] if isinstance(it, list) else [it] if isinstance(it, str) else []
 
 
@@ -177,16 +177,16 @@ def words():
     heard, long = set(), False
     for f, line, ours in lines():
         # A tool of ours in the same folder isn't part of the app.
-        if ours or 'detour-' in f.parent.name: continue
+        if ours or 'sweetwalk-' in f.parent.name: continue
         if line.count('"""') % 2: long = not long; continue
         for said in [line.strip()] if long else quoted(line):
             heard.add(re.sub(r'%\d', '%', said))
             if word := unfinished(said): wrong.append(f'{f.relative_to(REPO)} says "{word}", which sounds unfinished: "{said}"')
-    for f in [*(REPO / 'ios').glob('Detour*/Info.plist'), *(REPO / 'ios/Detour').glob('*.lproj/*.strings'), REPO / 'shared/places.json']:
+    for f in [*(REPO / 'ios').glob('SweetWalk*/Info.plist'), *(REPO / 'ios/SweetWalk').glob('*.lproj/*.strings'), REPO / 'shared/places.json']:
         # The names of lists are for iOS. In a list of words both sides are, up to the last of them.
         for said in values(plistlib.loads(f.read_bytes())) if f.suffix == '.plist' else quoted(text(f).replace('\n', ' ')):
             if word := unfinished(said): wrong.append(f'{f.relative_to(REPO)} says "{word}", which sounds unfinished: "{said}"')
-    for gone in sorted({*SAID['practice'], *SAID['names']} - heard - {'Detour'}): wrong.append(f'ios/ci_scripts/words.json lets the app say "{gone}", and it doesn\'t any more')
+    for gone in sorted({*SAID['practice'], *SAID['names']} - heard): wrong.append(f'ios/ci_scripts/words.json lets the app say "{gone}", and it doesn\'t any more')
 
 
 def sentences(program):
@@ -225,7 +225,7 @@ def contents(app):
                 if re.search(rb'\b' + part + rb'\b', words): wrong.append(f'{name} has {part.decode()} in it, which is only for us')
         if PRIVATE_ADDRESS.search(words): wrong.append(f'{name} has the address of a computer on a private network in it')
         if b'/Users/' in words: wrong.append(f"{name} has a folder of somebody's Mac in it")
-    if programs != {'Detour', f'{WIDGETS}/DetourWidgets', f'{KNOCK}/DetourKnock'}: wrong.append(f"it has to have three programs, the app, its widget and what opens a friend's knock, and it has {len(programs)}: {', '.join(sorted(programs))}")
+    if programs != {'SweetWalk', f'{WIDGETS}/SweetWalkWidgets', f'{KNOCK}/SweetWalkKnock'}: wrong.append(f"it has to have three programs, the app, its widget and what opens a friend's knock, and it has {len(programs)}: {', '.join(sorted(programs))}")
     if not (app / 'places.json').is_file(): wrong.append('places.json is missing')
 
 
@@ -254,17 +254,17 @@ def signature(folder, bundle, place=None, friends=''):
 
 def app(how, path):
     values = right_values(how)
-    have = listed(path, 'Detour', {**values, 'DEVELOPMENT_LANGUAGE': 'en', 'EXECUTABLE_NAME': 'Detour', 'PRODUCT_BUNDLE_IDENTIFIER': APP})
-    listed(path / WIDGETS, 'DetourWidgets', {**values, 'DEVELOPMENT_LANGUAGE': 'en', 'EXECUTABLE_NAME': 'DetourWidgets', 'PRODUCT_BUNDLE_IDENTIFIER': f'{APP}.widgets'})
-    listed(path / KNOCK, 'DetourKnock', {**values, 'DEVELOPMENT_LANGUAGE': 'en', 'EXECUTABLE_NAME': 'DetourKnock', 'PRODUCT_BUNDLE_IDENTIFIER': f'{APP}.knock'})
+    have = listed(path, 'SweetWalk', {**values, 'DEVELOPMENT_LANGUAGE': 'en', 'EXECUTABLE_NAME': 'SweetWalk', 'PRODUCT_BUNDLE_IDENTIFIER': APP})
+    listed(path / WIDGETS, 'SweetWalkWidgets', {**values, 'DEVELOPMENT_LANGUAGE': 'en', 'EXECUTABLE_NAME': 'SweetWalkWidgets', 'PRODUCT_BUNDLE_IDENTIFIER': f'{APP}.widgets'})
+    listed(path / KNOCK, 'SweetWalkKnock', {**values, 'DEVELOPMENT_LANGUAGE': 'en', 'EXECUTABLE_NAME': 'SweetWalkKnock', 'PRODUCT_BUNDLE_IDENTIFIER': f'{APP}.knock'})
     if have.get('DTPlatformName') != 'iphoneos': wrong.append(f"{path.name} isn't made for an iPhone")
     # By hand nobody knows whether it should have friends. If it does, it has the rights as well.
-    if bool(have.get('DetourFriends')) != bool(have.get('DetourRights')): wrong.append(f'{path.name} has friends without the rights that go with them, or the rights without friends')
+    if bool(have.get('SweetWalkFriends')) != bool(have.get('SweetWalkRights')): wrong.append(f'{path.name} has friends without the rights that go with them, or the rights without friends')
     contents(path)
-    if how in STORE and not have.get('DetourMail'): wrong.append(f'{path.name} has no address where people can write to us ({MAIL}), and Apple wants one')
+    if how in STORE and not have.get('SweetWalkMail'): wrong.append(f'{path.name} has no address where people can write to us ({MAIL}), and Apple wants one')
     if how in STORE: words_inside(path)
     if how not in ('signed', 'for-review'): return
-    signature(path, APP, have.get('DetourKnock', ''), os.environ.get(theirs(FRIENDS), '') if how == 'signed' else have.get('DetourFriends', ''))
+    signature(path, APP, have.get('SweetWalkKnock', ''), os.environ.get(theirs(FRIENDS), '') if how == 'signed' else have.get('SweetWalkFriends', ''))
     signature(path / WIDGETS, f'{APP}.widgets')
     signature(path / KNOCK, f'{APP}.knock')
     # Apple writes this into a build that can never leave the team, and shows it as Internal in TestFlight.

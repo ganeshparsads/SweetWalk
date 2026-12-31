@@ -21,7 +21,7 @@ test('the page for help says where to write to us, and without that it is not th
   for (const wrong of [undefined, '', 'madeup', 'https://sweetwalk.example', `<b>Jo</b> <${MAIL}>`]) for (const method of ['GET', 'HEAD']) { const r = await get({ CONTACT: wrong }, 'en', method); assert.equal(r.status, 404, `${wrong}`); assert.equal(await r.text(), ''); }
 });
 test('what it says somebody can tap is called that in the app, and both languages say the same', () => {
-  const app = ['YouPages', 'Around', 'FriendsPage', 'FriendScreens', 'AccountPages'].map(f => read(`ios/Detour/Screens/${f}.swift`)).join('\n'), spanish = read('ios/DetourKit/Sources/DetourCore/Spanish.swift'), names = lang => [...JSON.stringify(WORDS[lang]).matchAll(/“([^”]+)”/g)].map(m => m[1]), es = names('es'); assert.equal(names('en').length, 6);
+  const app = ['YouPages', 'Around', 'FriendsPage', 'FriendScreens', 'AccountPages'].map(f => read(`ios/SweetWalk/Screens/${f}.swift`)).join('\n'), spanish = read('ios/SweetWalkKit/Sources/SweetWalkCore/Spanish.swift'), names = lang => [...JSON.stringify(WORDS[lang]).matchAll(/“([^”]+)”/g)].map(m => m[1]), es = names('es'); assert.equal(names('en').length, 6);
   names('en').forEach((name, i) => { assert.ok(app.includes(`"${name}"`), name); assert.ok(spanish.includes(`"${name}": "${es[i]}"`), es[i]); }); assert.deepEqual(WORDS.en.parts.map(([, t]) => t.includes('%')), WORDS.es.parts.map(([, t]) => t.includes('%')));
 });
 test('a server is only ready for the App Store with a way to write to us, an end to accounts at Apple, open practice, and no real shop for test money', () => {

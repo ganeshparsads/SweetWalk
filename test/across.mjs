@@ -1,4 +1,4 @@
-// The server for the phone's own tests: the very front and the very object that Cloudflare runs, and somebody who shares no line with the app. One order in on each line, one answer out. `ios/DetourKit/Tests/DetourCoreTests/Across.swift` starts it, and it ends when nobody's there any more.
+// The server for the phone's own tests: the very front and the very object that Cloudflare runs, and somebody who shares no line with the app. One order in on each line, one answer out. `ios/SweetWalkKit/Tests/SweetWalkCoreTests/Across.swift` starts it, and it ends when nobody's there any more.
 // Each test has a world of its own, with a clock that says what the test says.
 import { createInterface } from 'node:readline';
 import front from '../edge/worker.mjs';

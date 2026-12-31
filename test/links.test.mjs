@@ -71,7 +71,7 @@ test('what is a number on the phone is one here, and nothing else is', () => {
   for (const n of is) { assert.deepEqual(numberOf(n.join('')), n); assert.ok(isNumber(n), n.join()); } for (const n of never) assert.equal(isNumber(n), false, JSON.stringify(n));
   // And both stay away from the same countries.
   const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), codes = text => text.match(/\d{3}/g).sort();
-  assert.deepEqual(codes(/static let far: Set<String> = \[(.*?)\]/.exec(read('ios/DetourKit/Sources/DetourCore/Service.swift'))[1]), codes(/const FAR = (.*?);/.exec(read('agent/links.mjs'))[1]));
+  assert.deepEqual(codes(/static let far: Set<String> = \[(.*?)\]/.exec(read('ios/SweetWalkKit/Sources/SweetWalkCore/Service.swift'))[1]), codes(/const FAR = (.*?);/.exec(read('agent/links.mjs'))[1]));
 });
 test('a website of their own has an ordinary name, and those that ask programs to stay away are none', () => {
   for (const [site, is] of [['https://luckyfold.example/', 'https://luckyfold.example/'], ['http://www.luckyfold.example', 'http://www.luckyfold.example/'], ['https://LuckyFold.example/shops/9?x=1#hours', 'https://luckyfold.example/shops/9?x=1'], ['https://yelpingdogs.example/', 'https://yelpingdogs.example/'], ['https://b\u00fccher.example/', 'https://xn--bcher-kva.example/']]) assert.equal(ownSite(site)?.href, is);
@@ -83,13 +83,13 @@ test('the phone knows the same services by the same addresses', () => {
   // "yelp(reservations)?\.com" is two of them.
   const spell = host => { const m = /\(([^()]*)\)(\??)/.exec(host); return m ? [...m[1].split('|'), ...(m[2] ? [''] : [])].flatMap(way => spell(host.replace(m[0], way))) : [host.replaceAll('\\.', '.')]; };
   const helper = all(read('agent/links.mjs').match(/^const SERVICES = \{\n([\s\S]*?)^\};/m)[1], /(?:'([^']+)'|(\w+)): \/\(\^\|\\\.\)(.*?)\$\//g, spell);
-  const phone = all(read('ios/DetourKit/Sources/DetourCore/Service.swift'), /"([^"]+)": \[("[^\]]+)\]/g, hosts => [...hosts.matchAll(/"([^"]+)"/g)].map(m => m[1]));
+  const phone = all(read('ios/SweetWalkKit/Sources/SweetWalkCore/Service.swift'), /"([^"]+)": \[("[^\]]+)\]/g, hosts => [...hosts.matchAll(/"([^"]+)"/g)].map(m => m[1]));
   assert.deepEqual(Object.keys(helper), ['table', 'order', 'spot']); assert.ok(Object.values(helper).every(all => Object.keys(all).length > 8)); assert.deepEqual(helper.table.Yelp, ['yelp.com', 'yelpreservations.com']); assert.deepEqual(phone, helper);
 });
 test('there is one list of services, one way to call a number, and one place where a message is written', () => {
-  const root = new URL('../', import.meta.url), all = ['agent', 'server', 'gate', 'edge', 'ios/Detour', 'ios/DetourKit/Sources'].flatMap(dir => readdirSync(new URL(`${dir}/`, root), { recursive: true }).filter(f => /\.(mjs|swift)$/.test(f)).map(f => `${dir}/${f}`)).filter(f => !f.includes('/Debug/'));
-  const texts = new Map(all.map(f => [f, readFileSync(new URL(f, root), 'utf8')])), which = is => [...texts].filter(([, text]) => is.test(text)).map(([f]) => f).sort(), KIT = 'ios/DetourKit/Sources/DetourCore'; assert.ok(all.length > 80);
+  const root = new URL('../', import.meta.url), all = ['agent', 'server', 'gate', 'edge', 'ios/SweetWalk', 'ios/SweetWalkKit/Sources'].flatMap(dir => readdirSync(new URL(`${dir}/`, root), { recursive: true }).filter(f => /\.(mjs|swift)$/.test(f)).map(f => `${dir}/${f}`)).filter(f => !f.includes('/Debug/'));
+  const texts = new Map(all.map(f => [f, readFileSync(new URL(f, root), 'utf8')])), which = is => [...texts].filter(([, text]) => is.test(text)).map(([f]) => f).sort(), KIT = 'ios/SweetWalkKit/Sources/SweetWalkCore'; assert.ok(all.length > 80);
   // The street and the attacks play places that have such a link on their page.
   for (const host of ['resy.com', 'opentable.com', 'exploretock.com', 'sevenrooms.com', 'eventbrite.com', 'luma.com', 'dice.fm', 'axs.com']) assert.deepEqual(which(new RegExp(`\\b${host.replace('.', '\\\\?\\.')}\\b`)).filter(f => !['server/street.mjs', 'server/attacks.mjs'].includes(f)), ['agent/links.mjs', `${KIT}/Service.swift`], host);
-  assert.deepEqual(which(/["'`](?:tel|sms|telprompt|facetime):/).filter(f => f !== 'server/street.mjs'), ['ios/Detour/Services/Outside.swift', `${KIT}/Service.swift`], 'only Page makes one, and only Outside asks iOS whether it can'); assert.deepEqual(which(/MFMessageCompose/), ['ios/Detour/Services/Outside.swift']);
+  assert.deepEqual(which(/["'`](?:tel|sms|telprompt|facetime):/).filter(f => f !== 'server/street.mjs'), ['ios/SweetWalk/Services/Outside.swift', `${KIT}/Service.swift`], 'only Page makes one, and only Outside asks iOS whether it can'); assert.deepEqual(which(/MFMessageCompose/), ['ios/SweetWalk/Services/Outside.swift']);
 });

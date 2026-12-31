@@ -61,7 +61,7 @@ both('a body that goes on and on is cut off', async ({ knock, sent }) => {
   assert.equal((await knock('/runner', { body: endless })).status, 404); assert.ok(given < 20, `${given} KB`); assert.equal(sent.length, 0);
 });
 both('where the phone is calling from stays at Cloudflare', async ({ knock, phone, sent, key }) => {
-  const headers = { authorization: `Bearer ${key}`, 'x-forwarded-for': '203.0.113.7', cookie: 'a=b', 'user-agent': 'Detour/1' };
+  const headers = { authorization: `Bearer ${key}`, 'x-forwarded-for': '203.0.113.7', cookie: 'a=b', 'user-agent': 'SweetWalk/1' };
   await knock('/runner', { body: phone.sealed(rules).bytes, headers }); await knock('/answers', { type: 'application/json', body: answer, headers });
   assert.deepEqual(sent.map(s => Object.keys(s.headers)), [['content-type'], ['content-type', 'authorization']]); assert.ok(!JSON.stringify(sent.map(s => [s.url, s.headers])).includes('203.0.113.7'));
 });

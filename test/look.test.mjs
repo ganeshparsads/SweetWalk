@@ -1,9 +1,9 @@
-// What can be read off the app's screens without a Mac: whether everybody can read and reach them, and that no screen orders, pays or tells anything by itself. Tests in the app measure real boards (ios/DetourTests, ios/DetourUITests).
+// What can be read off the app's screens without a Mac: whether everybody can read and reach them, and that no screen orders, pays or tells anything by itself. Tests in the app measure real boards (ios/SweetWalkTests, ios/SweetWalkUITests).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
-const screens = new URL('../ios/Detour/Screens/', import.meta.url), files = readdirSync(screens).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(f, screens), 'utf8')]);
+const screens = new URL('../ios/SweetWalk/Screens/', import.meta.url), files = readdirSync(screens).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(f, screens), 'utf8')]);
 /** Every struct on its own, so a rule can ask what's in the same one. */
 const structs = files.flatMap(([f, code]) => code.split(/\n(?=(?:private )?struct )/).slice(1).map(it => [it.match(/struct (\w+)/)[1], it.split('\n}\n')[0].replace(/^ *\/\/.*$/gm, ''), f]));
 const lines = wrong => files.flatMap(([f, code]) => code.split('\n').flatMap((l, i) => wrong(l.replace(/\/\/.*/, ''), f) ? [`${f}:${i + 1} ${l.trim()}`] : []));
@@ -24,15 +24,15 @@ test('a button that can\'t be pressed yet can still be read', () => {
   for (const it of styles) assert.ok(it.includes('paint.fadedColor'), it.slice(0, 60));
 });
 test('the language can be changed where iOS has it, and what iOS asks for us is in every language the app speaks', () => {
-  const at = p => readFileSync(new URL(`../ios/${p}`, import.meta.url), 'utf8'), keys = l => [...at(`Detour/${l}.lproj/InfoPlist.strings`).matchAll(/^"(\w+)" = "[^"]+";$/gm)].map(m => m[1]).sort();
+  const at = p => readFileSync(new URL(`../ios/${p}`, import.meta.url), 'utf8'), keys = l => [...at(`SweetWalk/${l}.lproj/InfoPlist.strings`).matchAll(/^"(\w+)" = "[^"]+";$/gm)].map(m => m[1]).sort();
   assert.match(at('project.yml'), /^        UIPrefersShowingLanguageSettings: true$/m); assert.ok(keys('en').length >= 4); assert.deepEqual(keys('es'), keys('en'));
 });
 // What the plan costs, for how long and which days are free is what Apple says, in the money and the language of whoever reads it. A price that's typed in is wrong for somebody.
 test('what the plan costs is only ever what Apple says, and one file asks Apple', () => {
   const all = at => { const from = new URL(at, import.meta.url); return readdirSync(from, { recursive: true }).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(f, from), 'utf8').replace(/#if DEBUG[^]*?#endif/g, '').replace(/\/\/.*$/gm, '')]); };
-  const app = all('../ios/Detour/').filter(([f]) => !f.startsWith('Debug/')), core = all('../ios/DetourKit/Sources/'); assert.ok(app.length > 30 && core.length > 40, 'the scan is looking in the right place');
+  const app = all('../ios/SweetWalk/').filter(([f]) => !f.startsWith('Debug/')), core = all('../ios/SweetWalkKit/Sources/'); assert.ok(app.length > 30 && core.length > 40, 'the scan is looking in the right place');
   assert.deepEqual([...app, ...core].filter(([, code]) => /(?<![\d.])4[.,]99(?!\d)|\bplus\.monthly\b|"[^"\n]*(?:\$|€|£) ?\d+[.,]\d\d[^"\n]*(?:month|mes)\b/.test(code)).map(([f]) => f), []);
-  assert.deepEqual([...app, ...core].filter(([, code]) => /import StoreKit|\bSKTest|\bTransaction\./.test(code)).map(([f]) => f), ['Services/AppleShop.swift']); assert.match(app.find(([f]) => f === 'Services/AppleShop.swift')[1], /forInfoDictionaryKey: "DetourPlus"/);
+  assert.deepEqual([...app, ...core].filter(([, code]) => /import StoreKit|\bSKTest|\bTransaction\./.test(code)).map(([f]) => f), ['Services/AppleShop.swift']); assert.match(app.find(([f]) => f === 'Services/AppleShop.swift')[1], /forInfoDictionaryKey: "SweetWalkPlus"/);
   // The tests have a shop of their own, with a product that isn't the real one.
   assert.equal(JSON.parse(readFileSync(new URL('../ios/Shop.storekit', import.meta.url), 'utf8')).subscriptionGroups[0].subscriptions[0].productID, 'app.sweetwalk.ios.plus.madeup'); assert.doesNotMatch(readFileSync(new URL('../ios/project.yml', import.meta.url), 'utf8'), /storeKitConfiguration/);
 });
@@ -43,7 +43,7 @@ test('nobody types a card in here, and no screen opens a page to pay on by itsel
   const day = files.find(([f]) => f === 'DayPicture.swift')[1], toSettings = (l, f) => l.includes('{ if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) } }') || /openURL\(InSettings\.(?:ours|notifications)\.url\)/.test(l) || f === 'DayPicture.swift' && l.includes('openURL(place.url)');
   assert.match(day, /enum InSettings: CaseIterable \{\n    case ours, notifications\n    @MainActor var url: URL \{ URL\(string: self == \.ours \? UIApplication\.openSettingsURLString : UIApplication\.openNotificationSettingsURLString\)! \}\n\}/); assert.match(day, /struct ToSettings: View \{\n    let words: String, size: Font, place: InSettings\n/); assert.equal(day.split('openURL(place.url)').length, 2);
   assert.deepEqual(lines((l, f) => /pay\(on:|\bCheckout\b|openURL\(|\bLink\(/.test(l) && !toSettings(l, f)), []); assert.equal(lines(l => /model\.pay\(\)/.test(l)).length, 2, 'the scan is looking in the right place');
-  const outside = readFileSync(new URL('../ios/Detour/Services/Outside.swift', import.meta.url), 'utf8'), pay = outside.slice(outside.indexOf('func pay(on page: Checkout)')).split('\n    }\n')[0];
+  const outside = readFileSync(new URL('../ios/SweetWalk/Services/Outside.swift', import.meta.url), 'utf8'), pay = outside.slice(outside.indexOf('func pay(on page: Checkout)')).split('\n    }\n')[0];
   assert.match(pay, /browser\.visit\(page\.url\)/); assert.doesNotMatch(pay, /browser\.app|UIApplication/); assert.doesNotMatch(pay.split('\n').find(l => l.includes('ReceiptLine')), /url|link/); assert.match(outside, /var visit:.*SFSafariViewController\(url: url\)/);
 });
 // JourneyTests measures the buttons it presses, but it only meets today's words. In June the month before is "May", which is 34 points wide.
@@ -86,8 +86,8 @@ test('the helper orders nothing until an amount is set, and only the slider sets
 test('no screen says by itself who said it', () => assert.deepEqual(lines(l => /say\("(US weather service|You said go anyway)"\)/.test(l)), []));
 // "The most it may spend in a week" alone sounded as if it could spend that much without a word. Whoever has let it order by itself reads that there, and up to how much.
 test('wherever a week\'s limit is shown it says whether every order is asked about first', () => {
-  const kit = f => readFileSync(new URL(`../ios/DetourKit/Sources/DetourCore/${f}`, import.meta.url), 'utf8'), shows = structs.filter(([, it]) => /\bRules\.weeks\b|\bbudget\(/.test(it)); assert.ok(shows.length >= 1); for (const [name, it] of shows) assert.match(it, /words\.asks\(model\.stall, now: model\.now\)|words\.lettingItOrder\(/, name);
-  const all = readdirSync(new URL('../ios/DetourKit/Sources/DetourCore/', import.meta.url)).filter(f => f.endsWith('.swift') && !['Spanish.swift', 'LastLook.swift', 'Permit.swift', 'Call.swift'].includes(f)).flatMap(f => kit(f).split('\n').filter(l => /budget\([^)]*week/.test(l)).map(l => [f, l])); assert.ok(all.length >= 3, 'the scan is looking in the right place');
+  const kit = f => readFileSync(new URL(`../ios/SweetWalkKit/Sources/SweetWalkCore/${f}`, import.meta.url), 'utf8'), shows = structs.filter(([, it]) => /\bRules\.weeks\b|\bbudget\(/.test(it)); assert.ok(shows.length >= 1); for (const [name, it] of shows) assert.match(it, /words\.asks\(model\.stall, now: model\.now\)|words\.lettingItOrder\(/, name);
+  const all = readdirSync(new URL('../ios/SweetWalkKit/Sources/SweetWalkCore/', import.meta.url)).filter(f => f.endsWith('.swift') && !['Spanish.swift', 'LastLook.swift', 'Permit.swift', 'Call.swift'].includes(f)).flatMap(f => kit(f).split('\n').filter(l => /budget\([^)]*week/.test(l)).map(l => [f, l])); assert.ok(all.length >= 3, 'the scan is looking in the right place');
   // The last look has it as well, and that's where it asks. So have the board that a yes in advance is given on and the one before a call.
   assert.deepEqual(all.filter(([, l]) => !/ \+ asksFirst\b| \+ \(asks \?\? asksFirst\)|and by itself up to|it won't order anything/.test(l)).map(([f, l]) => `${f}: ${l.trim().slice(0, 160)}`), [], 'a new place that shows it says so too');
 });
@@ -100,26 +100,26 @@ test('looking farther says when it changes a setting for good', () => {
 test('of the places somebody wants to go only a name they type goes to the map', () => {
   assert.match(structs.find(([n]) => n === 'WishesPage')[1], /await model\.places\(called: words\)/);
   // Nothing that's sent is made from the list: only the look and the page read it.
-  const core = new URL('../ios/DetourKit/Sources/DetourCore/', import.meta.url), reads = readdirSync(core).filter(f => /\bwishes(ToGo|Done|ToLookFor)?\b\s*[.({]/.test(readFileSync(new URL(f, core), 'utf8').replace(/\/\/.*$/gm, '').replace(/(about|note|asked)\.wishes/g, ''))); assert.ok(reads.length > 3, 'the scan is looking in the right place');
+  const core = new URL('../ios/SweetWalkKit/Sources/SweetWalkCore/', import.meta.url), reads = readdirSync(core).filter(f => /\bwishes(ToGo|Done|ToLookFor)?\b\s*[.({]/.test(readFileSync(new URL(f, core), 'utf8').replace(/\/\/.*$/gm, '').replace(/(about|note|asked)\.wishes/g, ''))); assert.ok(reads.length > 3, 'the scan is looking in the right place');
   assert.deepEqual(reads.filter(f => !['SavedPlace.swift', 'Stall.swift', 'Look.swift', 'Note.swift', 'You.swift', 'WantToGo.swift'].includes(f)), []);
 });
 // Three things that iOS does by itself: a comma behind each line it joins, also behind a full stop ("home by 1:18., Wet and 55°."); a row that's made twice loses VoiceOver its place when the other one comes; and the last line of a text has no size when the one before it ends in "\n", so no finger finds it.
 test('what VoiceOver reads is whole, stays where it is, and can be found by a finger', () => {
   assert.deepEqual(lines(l => /children: \.combine/.test(l)), []); assert.deepEqual(lines(l => /accessibilityLabel\("\\\([^"]*\), \\\(/.test(l)), [], 'a name that\'s put together by hand goes through `aloud`'); assert.ok(lines(l => /\.readsAsOne\(/.test(l)).length > 15, 'the scan is looking in the right place');
   assert.deepEqual(lines(l => /ViewThatFits/.test(l) && !/ViewThatFits\(in: \.vertical\)/.test(l)), []);
-  const kit = f => readFileSync(new URL(`../ios/DetourKit/Sources/DetourCore/${f}`, import.meta.url), 'utf8').split('\n').filter(l => !/^\s*\/\//.test(l)); assert.deepEqual(lines(l => l.includes('\\n') && !l.includes('.hidden()')), []);
+  const kit = f => readFileSync(new URL(`../ios/SweetWalkKit/Sources/SweetWalkCore/${f}`, import.meta.url), 'utf8').split('\n').filter(l => !/^\s*\/\//.test(l)); assert.deepEqual(lines(l => l.includes('\\n') && !l.includes('.hidden()')), []);
   // What goes into the calendar isn't on a board.
   assert.deepEqual([...kit('Words.swift'), ...kit('Spanish.swift')].filter(l => l.includes('\\n') && !/^\s*note: \(note/.test(l)), []); assert.match(kit('Words.swift').join('\n'), /static let newLine = "\\u\{2028\}"/);
 });
 // Whom they've ticked is between them and their phone until a yes with the names on it.
 test('nothing that reaches a server, a map or a log knows who is ticked', () => {
-  const app = readdirSync(new URL('../Services/', screens)).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(`../Services/${f}`, screens), 'utf8')]), core = new URL('../../DetourKit/Sources/DetourCore/', screens), kit = readdirSync(core).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(f, core), 'utf8')]);
+  const app = readdirSync(new URL('../Services/', screens)).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(`../Services/${f}`, screens), 'utf8')]), core = new URL('../../SweetWalkKit/Sources/SweetWalkCore/', screens), kit = readdirSync(core).filter(f => f.endsWith('.swift')).map(f => [f, readFileSync(new URL(f, core), 'utf8')]);
   assert.ok(app.length > 5 && kit.length > 50, 'the scan is looking in the right place'); const knows = ([, code]) => /\b(ticked|ticks|leftOut|Ticked)\b(?! by| along)/.test(code.replace(/\/\/.*/g, ''));
   assert.deepEqual(app.filter(knows).map(([f]) => f), []); assert.deepEqual(kit.filter(knows).map(([f]) => f).sort(), ['Party.swift', 'Stall.swift', 'Together.swift']);
 });
 // Swift stops the app at launch when a table has a line twice, and doesn't say which.
 test('every line in Spanish is there once', () => {
-  const code = readFileSync(new URL('../ios/DetourKit/Sources/DetourCore/Spanish.swift', import.meta.url), 'utf8'), tables = code.split(/static let \w+: \[String: String\] = \[/).slice(1).map(t => t.slice(0, t.search(/\n    \]/)));
+  const code = readFileSync(new URL('../ios/SweetWalkKit/Sources/SweetWalkCore/Spanish.swift', import.meta.url), 'utf8'), tables = code.split(/static let \w+: \[String: String\] = \[/).slice(1).map(t => t.slice(0, t.search(/\n    \]/)));
   assert.equal(tables.length, 2);
   for (const table of tables) { const keys = [...table.matchAll(/"((?:[^"\\]|\\.)*)":\s*"(?:[^"\\]|\\.)*"/g)].map(m => m[1]); assert.ok(keys.length > 50); assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i), []); }
 });
@@ -144,7 +144,7 @@ test('when: the page is its question and three answers', () => {
   for (const [name, code] of [['WhenScreen', page], ['WhenCards', cards]]) assert.doesNotMatch(code, /TheirDay|DayPicture|DayLines|WhatItSees|WhatItNeeds|letItSee|\.lets\b|\.sees\b|\.needs\b/, `${name} has more on it than the question`);
   assert.deepEqual([...page.matchAll(/\bsay\("([^"]+)"\)/g)].map(m => m[1]), ['When?', 'Get me moving', "I'm in the mood for"], 'the question and the line at the top'); assert.doesNotMatch(page, /\bButton\b/);
   // What there is to pick from is the core's to say, and it says three at the most: later today is only there while there is some of it.
-  assert.match(page, /WhenCards\(times: model\.times\(for: what, asOf: now, from: earliest\)/); assert.match(readFileSync(new URL('../ios/DetourKit/Sources/DetourCore/When.swift', import.meta.url), 'utf8'), /return \[Choice\(when: \.now, [^\n]*\), later, tomorrow \?\? Choice\(when: \.tomorrow\)\]\.compactMap/);
+  assert.match(page, /WhenCards\(times: model\.times\(for: what, asOf: now, from: earliest\)/); assert.match(readFileSync(new URL('../ios/SweetWalkKit/Sources/SweetWalkCore/When.swift', import.meta.url), 'utf8'), /return \[Choice\(when: \.now, [^\n]*\), later, tomorrow \?\? Choice\(when: \.tomorrow\)\]\.compactMap/);
   // What the weather service warns of comes before everything else that's said about a time, on each. If it comes in while somebody's reading, the tap that was on its way doesn't count.
   assert.match(cards, /Group \{\n\s*if let warning = means\.warning \{ Warns\(words: warning\)[^\n]*\}\n\s*Text\(means\.leave\)[^\n]*\n\s*Text\(means\.sky \?\? " "\)/); assert.equal(cards.split('lines(time.means)').length, 3, 'on the card and under the slider'); assert.match(cards, /\.buttonStyle\(Pressed\(\)\)\.landing\("[^\n]*"\)\.steady\(time\.means\.warning\)\n/);
   // Later today and tomorrow are only their words until one is opened.

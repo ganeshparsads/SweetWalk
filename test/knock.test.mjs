@@ -10,9 +10,9 @@ const list = path => Object.fromEntries([...at(path).matchAll(/<key>([^<]+)<\/ke
 const target = name => at('project.yml').match(new RegExp(`^  ${name}:\\n((?:    .*\\n|\\n|  #.*\\n)+)`, 'm'))[1];
 
 test('it is one file that reads names and keys, and it can reach nobody', () => {
-  assert.deepEqual(readdirSync(new URL('../ios/DetourKnock/', import.meta.url)).sort(), ['Info.plist', 'Knock.swift']);
-  const code = bare(at('DetourKnock/Knock.swift'));
-  assert.deepEqual([...code.matchAll(/^import (\w+)$/gm)].map(m => m[1]).sort(), ['DetourCore', 'Foundation', 'Security', 'UserNotifications'], 'nothing that draws, and nothing that talks to anybody');
+  assert.deepEqual(readdirSync(new URL('../ios/SweetWalkKnock/', import.meta.url)).sort(), ['Info.plist', 'Knock.swift']);
+  const code = bare(at('SweetWalkKnock/Knock.swift'));
+  assert.deepEqual([...code.matchAll(/^import (\w+)$/gm)].map(m => m[1]).sort(), ['Foundation', 'Security', 'SweetWalkCore', 'UserNotifications'], 'nothing that draws, and nothing that talks to anybody');
   assert.doesNotMatch(code, /URLSession|https?:|Network|UserDefaults|group\.|\bprint\(|NSLog|Logger|os_log/, 'it asks nobody, tells nobody and writes nothing into a log');
   // It looks once, in one place, and can't put anything there or take it away.
   assert.deepEqual([...code.matchAll(/\bSecItem\w+/g)].map(m => m[0]), ['SecItemCopyMatching']); assert.deepEqual([...code.matchAll(/kSecAttr\w+: ([^,\]]+)/g)].map(m => m[1]), ['Knocker.place']);
@@ -22,17 +22,17 @@ test('it is one file that reads names and keys, and it can reach nobody', () => 
 });
 
 test('it asks for no right, and all it can get at is a place of its own in the keychain', () => {
-  const its = target('DetourKnock'), app = target('Detour'), widgets = target('DetourWidgets');
+  const its = target('SweetWalkKnock'), app = target('SweetWalk'), widgets = target('SweetWalkWidgets');
   assert.doesNotMatch(its, /ENTITLEMENTS/); assert.doesNotMatch(widgets, /ENTITLEMENTS/); assert.ok(its.includes('PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios.knock\n'));
-  assert.deepEqual([...its.matchAll(/product: (\w+)/g)].map(m => m[1]), ['DetourCore'], 'it takes the rules along, and no picture');
+  assert.deepEqual([...its.matchAll(/product: (\w+)/g)].map(m => m[1]), ['SweetWalkCore'], 'it takes the rules along, and no picture');
   // Every program can read what lies under its own name without asking. The app is let in there as well, and its own name stays first: whatever it keeps without naming a place, like the key for friends, goes on lying where nobody else can look.
-  const rights = list('Detour/Friends.entitlements'); assert.deepEqual(rights['keychain-access-groups'], ['$(AppIdentifierPrefix)app.sweetwalk.ios', '$(AppIdentifierPrefix)app.sweetwalk.ios.knock']);
-  assert.ok(app.includes('DetourKnock: $(AppIdentifierPrefix)app.sweetwalk.ios.knock\n')); assert.equal(list('Detour/Info.plist').DetourKnock, rights['keychain-access-groups'][1], 'and the app says it leaves them right there');
-  const knock = at('DetourKnock/Info.plist'); assert.ok(knock.includes('<string>com.apple.usernotifications.service</string>') && knock.includes('<string>DetourKnock.Knock</string>')); assert.match(at('DetourKnock/Knock.swift'), /^final class Knock: UNNotificationServiceExtension \{$/m, 'iOS finds it by that name');
+  const rights = list('SweetWalk/Friends.entitlements'); assert.deepEqual(rights['keychain-access-groups'], ['$(AppIdentifierPrefix)app.sweetwalk.ios', '$(AppIdentifierPrefix)app.sweetwalk.ios.knock']);
+  assert.ok(app.includes('SweetWalkKnock: $(AppIdentifierPrefix)app.sweetwalk.ios.knock\n')); assert.equal(list('SweetWalk/Info.plist').SweetWalkKnock, rights['keychain-access-groups'][1], 'and the app says it leaves them right there');
+  const knock = at('SweetWalkKnock/Info.plist'); assert.ok(knock.includes('<string>com.apple.usernotifications.service</string>') && knock.includes('<string>SweetWalkKnock.Knock</string>')); assert.match(at('SweetWalkKnock/Knock.swift'), /^final class Knock: UNNotificationServiceExtension \{$/m, 'iOS finds it by that name');
 });
 
 test('what iOS says when nothing could be opened is there in both languages, word for word what the app would say', () => {
-  const words = l => [...at(`Detour/${l}.lproj/Localizable.strings`).matchAll(/^"([^"]+)" = "([^"]+)";$/gm)].map(m => [m[1], m[2]]);
+  const words = l => [...at(`SweetWalk/${l}.lproj/Localizable.strings`).matchAll(/^"([^"]+)" = "([^"]+)";$/gm)].map(m => [m[1], m[2]]);
   assert.deepEqual(words('en'), [[SAYS, SAYS]]); const [[key, spanish], ...more] = words('es'); assert.deepEqual([key, more], [SAYS, []]);
-  assert.ok(at('DetourKit/Sources/DetourCore/Spanish.swift').includes(`"${SAYS}": "${spanish}"`)); assert.ok(at('DetourKit/Sources/DetourCore/Along.swift').includes(`static let unopened = "${SAYS}"`));
+  assert.ok(at('SweetWalkKit/Sources/SweetWalkCore/Spanish.swift').includes(`"${SAYS}": "${spanish}"`)); assert.ok(at('SweetWalkKit/Sources/SweetWalkCore/Along.swift').includes(`static let unopened = "${SAYS}"`));
 });

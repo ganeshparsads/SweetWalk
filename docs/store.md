@@ -97,7 +97,7 @@ At many restaurants it can put your order together, too. You see what's in it an
 
 Look at each one before Apple does. Apple's map is a real one in them, so its streets need the internet.
 
-Leave this out until the app sells its paid plan (`DETOUR_PLUS` names it), and then put it after the first part. Apple wants the price and the length on the page as well, and shows them there by itself:
+Leave this out until the app sells its paid plan (`SWEETWALK_PLUS` names it), and then put it after the first part. Apple wants the price and the length on the page as well, and shows them there by itself:
 
 ```text
 WALKS PLANNED FOR YOU
@@ -147,7 +147,7 @@ The app is for the United States. Elsewhere there is no forecast, so it asks how
 "Privacy policy" and "Write to us" are at the foot of Settings.
 ```
 
-When the app sells its paid plan (`DETOUR_PLUS` names it), "Nothing digital is sold, so there are no in-app purchases." goes, and this takes its place under ORDERS AND MONEY. The subscription goes in for review together with that version, with a picture of the board that says what it costs:
+When the app sells its paid plan (`SWEETWALK_PLUS` names it), "Nothing digital is sold, so there are no in-app purchases." goes, and this takes its place under ORDERS AND MONEY. The subscription goes in for review together with that version, with a picture of the board that says what it costs:
 
 ```text
 "Plan my walks" (Settings, "How often", after a suggestion) opens Apple's monthly plan: price, canceling, "Restore purchases", "Terms", "Not now".
@@ -155,7 +155,7 @@ When the app sells its paid plan (`DETOUR_PLUS` names it), "Nothing digital is s
 
 ## App privacy
 
-Apple shows this on the app's page. By its definition something is collected when we, or somebody we pass it on to, can still get at it once the answer is out. The app's own file for Apple, `ios/Detour/PrivacyInfo.xcprivacy`, says the same, and so does [our policy](../edge/privacy.mjs). `test/privacy.test.mjs` holds the three together, and it knows every table that our server writes into.
+Apple shows this on the app's page. By its definition something is collected when we, or somebody we pass it on to, can still get at it once the answer is out. The app's own file for Apple, `ios/SweetWalk/PrivacyInfo.xcprivacy`, says the same, and so does [our policy](../edge/privacy.mjs). `test/privacy.test.mjs` holds the three together, and it knows every table that our server writes into.
 
 **Nothing is used to track anybody.** Cloudflare runs our server, so all of this is on its computers.
 

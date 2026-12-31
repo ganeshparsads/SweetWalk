@@ -480,7 +480,7 @@ npx wrangler@4.177.0 secret put BETA_URL --name detour
 npx wrangler@4.177.0 secret put STORE_URL --name detour
 ```
 
-What we do with what we hear about people is at `/privacy`, in English and in Spanish, and [the app leads there](sources.md#what-they-learn-about-you). "We" is whoever runs that server, so read [the words](../edge/privacy.mjs) before you put it up for others. A test holds them to the code: everybody who's asked is named, and it says how long everything stays. It fails too when a word changes and the date doesn't. It doesn't say where people can write to you until you've put in an address, the one the app has as `DETOUR_MAIL`. In Europe the page also has to say who you are, a person or a company. For that, put the name in front: `Jo Madeup <hello@sweetwalk.example>`.
+What we do with what we hear about people is at `/privacy`, in English and in Spanish, and [the app leads there](sources.md#what-they-learn-about-you). "We" is whoever runs that server, so read [the words](../edge/privacy.mjs) before you put it up for others. A test holds them to the code: everybody who's asked is named, and it says how long everything stays. It fails too when a word changes and the date doesn't. It doesn't say where people can write to you until you've put in an address, the one the app has as `SWEETWALK_MAIL`. In Europe the page also has to say who you are, a person or a company. For that, put the name in front: `Jo Madeup <hello@sweetwalk.example>`.
 
 ```
 npx wrangler@4.177.0 secret put CONTACT --name detour

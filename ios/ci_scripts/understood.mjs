@@ -15,7 +15,7 @@ const { asks, calls, paying, practice, tricks, account } = shared('runner'), not
 
 const forReview = process.argv[2] === 'for-review', byHand = forReview || process.argv[2] === 'by-hand', file = at('ios/Local.xcconfig'); if (byHand && !existsSync(file)) stop('There is no ios/Local.xcconfig, so nobody knows which helper this app will have.');
 const lines = byHand ? readFileSync(file, 'utf8') : readFileSync(0, 'utf8'), set = name => new RegExp(`^${name} *= *(.*?) *$`, 'm').exec(lines)?.[1] ?? '';
-const [runner, key, friends] = byHand ? ['DETOUR_RUNNER', 'DETOUR_RUNNER_KEY', 'DETOUR_FRIENDS'].map(set) : lines.split('\n'); if (!runner || !key) stop('This app has no helper, so there is nobody to ask.');
+const [runner, key, friends] = byHand ? ['SWEETWALK_RUNNER', 'SWEETWALK_RUNNER_KEY', 'SWEETWALK_FRIENDS'].map(set) : lines.split('\n'); if (!runner || !key) stop('This app has no helper, so there is nobody to ask.');
 
 const near = /^(\d+(\.\d+){3}|localhost)(:\d+)?$/, page = (host, path) => `${near.test(host) ? 'http' : 'https'}://${host}${path}`; let asker; try { asker = createAsker(key); } catch { stop("The key to the helper isn't one."); }
 /** It may be asleep, or the line may be bad, so it's asked three times. What went wrong could name the address, so only its code is said. */
@@ -40,7 +40,7 @@ if (friends) {
 }
 // Apple reads the page for help, and so does everybody the App Store sends there. It has to have the very address that's in the app.
 if (forReview) {
-  const mail = set('DETOUR_MAIL'), said = await told({ do: 'ready' }), help = mail && front && await get(page(front, '/support')); if (!mail) stop('This app has no address where people can write to us (DETOUR_MAIL), and Apple wants one.');
+  const mail = set('SWEETWALK_MAIL'), said = await told({ do: 'ready' }), help = mail && front && await get(page(front, '/support')); if (!mail) stop('This app has no address where people can write to us (SWEETWALK_MAIL), and Apple wants one.');
   if (said?.ready !== true) stop(`The helper says it isn't ready for the App Store${Array.isArray(said?.lacks) && said.lacks.length ? `. It lacks ${said.lacks.map(w => String(w).replace(/[^a-z]/g, '')).join(', ')}` : ''}. \`node edge/cloud.mjs\` says how to put in what's missing.`);
   if (!help?.ok || !(await help.text()).includes(`href="mailto:${mail}"`)) stop("The page for help, at /support, isn't there or has another address than the app.");
   console.log('The helper is ready for the App Store.');

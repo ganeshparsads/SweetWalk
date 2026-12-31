@@ -206,7 +206,7 @@ async function start(name, args) {
   if (existsSync(at)) no(before && isAlive(before.pid) ? `${name} is on the way already.` : `There's a record called ${name} already, and it stays. Take another name.`);
   if (!/^(\.\.|\.build)(\/|$)/.test(inside)) no('The record can\'t be where the repo would keep it.');
   if (process.platform === 'darwin') (await import('./app.mjs')).atHome(KEPT);
-  await room(); if (!existsSync(join(PRODUCTS, 'Detour.app/Info.plist'))) no('There\'s no app yet. node test/hands.mjs build makes it.');
+  await room(); if (!existsSync(join(PRODUCTS, 'SweetWalk.app/Info.plist'))) no('There\'s no app yet. node test/hands.mjs build makes it.');
   const { devices, devicetypes } = JSON.parse(await sim('list', '-j')), named = Object.values(devices).flat().find(d => d.name === it.on && d.isAvailable !== false), kind = devicetypes.find(t => t.identifier === named?.deviceTypeIdentifier)?.name;
   if (kind && it.like && kind !== it.like) no(`${it.on} is an ${kind} already. Give the other one a name with --on.`);
   it.like = kind ?? it.like ?? 'iPhone 17'; const udid = named?.udid ?? (await sim('create', it.on, it.like)).trim();
@@ -224,8 +224,8 @@ async function start(name, args) {
   const run = [...told({ todo: 'test-without-building', tests: 'HandsTests', where: `platform=iOS Simulator,id=${udid}`, keep: BUILT }), '-parallel-testing-enabled', 'NO', '-collect-test-diagnostics', 'never', '-resultBundlePath', join(at, 'run.xcresult')];
   // However it ends, the simulator goes off with it.
   const child = spawn('/bin/sh', ['-c', 'udid=$1; shift; "$@"; exec xcrun simctl shutdown "$udid"', 'hands', udid, 'xcodebuild', ...run], { cwd: ROOT, detached: true, stdio: ['ignore', log, log], env: { ...process.env, TEST_RUNNER_HANDS: at } }); child.unref();
-  const helper = helps((await maybe(tool('plutil', '-extract', 'DetourRunner', 'raw', '-o', '-', join(PRODUCTS, 'Detour.app/Info.plist')))).trim());
-  note(at, { session: name, at: now(), ...it, helper, built: statSync(join(PRODUCTS, 'Detour.app/Info.plist')).mtime.toISOString() }); writeFileSync(join(at, 'session.json'), JSON.stringify({ udid, pid: child.pid, ears: it.ears }));
+  const helper = helps((await maybe(tool('plutil', '-extract', 'SweetWalkRunner', 'raw', '-o', '-', join(PRODUCTS, 'SweetWalk.app/Info.plist')))).trim());
+  note(at, { session: name, at: now(), ...it, helper, built: statSync(join(PRODUCTS, 'SweetWalk.app/Info.plist')).mtime.toISOString() }); writeFileSync(join(at, 'session.json'), JSON.stringify({ udid, pid: child.pid, ears: it.ears }));
   try { return `It's ${it.on}, and the app knows ${helper}. The record is in ${at}\n${await step(at, 'open', [], 300)}`; }
   catch (e) { const why = readFileSync(join(at, 'run.log'), 'utf8').split('\n').filter(l => /\berror: |^\*\* TEST /.test(l)).slice(0, 5); if (e instanceof Told && why.length) no([e.message, ...why].join('\n')); throw e; }
 }

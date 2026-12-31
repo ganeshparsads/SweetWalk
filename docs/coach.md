@@ -13,7 +13,7 @@ There's no model of your own. Everybody gets the same one, DeepSeek at [Adaption
 | Says how much this week | Code, and never the model | `aimOf` |
 | Makes a short list for next time | Code. What it hardly knows gets its turn now and then | `ideas` |
 | Picks one from the list, and says why | The model. Without an answer it's the first on the list | `told`, `heard` |
-| Decides what goes on your sign | Your phone, which still checks that it's near, open and dry | `coached` in [`Coach.swift`](../ios/DetourKit/Sources/DetourCore/Coach.swift) |
+| Decides what goes on your sign | Your phone, which still checks that it's near, open and dry | `coached` in [`Coach.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Coach.swift) |
 
 ## A little further, and never too much
 

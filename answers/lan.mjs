@@ -18,8 +18,8 @@ export const address = (all = networkInterfaces()) => Object.values(all).flat().
 const isDomain = at => /^([a-z\d]([a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/.test(at ?? '');
 /** Sets our own lines in Local.xcconfig and leaves the rest as it was. Without `friends` a copy of the app has none. With them at a domain, their links open the app by themselves, and that's a right it has to be signed with. */
 export const withHome = (text, { home, key, runner, runnerKey, friends }) => {
-  const kept = text.split('\n').filter(l => !/^\s*DETOUR_(HOME|KEY|RUNNER|RUNNER_KEY|FRIENDS|RIGHTS)\s*=/.test(l)).join('\n').trimEnd();
-  const lines = { HOME: home, KEY: key, RUNNER: runner, RUNNER_KEY: runnerKey, ...(friends && { FRIENDS: friends }), ...(isDomain(friends) && { RIGHTS: 'Detour/Friends.entitlements' }) };
-  return `${kept ? `${kept}\n` : ''}${Object.entries(lines).map(([name, value]) => `DETOUR_${name} = ${value}\n`).join('')}`;
+  const kept = text.split('\n').filter(l => !/^\s*SWEETWALK_(HOME|KEY|RUNNER|RUNNER_KEY|FRIENDS|RIGHTS)\s*=/.test(l)).join('\n').trimEnd();
+  const lines = { HOME: home, KEY: key, RUNNER: runner, RUNNER_KEY: runnerKey, ...(friends && { FRIENDS: friends }), ...(isDomain(friends) && { RIGHTS: 'SweetWalk/Friends.entitlements' }) };
+  return `${kept ? `${kept}\n` : ''}${Object.entries(lines).map(([name, value]) => `SWEETWALK_${name} = ${value}\n`).join('')}`;
 };
 export function pointAppHere(path, lines) { secret(path, withHome(existsSync(path) ? readFileSync(path, 'utf8') : '', lines)); }

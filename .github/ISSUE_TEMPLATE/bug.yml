@@ -1,0 +1,24 @@
+name: Something's broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Found a security problem? Please don't report it here. SECURITY.md says how. Leave your address and other personal details out.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Device and version
+      placeholder: iPhone 17, iOS 27.0, Sweet Walk 0.3.1

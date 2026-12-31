@@ -95,7 +95,7 @@ What does open is still read like something from a stranger. A name has to be on
 
 ### Nasty words
 
-A name, what somebody is asked along to and what the place is called are the only words that get from one phone to another. [`Manners.swift`](../ios/DetourKit/Sources/DetourCore/Manners.swift) looks at each of them twice: when it's written, and again when it arrives. Our server can't do that, because it can't read any of them.
+A name, what somebody is asked along to and what the place is called are the only words that get from one phone to another. [`Manners.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Manners.swift) looks at each of them twice: when it's written, and again when it arrives. Our server can't do that, because it can't read any of them.
 
 It has a short list of slurs and swear words in English and Spanish, and knows how people write around one: longer, spelled out, with signs, or with letters of another alphabet. A name like that can't be picked, and the page says so. A friend who takes one later keeps the name you know. A link from somebody with one leads nowhere. What for and where are left out, and the rest of the plan stays.
 
@@ -240,13 +240,13 @@ The key is a secret of the part of our server that keeps the boxes. The containe
 | The boxes, and their door | [`edge/friends.mjs`](../edge/friends.mjs), and [`server/friends.mjs`](../server/friends.mjs) for a computer at home |
 | Ringing a phone at Apple | [`edge/push.mjs`](../edge/push.mjs) |
 | The small page, and the file for Apple | [`edge/page.mjs`](../edge/page.mjs) |
-| What any way of keeping friends has to promise | `Crew` in [`Friends.swift`](../ios/DetourKit/Sources/DetourCore/Friends.swift). Another one could take the place of this one, and no page would change |
-| Letters, and what they're put together from | [`Letters.swift`](../ios/DetourKit/Sources/DetourCore/Letters.swift), [`Book.swift`](../ios/DetourKit/Sources/DetourCore/Book.swift), [`Boxes.swift`](../ios/DetourKit/Sources/DetourCore/Boxes.swift) |
-| What a friend is asked along to, and what a knock says | [`Along.swift`](../ios/DetourKit/Sources/DetourCore/Along.swift) |
-| Who is ticked for a walk, and what a suggestion says about them | [`Party.swift`](../ios/DetourKit/Sources/DetourCore/Party.swift) |
-| What a plan knows about whoever comes along | [`Together.swift`](../ios/DetourKit/Sources/DetourCore/Together.swift) |
-| The boards for it, and the one button that asks | [`AlongScreens.swift`](../ios/Detour/Screens/AlongScreens.swift), and "With a friend" in [`StallModel.swift`](../ios/Detour/StallModel.swift) |
-| The part that opens a knock | [`Knock.swift`](../ios/DetourKnock/Knock.swift). What it says is decided at `Rung` in `Along.swift` |
-| The keychain, the names beside the bells, and the one file on the phone | [`Keyring.swift`](../ios/Detour/Services/Keyring.swift) |
-| The tests, which run against the server's own code | [`LettersTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/LettersTests.swift), [`AskingTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/AskingTests.swift), [`WalkTogetherTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/WalkTogetherTests.swift), [`PartyTests.swift`](../ios/DetourKit/Tests/DetourCoreTests/PartyTests.swift), [`test/friends.test.mjs`](../test/friends.test.mjs) |
-| The tests on what a tap says, and on what that part can read | [`test/screen.test.mjs`](../test/screen.test.mjs), [`test/knock.test.mjs`](../test/knock.test.mjs), [`WithFriendsTests.swift`](../ios/DetourTests/WithFriendsTests.swift) |
+| What any way of keeping friends has to promise | `Crew` in [`Friends.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Friends.swift). Another one could take the place of this one, and no page would change |
+| Letters, and what they're put together from | [`Letters.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Letters.swift), [`Book.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Book.swift), [`Boxes.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Boxes.swift) |
+| What a friend is asked along to, and what a knock says | [`Along.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Along.swift) |
+| Who is ticked for a walk, and what a suggestion says about them | [`Party.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Party.swift) |
+| What a plan knows about whoever comes along | [`Together.swift`](../ios/SweetWalkKit/Sources/SweetWalkCore/Together.swift) |
+| The boards for it, and the one button that asks | [`AlongScreens.swift`](../ios/SweetWalk/Screens/AlongScreens.swift), and "With a friend" in [`StallModel.swift`](../ios/SweetWalk/StallModel.swift) |
+| The part that opens a knock | [`Knock.swift`](../ios/SweetWalkKnock/Knock.swift). What it says is decided at `Rung` in `Along.swift` |
+| The keychain, the names beside the bells, and the one file on the phone | [`Keyring.swift`](../ios/SweetWalk/Services/Keyring.swift) |
+| The tests, which run against the server's own code | [`LettersTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/LettersTests.swift), [`AskingTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/AskingTests.swift), [`WalkTogetherTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/WalkTogetherTests.swift), [`PartyTests.swift`](../ios/SweetWalkKit/Tests/SweetWalkCoreTests/PartyTests.swift), [`test/friends.test.mjs`](../test/friends.test.mjs) |
+| The tests on what a tap says, and on what that part can read | [`test/screen.test.mjs`](../test/screen.test.mjs), [`test/knock.test.mjs`](../test/knock.test.mjs), [`WithFriendsTests.swift`](../ios/SweetWalkTests/WithFriendsTests.swift) |

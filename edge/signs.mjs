@@ -1,5 +1,5 @@
 // Made by `node edge/borrow.mjs` from the app's own letters and logo. Whatever is changed in here is gone the next time.
-// What's painted on the page at the address itself. Drawn with Detour Sign, the font with this fingerprint. It comes from Google Sans Flex, under the Open Font License: ios/DetourKit/Sources/DetourDesign/Fonts/OFL.txt
+// What's painted on the page at the address itself. Drawn with Detour Sign, the font with this fingerprint. It comes from Google Sans Flex, under the Open Font License: ios/SweetWalkKit/Sources/SweetWalkDesign/Fonts/OFL.txt
 export const FROM = '02da00fff9ff8dcac173ed148e012185209ca4bcff39492430f33d9f6bc5dec4';
 /** The signs: in every language one alphabet for each cut of the poster in front.mjs. `rows` is how high its stripes are, in hundredths of the window, and `air` what's above and below the letters. Capitals are `high` steps high. `at` says for every line where its ink begins, how wide it is and where each letter stands. */
 export const SIGNS = {

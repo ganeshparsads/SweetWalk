@@ -45,5 +45,5 @@ test('a proof that is written another way is no proof', () => {
 });
 
 test('the phone counts on a yes for as long as our server does, or it would promise an order that nobody lets through', () => {
-  const [, hours] = readFileSync(new URL('../ios/DetourKit/Sources/DetourCore/Yes.swift', import.meta.url), 'utf8').match(/static let lasts: TimeInterval = (\d+) \* 3600/); assert.equal(hours * 3600_000, LASTS);
+  const [, hours] = readFileSync(new URL('../ios/SweetWalkKit/Sources/SweetWalkCore/Yes.swift', import.meta.url), 'utf8').match(/static let lasts: TimeInterval = (\d+) \* 3600/); assert.equal(hours * 3600_000, LASTS);
 });

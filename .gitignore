@@ -43,13 +43,13 @@ xcuserdata/
 ios/Local.xcconfig
 # Apple builds the app's project from the repo. Only what XcodeGen makes is kept, and nothing that Xcode adds.
 *.xcodeproj/
-!ios/Detour.xcodeproj/
-ios/Detour.xcodeproj/**
-!ios/Detour.xcodeproj/**/
-!ios/Detour.xcodeproj/project.pbxproj
-!ios/Detour.xcodeproj/project.xcworkspace/contents.xcworkspacedata
-!ios/Detour.xcodeproj/xcshareddata/xcschemes/Detour.xcscheme
-!ios/Detour.xcodeproj/xcshareddata/xcschemes/Released.xcscheme
+!ios/SweetWalk.xcodeproj/
+ios/SweetWalk.xcodeproj/**
+!ios/SweetWalk.xcodeproj/**/
+!ios/SweetWalk.xcodeproj/project.pbxproj
+!ios/SweetWalk.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+!ios/SweetWalk.xcodeproj/xcshareddata/xcschemes/SweetWalk.xcscheme
+!ios/SweetWalk.xcodeproj/xcshareddata/xcschemes/Released.xcscheme
 
 # Apple's keys, and what's signed with them, never belong here
 *.p8

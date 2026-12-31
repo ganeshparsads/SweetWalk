@@ -9,7 +9,7 @@
 //   TEST_RUNNER_JOURNEYS=cards,wishing npm run test:app -- onAPhone    only those journeys
 //   TEST_RUNNER_PART=5/8,6/8 npm run test:app -- onAPhone              only these parts of them, after something came in between
 //   npm run test:app -- --real            the two whole trips again, through your Swytchcode account. About a dozen of the month's calls
-//   TEST_RUNNER_DETOUR_LIVE=1 npm run test:app -- LiveTests    asks the real map, sightings and encyclopedia, and shows what they say
+//   TEST_RUNNER_SWEETWALK_LIVE=1 npm run test:app -- LiveTests    asks the real map, sightings and encyclopedia, and shows what they say
 //   APP_TESTS_ON='Sweet Walk tests,Sweet Walk tests 2' npm run test:app    shares them out over two simulators, on a Mac with memory for that
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -75,7 +75,7 @@ async function streets(real, body) {
   }
   days.HOSTILE.street.swap(hostilePages(days.HOSTILE.street));
   // Xcode takes the first part off these names and gives the rest to the tests.
-  try { return await body(days, Object.fromEntries(Object.entries(days).map(([name, d]) => [`TEST_RUNNER_DETOUR_${name}`, d.address]))); }
+  try { return await body(days, Object.fromEntries(Object.entries(days).map(([name, d]) => [`TEST_RUNNER_SWEETWALK_${name}`, d.address]))); }
   finally { for (const d of Object.values(days)) d.close(); }
 }
 
@@ -85,30 +85,30 @@ const PARTS = 8;
 /** This one photographs the board and counts what's painted on it, which holds up everything else in the same app. So it gets a run of its own. */
 const PICTURES = ['MotionTests'];
 /** One for each size of device, from the tests themselves, so none can be forgotten here. */
-const sizes = root => [...readFileSync(join(root, 'ios/DetourTests/JourneyTests.swift'), 'utf8').matchAll(/func (\w+)\(_ journey: Journey\) async throws \{ try await go/g)].map(m => m[1]);
+const sizes = root => [...readFileSync(join(root, 'ios/SweetWalkTests/JourneyTests.swift'), 'utf8').matchAll(/func (\w+)\(_ journey: Journey\) async throws \{ try await go/g)].map(m => m[1]);
 /** What's asked for, shared out: the suites that go first, and then the journeys, each with what it's told. Without a name it's everything. */
 export function shares(asked, all, named = process.env.TEST_RUNNER_JOURNEYS, only = process.env.TEST_RUNNER_PART) {
   // Under its whole name a size is shared out just the same.
   const suites = asked.map(s => all.find(size => s === `${JOURNEYS}/${size}(_:)`) ?? s), isAll = !suites.length, which = isAll || suites.includes(JOURNEYS) ? all : all.filter(s => suites.includes(s)), first = suites.filter(s => s !== JOURNEYS && !all.includes(s));
   const parts = named ? [{}] : (only ? only.split(',') : Array.from({ length: PARTS }, (_, n) => `${n}/${PARTS}`)).map(part => ({ TEST_RUNNER_PART: part }));
   // What else is in there, like the receipt that has a map before it's up. It's none of the sizes.
-  const rest = isAll || suites.includes(JOURNEYS) ? [[[`-only-testing:DetourTests/${JOURNEYS}`, ...all.map(s => `-skip-testing:DetourTests/${JOURNEYS}/${s}(_:)`)], {}]] : [];
-  return { first: isAll ? [JOURNEYS, ...PICTURES].map(s => `-skip-testing:DetourTests/${s}`) : first.map(s => `-only-testing:DetourTests/${s}`), beside: [...rest, ...which.flatMap(s => parts.map(told => [[`-only-testing:DetourTests/${JOURNEYS}/${s}(_:)`], told]))] };
+  const rest = isAll || suites.includes(JOURNEYS) ? [[[`-only-testing:SweetWalkTests/${JOURNEYS}`, ...all.map(s => `-skip-testing:SweetWalkTests/${JOURNEYS}/${s}(_:)`)], {}]] : [];
+  return { first: isAll ? [JOURNEYS, ...PICTURES].map(s => `-skip-testing:SweetWalkTests/${s}`) : first.map(s => `-only-testing:SweetWalkTests/${s}`), beside: [...rest, ...which.flatMap(s => parts.map(told => [[`-only-testing:SweetWalkTests/${JOURNEYS}/${s}(_:)`], told]))] };
 }
 
 /** Every suite there is and what's in it, from the tests themselves. */
-export const suitesIn = root => { const folder = join(root, 'ios/DetourTests'); return Object.fromEntries(readdirSync(folder).filter(f => f.endsWith('.swift')).flatMap(f => readFileSync(join(folder, f), 'utf8').split(/^(?=[^\n/]*\bstruct \w+Tests\b)/m).slice(1).map(text => [text.match(/struct (\w+)/)[1], [...text.matchAll(/@Test.* func (\w+)\(/g)].map(m => m[1])]))); };
+export const suitesIn = root => { const folder = join(root, 'ios/SweetWalkTests'); return Object.fromEntries(readdirSync(folder).filter(f => f.endsWith('.swift')).flatMap(f => readFileSync(join(folder, f), 'utf8').split(/^(?=[^\n/]*\bstruct \w+Tests\b)/m).slice(1).map(text => [text.match(/struct (\w+)/)[1], [...text.matchAll(/@Test.* func (\w+)\(/g)].map(m => m[1])]))); };
 /** How long each test took, in Xcode's own words. */
 export const took = text => Object.fromEntries([...text.matchAll(/Test (\w+\([\w:]*\))(?: with \d+ test cases?)? (?:passed|failed) after ([\d.]+) seconds/g)].map(m => [m[1], Number(m[2])]));
 /** A test that takes this many seconds has a run to itself, and shorter ones go together until they take about as long. */
 const LONG = 60;
 /** In one simulator all of them go at once, and only what watches the board move has the app to itself. */
-export const alone = (which, isAll) => { const only = PICTURES.map(s => `-only-testing:DetourTests/${s}`); return [which.filter(w => !only.includes(w)), only.filter(w => isAll || which.includes(w))].filter(r => r.length); };
+export const alone = (which, isAll) => { const only = PICTURES.map(s => `-only-testing:SweetWalkTests/${s}`); return [which.filter(w => !only.includes(w)), only.filter(w => isAll || which.includes(w))].filter(r => r.length); };
 /** The same suites shared out for several simulators, longest first, by what each took the last time. A test that nobody knows of yet stays with its suite, so nothing is left out. */
 export function apart(asked, suites, last) {
-  const only = s => `-only-testing:DetourTests/${s}`, known = s => (suites[s] ?? []).flatMap(name => Object.keys(last).filter(t => t.startsWith(`${name}(`))), sum = tests => tests.reduce((all, t) => all + last[t], 0), runs = [], small = [];
+  const only = s => `-only-testing:SweetWalkTests/${s}`, known = s => (suites[s] ?? []).flatMap(name => Object.keys(last).filter(t => t.startsWith(`${name}(`))), sum = tests => tests.reduce((all, t) => all + last[t], 0), runs = [], small = [];
   for (const s of asked) {
-    const mine = known(s), long = mine.filter(t => last[t] >= LONG), rest = { which: [only(s), ...long.map(t => `-skip-testing:DetourTests/${s}/${t}`)], secs: mine.length ? sum(mine) - sum(long) : last[s.split('/').pop()] ?? 20 };
+    const mine = known(s), long = mine.filter(t => last[t] >= LONG), rest = { which: [only(s), ...long.map(t => `-skip-testing:SweetWalkTests/${s}/${t}`)], secs: mine.length ? sum(mine) - sum(long) : last[s.split('/').pop()] ?? 20 };
     runs.push(...long.map(t => ({ which: [only(`${s}/${t}`)], secs: last[t] }))); (rest.secs >= LONG || PICTURES.includes(s) ? runs : small).push(rest);
   }
   let bag; for (const one of small.sort((a, b) => b.secs - a.secs)) { if (!bag || bag.secs + one.secs > LONG * 1.5) runs.push(bag = { which: [], secs: 0 }); bag.which.push(...one.which); bag.secs += one.secs; }
@@ -149,12 +149,12 @@ export async function phones(names = (process.env.APP_TESTS_ON || OURS).split(',
   return found;
 }
 /** None of the addresses and keys in ios/Local.xcconfig are in the app that's tested, so nothing it does gets to anybody. */
-const NOBODY = ['HOME', 'KEY', 'RUNNER', 'RUNNER_KEY', 'SHARED', 'FRIENDS', 'RIGHTS', 'MAIL', 'FINAL', 'COMMIT'].map(name => `DETOUR_${name}=`);
+const NOBODY = ['HOME', 'KEY', 'RUNNER', 'RUNNER_KEY', 'SHARED', 'FRIENDS', 'RIGHTS', 'MAIL', 'FINAL', 'COMMIT'].map(name => `SWEETWALK_${name}=`);
 /** What Xcode made for the tests, less those by touch, and with a quiet board in the app that they run inside of: a made-up day, no phone and no net. */
 async function recipe(products) {
-  const made = readdirSync(products).filter(f => /^Detour_.*\.xctestrun$/.test(f)).map(f => join(products, f)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0], { text } = await sh(products, 'plutil', '-convert', 'json', '-o', '-', made), it = JSON.parse(text), own = join(products, 'tests.xctestrun');
+  const made = readdirSync(products).filter(f => /^SweetWalk_.*\.xctestrun$/.test(f)).map(f => join(products, f)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0], { text } = await sh(products, 'plutil', '-convert', 'json', '-o', '-', made), it = JSON.parse(text), own = join(products, 'tests.xctestrun');
   // Xcode gives what a scheme says for the start as one string each, as somebody would type it.
-  delete it.DetourUITests; it.DetourTests.CommandLineArguments = [...it.DetourTests.CommandLineArguments.flatMap(a => a.replaceAll("'", '').split(' ')), '-staged', 'bare'];
+  delete it.SweetWalkUITests; it.SweetWalkTests.CommandLineArguments = [...it.SweetWalkTests.CommandLineArguments.flatMap(a => a.replaceAll("'", '').split(' ')), '-staged', 'bare'];
   writeFileSync(own, JSON.stringify(it)); const done = await sh(products, 'plutil', '-convert', 'xml1', own); if (done.code) throw new Error(done.text); return own;
 }
 
@@ -162,7 +162,7 @@ async function recipe(products) {
 export async function app(root, suites = [], keep = process.env.APP_TESTS_DIR || join(root, '.build/app-tests'), real = false, tell = () => {}) {
   for (const folder of [root, keep, process.env.TEST_RUNNER_SHOTS]) if (folder) atHome(folder);
   const on = []; try { for (const phone of await phones()) on.push(await wake(phone)); } catch (e) { return { code: 1, text: `error: ${e.message}` }; }
-  const here = join(root, 'ios'), built = await run(here, {}, 'xcodebuild', ['build-for-testing', '-project', 'Detour.xcodeproj', '-scheme', 'Detour', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', keep, '-only-testing:DetourTests', 'ARCHS=arm64', 'COMPILER_INDEX_STORE_ENABLE=NO', ...NOBODY]);
+  const here = join(root, 'ios'), built = await run(here, {}, 'xcodebuild', ['build-for-testing', '-project', 'SweetWalk.xcodeproj', '-scheme', 'SweetWalk', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', keep, '-only-testing:SweetWalkTests', 'ARCHS=arm64', 'COMPILER_INDEX_STORE_ENABLE=NO', ...NOBODY]);
   if (built.code) return built;
   const tests = await recipe(join(keep, 'Build/Products')), times = join(keep, 'times.json'), last = () => { try { return JSON.parse(readFileSync(times, 'utf8')); } catch { return {}; } };
   return streets(real, async (days, env) => {
@@ -179,7 +179,7 @@ export async function app(root, suites = [], keep = process.env.APP_TESTS_DIR ||
       return { ...done, code: done.code || (/Test run with [1-9]\d* tests?.* passed/.test(done.text) ? 0 : 1) };
     };
     // In one simulator it's all in one go, and only the tests that watch the board move have the app to themselves. With another one each takes the next run that's left, the longest first.
-    const { first, beside } = shares(suites, sizes(root)), done = [], known = suitesIn(root), isAll = !suites.length, name = which => which.replace(/^.*?DetourTests\//, '');
+    const { first, beside } = shares(suites, sizes(root)), done = [], known = suitesIn(root), isAll = !suites.length, name = which => which.replace(/^.*?SweetWalkTests\//, '');
     const runs = on.length > 1 ? apart(isAll ? Object.keys(known).filter(s => s !== JOURNEYS) : first.map(name), known, last()) : alone(first, isAll), left = [...runs.map(r => [r, {}]), ...beside].map((one, n) => [...one, n]), several = left.length > 1;
     await Promise.all(on.map(async (udid, i) => {
       for (let next; !(i && process.env.APP_TESTS_WANTED && existsSync(process.env.APP_TESTS_WANTED)) && (next = left.shift());) {

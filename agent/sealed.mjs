@@ -1,5 +1,5 @@
 // What a phone and the runner say to each other. Both ends have the same random key, and the key never travels.
-// shared/sealed.json has messages both ends have to agree on, and some that both have to refuse. The phone's end is ios/Detour/Services/Sealed.swift.
+// shared/sealed.json has messages both ends have to agree on, and some that both have to refuse. The phone's end is ios/SweetWalk/Services/Sealed.swift.
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes, randomUUID } from 'node:crypto';
 
 export const ASKS = 'detour runner 1 phone to runner', ANSWERS = 'detour runner 1 runner to phone', PURSES = 'detour runner 1 purses', FRESH = 60_000;

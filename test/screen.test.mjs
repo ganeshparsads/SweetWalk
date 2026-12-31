@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { APP } from '../edge/page.mjs';
 
-const app = new URL('../ios/Detour/', import.meta.url);
+const app = new URL('../ios/SweetWalk/', import.meta.url);
 /** Calls that don't come back until another process has answered. */
 const WAITS = /\.(removePendingNotificationRequests|removeAllPendingNotificationRequests|removeDeliveredNotifications|removeAllDeliveredNotifications|setNotificationCategories|setBadgeCount|submitTaskRequest|submit|cancelAllTaskRequests)\(|\.cancel\(taskRequestWithIdentifier|\.add\(UNNotificationRequest|\.(save|remove|events)\((event|matching|\w+, span)|Activity\.request\(|\.activities\b|areActivitiesEnabled/g;
 
@@ -35,7 +35,7 @@ const part = (code, from) => { const at = code.indexOf(from); assert.ok(at >= 0,
 // The third are the names of friends and what opens the knocks of their phones. They lie in a place that the part with the notifications can read too. That part only ever looks. `test/knock.test.mjs` has the rest about it.
 const swift = (at, skip = []) => { const from = new URL(at, import.meta.url); return readdirSync(from, { recursive: true }).filter(f => f.endsWith('.swift') && !/(^|\/)\.build\//.test(f) && !skip.includes(f)).map(f => [f, readFileSync(new URL(f, from), 'utf8').replace(/^\s*\/\/.*$/gm, '')]); };
 const KEEPERS = /\bSec(Item|Key|AccessControl)\w*|\bkSec\w+|\bLA(Context|Policy|Error)\b|\bimport (LocalAuthentication|Security)\b|\bbiometry\w*|\baccessControl:/;
-const RING = 'Detour/Services/Keyring.swift', KNOCK = 'DetourKnock/Knock.swift', PLACE = 'kSecAttrAccessGroup: place', ASKS = /\bSec(?!Item(CopyMatching|Add|Delete)\b|urity\b)[A-Z]\w*|\bLA(Context|Policy|Error)\b|\bLocalAuthentication\b|\bbiometry\w*|\baccessControl:|\bkSecAttr(AccessControl|AccessGroup)\b/;
+const RING = 'SweetWalk/Services/Keyring.swift', KNOCK = 'SweetWalkKnock/Knock.swift', PLACE = 'kSecAttrAccessGroup: place', ASKS = /\bSec(?!Item(CopyMatching|Add|Delete)\b|urity\b)[A-Z]\w*|\bLA(Context|Policy|Error)\b|\bLocalAuthentication\b|\bbiometry\w*|\baccessControl:|\bkSecAttr(AccessControl|AccessGroup)\b/;
 test('one file goes to the keychain, for three things, another only looks, and signing asks nobody to look at the phone', () => {
   const all = swift('../ios/'); assert.ok(all.length > 60, 'the scan is looking in the right place'); assert.deepEqual(all.filter(([, code]) => KEEPERS.test(code)).map(([f]) => f).sort(), [RING, KNOCK]);
   const ring = all.find(([f]) => f === RING)[1], shared = part(ring, 'struct Nameplates'); assert.doesNotMatch(ring.replace(PLACE, ''), ASKS, 'it looks, adds and takes away, and nothing else');
@@ -46,53 +46,53 @@ test('one file goes to the keychain, for three things, another only looks, and s
   const drawers = [...ring.matchAll(/func item\(.*kSecAttrService: "([^"]+)".*kSecAttrSynchronizable: (true|false)\]/g)].map(m => [m[1], m[2]]); assert.deepEqual(drawers, [['app.sweetwalk.friends', 'true'], ['app.sweetwalk.account', 'false']]);
   assert.deepEqual([...ring.matchAll(/kSecAttrAccessible: (\w+)/g)].map(m => m[1]), ['kSecAttrAccessibleAfterFirstUnlock', 'kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly', 'kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly']);
   assert.ok(ASKS.test('SecItemUpdate(a, b)') && ASKS.test('kSecAttrAccessGroup: "x"') && ASKS.test('SecAccessControlCreateWithFlags(a)') && !ASKS.test('import Security') && !ASKS.test('SecItemAdd($0 as CFDictionary, nil)'), 'and that check can tell too');
-  assert.deepEqual(all.filter(([, code]) => /SecureEnclave/.test(code)).map(([f]) => f), ['Detour/Services/Pen.swift']);
+  assert.deepEqual(all.filter(([, code]) => /SecureEnclave/.test(code)).map(([f]) => f), ['SweetWalk/Services/Pen.swift']);
   assert.ok(KEEPERS.test('SecItemAdd(q as CFDictionary, nil)') && KEEPERS.test('try LAContext().evaluatePolicy') && !KEEPERS.test('Section("Seconds")'), 'the check itself can tell');
 });
 test('the phone\'s own key is only ever used by the copy on a phone', () => {
   // Practice has one of its own, in memory and gone with it. So nothing that's only practice is ever signed the way a real order is.
-  assert.deepEqual(swift('../ios/Detour/').filter(([f]) => !f.startsWith('Debug/')).flatMap(([f, code]) => [...code.matchAll(/PhonePens\([^)]*\)/g)].map(([made]) => [f, made])).sort(), [['Practice.swift', 'PhonePens(hasChip: false)'], ['StallModel.swift', 'PhonePens()']]);
+  assert.deepEqual(swift('../ios/SweetWalk/').filter(([f]) => !f.startsWith('Debug/')).flatMap(([f, code]) => [...code.matchAll(/PhonePens\([^)]*\)/g)].map(([made]) => [f, made])).sort(), [['Practice.swift', 'PhonePens(hasChip: false)'], ['StallModel.swift', 'PhonePens()']]);
   // One staged scene may, the one that was told to ask the real helper: on a phone a yes is signed there the way it is in the app.
-  const real = 'runs == "real" ? PhonePens() : Staged.pens', debug = swift('../ios/Detour/Debug/').map(([f, code]) => [f, f === 'Staged.swift' ? code.replace(real, '') : code]);
-  for (const [f, code] of [...swift('../ios/DetourTests/'), ...swift('../ios/DetourKit/Tests/'), ...debug]) for (const [made] of code.matchAll(/PhonePens\([^)]*\)/g)) assert.equal(made, 'PhonePens(hasChip: false)', f);
-  for (const [f, code] of swift('../ios/DetourKit/Sources/')) assert.doesNotMatch(code, /PrivateKey|PhonePens|Signing\./, `${f}: the rules only know that somebody signs`);
+  const real = 'runs == "real" ? PhonePens() : Staged.pens', debug = swift('../ios/SweetWalk/Debug/').map(([f, code]) => [f, f === 'Staged.swift' ? code.replace(real, '') : code]);
+  for (const [f, code] of [...swift('../ios/SweetWalkTests/'), ...swift('../ios/SweetWalkKit/Tests/'), ...debug]) for (const [made] of code.matchAll(/PhonePens\([^)]*\)/g)) assert.equal(made, 'PhonePens(hasChip: false)', f);
+  for (const [f, code] of swift('../ios/SweetWalkKit/Sources/')) assert.doesNotMatch(code, /PrivateKey|PhonePens|Signing\./, `${f}: the rules only know that somebody signs`);
 });
 
 test('the real keychain is only ever used by the copy on a phone, and every test brings its own', () => {
-  for (const [f, code] of swift('../ios/Detour/')) for (const kind of ['PhoneKeys', 'Nameplates']) assert.equal(new RegExp(`${kind}\\(`).test(code), f === 'StallModel.swift', `${f}: no staged board has it either`);
-  for (const [f, code] of swift('../ios/DetourTests/')) for (const [made] of code.matchAll(/(PhoneKeys|Nameplates)\(.{0,12}/g)) assert.match(made, /^\w+\(safe: /, f);
-  for (const [f, code] of [...swift('../ios/DetourKit/'), ...swift('../ios/DetourUITests/'), ...swift('../ios/DetourWidgets/'), ...swift('../ios/DetourKnock/')]) assert.doesNotMatch(code, /PhoneKeys|Nameplates/, f);
+  for (const [f, code] of swift('../ios/SweetWalk/')) for (const kind of ['PhoneKeys', 'Nameplates']) assert.equal(new RegExp(`${kind}\\(`).test(code), f === 'StallModel.swift', `${f}: no staged board has it either`);
+  for (const [f, code] of swift('../ios/SweetWalkTests/')) for (const [made] of code.matchAll(/(PhoneKeys|Nameplates)\(.{0,12}/g)) assert.match(made, /^\w+\(safe: /, f);
+  for (const [f, code] of [...swift('../ios/SweetWalkKit/'), ...swift('../ios/SweetWalkUITests/'), ...swift('../ios/SweetWalkWidgets/'), ...swift('../ios/SweetWalkKnock/')]) assert.doesNotMatch(code, /PhoneKeys|Nameplates/, f);
   // Apple's number for somebody lies there too, so the same goes for that.
-  assert.deepEqual(swift('../ios/').flatMap(([f, code]) => [...code.matchAll(/\bAppleNumber\((.{0,6})/g)].map(m => [f, m[1]])).filter(([, how]) => how !== 'safe: ').map(([f, how]) => [f, how[0]]), [['Detour/StallModel.swift', ')']]);
+  assert.deepEqual(swift('../ios/').flatMap(([f, code]) => [...code.matchAll(/\bAppleNumber\((.{0,6})/g)].map(m => [f, m[1]])).filter(([, how]) => how !== 'safe: ').map(([f, how]) => [f, how[0]]), [['SweetWalk/StallModel.swift', ')']]);
   // Without one handed in it's the phone's, and that one is private to its file.
-  const ring = swift('../ios/Detour/Services/').find(([f]) => f === 'Keyring.swift')[1]; assert.match(ring, /fileprivate static var phones: Safe/); assert.equal(ring.match(/SecItem\w+\(/g).length, 3, 'each of the three once, where it can be handed in instead');
+  const ring = swift('../ios/SweetWalk/Services/').find(([f]) => f === 'Keyring.swift')[1]; assert.match(ring, /fileprivate static var phones: Safe/); assert.equal(ring.match(/SecItem\w+\(/g).length, 3, 'each of the three once, where it can be handed in instead');
 });
 
 // Only Apple can say who somebody is, and only to an app that it knows. So one file asks it, the app alone hands that out, and every test and every staged board brings somebody made up.
 test('one file knows how to sign in with Apple, only the copy on a phone has it, and it asks for no more than it says', () => {
-  const all = swift('../ios/'), APPLES = /\bASAuthorization\w*|\bSignInWithAppleButton\b/; assert.deepEqual(all.filter(([, code]) => APPLES.test(code)).map(([f]) => f), ['Detour/Services/AppleSignIn.swift']);
+  const all = swift('../ios/'), APPLES = /\bASAuthorization\w*|\bSignInWithAppleButton\b/; assert.deepEqual(all.filter(([, code]) => APPLES.test(code)).map(([f]) => f), ['SweetWalk/Services/AppleSignIn.swift']);
   assert.ok(APPLES.test('SignInWithAppleButton(x)') && APPLES.test('ASAuthorizationController(x)') && !APPLES.test('AppleSignIn.isHere'), 'the check itself can tell');
-  assert.deepEqual(all.flatMap(([f, code]) => [...code.matchAll(/\bAppleSignIn\([^)]*\)/g)].map(m => [f, m[0]])), [['Detour/StallModel.swift', 'AppleSignIn(print: outside.print)']]);
+  assert.deepEqual(all.flatMap(([f, code]) => [...code.matchAll(/\bAppleSignIn\([^)]*\)/g)].map(m => [f, m[0]])), [['SweetWalk/StallModel.swift', 'AppleSignIn(print: outside.print)']]);
   // A number for this app, and a name if they like. Never an address, and nothing of Apple's that could be sent on but the token, and the code that ends it all again. That one is read once and only goes where an account is deleted.
-  const it = all.find(([f]) => f === 'Detour/Services/AppleSignIn.swift')[1]; assert.match(it, /requestedScopes = name \? \[\.fullName\] : \[\]; request\.nonce = nonce\n/); assert.equal(it.match(/requestedScopes/g).length, 1); assert.doesNotMatch(it, /email|realUserStatus/i); assert.equal(it.match(/authorizationCode/g).length, 1);
-  const uses = all.filter(([f]) => !/Tests\/|Debug\//.test(f)).flatMap(([f, code]) => [...code.matchAll(/\bapple\??\.code\b/g)].map(m => [f, code.slice(0, m.index).match(/func (\w+)/g).at(-1)])); assert.deepEqual(uses, [['DetourKit/Sources/DetourCore/AccountKeeper.swift', 'func delete']]);
+  const it = all.find(([f]) => f === 'SweetWalk/Services/AppleSignIn.swift')[1]; assert.match(it, /requestedScopes = name \? \[\.fullName\] : \[\]; request\.nonce = nonce\n/); assert.equal(it.match(/requestedScopes/g).length, 1); assert.doesNotMatch(it, /email|realUserStatus/i); assert.equal(it.match(/authorizationCode/g).length, 1);
+  const uses = all.filter(([f]) => !/Tests\/|Debug\//.test(f)).flatMap(([f, code]) => [...code.matchAll(/\bapple\??\.code\b/g)].map(m => [f, code.slice(0, m.index).match(/func (\w+)/g).at(-1)])); assert.deepEqual(uses, [['SweetWalkKit/Sources/SweetWalkCore/AccountKeeper.swift', 'func delete']]);
   // Our server takes a token only when it was made for this app. A copy with another name offers nothing, because it couldn't work.
   const [, name] = it.match(/rights\?\.isEmpty == false && name == "([^"]+)"/); assert.equal(name, APP); assert.match(readFileSync(new URL('../ios/project.yml', import.meta.url), 'utf8'), new RegExp(`PRODUCT_BUNDLE_IDENTIFIER: ${name.replaceAll('.', '\\.')}\\n`));
 });
 
 // The same goes for the pages of Google and Facebook. They come up in Safari's own sheet, so the app never sees what somebody types there, and no package of theirs is in it.
 test('one file opens a page of Google or Facebook, only the copy on a phone has it, and it asks for a number and nothing else', () => {
-  const all = swift('../ios/'), SHEET = /\bASWebAuthentication\w*/; assert.deepEqual(all.filter(([, code]) => SHEET.test(code)).map(([f]) => f), ['Detour/Services/WebSignIn.swift']); assert.deepEqual(all.filter(([, code]) => /\bAuthenticationServices\b/.test(code)).map(([f]) => f).sort(), ['Detour/Services/AppleSignIn.swift', 'Detour/Services/WebSignIn.swift']);
-  assert.deepEqual(all.flatMap(([f, code]) => [...code.matchAll(/\bWebSignIn\([^)]*\)/g)].map(m => [f, m[0]])), [['Detour/StallModel.swift', 'WebSignIn(outside: outside)']]);
+  const all = swift('../ios/'), SHEET = /\bASWebAuthentication\w*/; assert.deepEqual(all.filter(([, code]) => SHEET.test(code)).map(([f]) => f), ['SweetWalk/Services/WebSignIn.swift']); assert.deepEqual(all.filter(([, code]) => /\bAuthenticationServices\b/.test(code)).map(([f]) => f).sort(), ['SweetWalk/Services/AppleSignIn.swift', 'SweetWalk/Services/WebSignIn.swift']);
+  assert.deepEqual(all.flatMap(([f, code]) => [...code.matchAll(/\bWebSignIn\([^)]*\)/g)].map(m => [f, m[0]])), [['SweetWalk/StallModel.swift', 'WebSignIn(outside: outside)']]);
   for (const [f, code] of all) assert.doesNotMatch(code, /\bimport (GoogleSignIn|FBSDK\w*|Facebook\w*|Firebase\w*|WebKit)\b|\bWKWebView\b/, f);
-  const page = all.find(([f]) => f === 'DetourKit/Sources/DetourCore/SignInPage.swift')[1]; assert.deepEqual([...page.matchAll(/\("scope", ("[^"]*"|\w+)\)/g)].map(m => m[1]), ['"openid"']); assert.doesNotMatch(page, /client_secret|\bprofile\b|user_birthday|public_profile/);
+  const page = all.find(([f]) => f === 'SweetWalkKit/Sources/SweetWalkCore/SignInPage.swift')[1]; assert.deepEqual([...page.matchAll(/\("scope", ("[^"]*"|\w+)\)/g)].map(m => m[1]), ['"openid"']); assert.doesNotMatch(page, /client_secret|\bprofile\b|user_birthday|public_profile/);
   // The project brings no package of anybody's but our own.
   const project = readFileSync(new URL('../ios/project.yml', import.meta.url), 'utf8'); assert.doesNotMatch(project, /^\s+url: https?:/m);
 });
 
 // Their calendar is theirs. Reading it takes a yes, and iOS asks for that once, at a moment that explains itself. Putting a plan in by themselves takes none.
 test('iOS asks to see the calendar at three moments, only once, and Apple\'s own sheet does without', () => {
-  const all = swift('../ios/Detour/'), asks = /request(FullAccess|WriteOnlyAccess|Access)\w*\(/g;
+  const all = swift('../ios/SweetWalk/'), asks = /request(FullAccess|WriteOnlyAccess|Access)\w*\(/g;
   assert.deepEqual(all.flatMap(([f, code]) => [...code.matchAll(asks)].map(m => [f, m[0]])), [['Services/OnPhone.swift', 'requestFullAccessToEvents(']]);
   assert.match(all.find(([f]) => f === 'Services/OnPhone.swift')[1], /func askForCalendar\(\) async -> Bool \{ \(try\? await EKEventStore\(\)\.requestFullAccessToEvents\(\)\) \?\? false \}/);
   const [stage, app] = [all.filter(([f]) => f.startsWith('Debug/')), all.filter(([f]) => !f.startsWith('Debug/'))], lines = (files, what) => files.flatMap(([f, code]) => code.split('\n').filter(l => what.test(l)).map(l => [f, l.trim()]));
@@ -101,8 +101,8 @@ test('iOS asks to see the calendar at three moments, only once, and Apple\'s own
   assert.match(all.find(([f]) => f === 'StallModel.swift')[1], /func letItSee\(\) async \{ if lets\?\.calendar == \.unasked \{ _ = await askForCalendar\(\) \} \}/);
   assert.match(lines(app, /model\.letItSee\(\)/).find(([f]) => f.endsWith('CalendarPage.swift'))[1], /initial: true\) \{ if \$1 == \.unasked \{/); assert.match(lines(app, /model\.letItSee\(\)/).find(([f]) => f.endsWith('DayPicture.swift'))[1], /^Button \{ Task \{ await model\.letItSee\(\) \} \} label: \{ DayPicture\(/);
   // Tests and staged boards have one in memory. One test makes events of Apple's kind, to see what's read of them, and it never keeps one, looks for one or asks anybody.
-  assert.deepEqual(swift('../ios/').filter(([, code]) => /\bEK[A-Z]\w+|import EventKit/.test(code)).map(([f]) => f).sort(), ['Detour/Services/OnPhone.swift', 'DetourTests/EventTests.swift']);
-  assert.doesNotMatch(swift('../ios/DetourTests/').find(([f]) => f === 'EventTests.swift')[1], /\b(request\w*Access|authorizationStatus|save|commit|remove|calendars?\(|events?\(|enumerateEvents|defaultCalendarForNewEvents|predicateForEvents|refreshSourcesIfNecessary|OnPhone)\b/);
+  assert.deepEqual(swift('../ios/').filter(([, code]) => /\bEK[A-Z]\w+|import EventKit/.test(code)).map(([f]) => f).sort(), ['SweetWalk/Services/OnPhone.swift', 'SweetWalkTests/EventTests.swift']);
+  assert.doesNotMatch(swift('../ios/SweetWalkTests/').find(([f]) => f === 'EventTests.swift')[1], /\b(request\w*Access|authorizationStatus|save|commit|remove|calendars?\(|events?\(|enumerateEvents|defaultCalendarForNewEvents|predicateForEvents|refreshSourcesIfNecessary|OnPhone)\b/);
   // One staged board can be told to use the real one, for a walk with somebody who has said so. No test of ours tells it to. What's asked on the others is a phone in memory, and it answers by itself.
   assert.deepEqual(lines(stage, /OnPhone\(\)|Witness\b|askForCalendar\(/), [
     ['Debug/Staged.swift', 'struct Witness: Diary {'], ['Debug/Staged.swift', 'private let phone = OnPhone()'],
@@ -111,7 +111,7 @@ test('iOS asks to see the calendar at three moments, only once, and Apple\'s own
     ['Debug/Staged.swift', 'model.diary = own == "phone" ? Witness() : jotter; (model.agenda, model.bell, model.alarm) = (phone, phone, phone)'],
     ['Debug/Staged.swift', 'if let own = model.diary as? Witness { Task { if arguments.contains("-clear") { await own.clear() } else if !own.isOpen, await own.ask() { _ = await model.askForCalendar() } } }'],
   ]);
-  for (const [f, code] of [...swift('../ios/DetourUITests/'), ...swift('../ios/DetourTests/')]) assert.doesNotMatch(code, /"-calendar",\s*"phone"/, f);
+  for (const [f, code] of [...swift('../ios/SweetWalkUITests/'), ...swift('../ios/SweetWalkTests/')]) assert.doesNotMatch(code, /"-calendar",\s*"phone"/, f);
   // Made-up days are only ever written into a simulator's calendar.
   const phone = app.find(([f]) => f === 'Services/OnPhone.swift')[1], sims = phone.match(/#if targetEnvironment\(simulator\)[\s\S]*?#endif/g); assert.equal(sims.length, 2); assert.ok(sims[0].includes('func fillTheDay()') && !phone.replace(sims[0], '').includes('fillTheDay')); assert.match(sims[1], /^#if targetEnvironment\(simulator\)\s*true\s*#else\s*PhoneName\.isTest\(/, 'and the other one only says which of Apple\'s services a simulator is known to');
 });
@@ -119,7 +119,7 @@ test('iOS asks to see the calendar at three moments, only once, and Apple\'s own
 // Only when, never what. One file opens their calendar, and this is all it reads of an event there that isn't ours. What anything is called, where it is, who else is there and what somebody has written about it stay closed.
 const WHAT = /\.(title|location|structuredLocation|notes|url|organizer|attendees|recurrenceRules|alarms|calendar|birthdayContactIdentifier|occurrenceDate|creationDate|lastModifiedDate|timeZone|has\w+)\b/;
 test('of their calendar only the times are read, and whether they count', () => {
-  const phone = swift('../ios/Detour/Services/').find(([f]) => f === 'OnPhone.swift')[1], theirs = part(phone, 'extension Event {');
+  const phone = swift('../ios/SweetWalk/Services/').find(([f]) => f === 'OnPhone.swift')[1], theirs = part(phone, 'extension Event {');
   assert.deepEqual([...new Set([...theirs.matchAll(/\bevent\.(\w+)/g)].map(m => m[1]))].sort(), ['attendees', 'availability', 'endDate', 'isAllDay', 'startDate', 'status']);
   // Of whoever else is asked along it only looks for them, and for whether they've said no.
   assert.ok(theirs.includes('isDeclined: event.attendees?.contains { $0.isCurrentUser && $0.participantStatus == .declined } ?? false)')); assert.equal(theirs.match(/\$0/g).length, 2);
@@ -130,7 +130,7 @@ test('of their calendar only the times are read, and whether they count', () => 
   assert.equal(phone.match(/\bEntry\(event\)/g).length, 1); assert.ok(ours.includes('store.event(withIdentifier: name).flatMap(read)') && ours.includes('.lazy.filter(isThen).compactMap(read)')); assert.equal(ours.match(/\bread\b/g).length, 3);
   assert.match(ours, /func isThen\(_ event: EKEvent\) -> Bool \{ abs\(event\.startDate\.timeIntervalSince\(written\.from\)\) < 60 && abs\(event\.endDate\.timeIntervalSince\(written\.to\)\) < 60 \}/);
   // What the rules get to work with has no room for a word.
-  const kit = part(swift('../ios/DetourKit/Sources/DetourCore/').find(([f]) => f === 'Free.swift')[1], 'public struct Event'); assert.deepEqual([...kit.matchAll(/public var ([^{\n]+)/g)].map(m => m[1].trim()), ['from, to: Date', 'isAllDay: Bool', 'isFree: Bool', 'isCalledOff: Bool', 'isDeclined: Bool', 'takes: DateInterval?']);
+  const kit = part(swift('../ios/SweetWalkKit/Sources/SweetWalkCore/').find(([f]) => f === 'Free.swift')[1], 'public struct Event'); assert.deepEqual([...kit.matchAll(/public var ([^{\n]+)/g)].map(m => m[1].trim()), ['from, to: Date', 'isAllDay: Bool', 'isFree: Bool', 'isCalledOff: Bool', 'isDeclined: Bool', 'takes: DateInterval?']);
   assert.ok(WHAT.test('event.title') && WHAT.test('$0.hasNotes') && !WHAT.test('event.startDate'), 'the check itself can tell');
 });
 
@@ -142,35 +142,35 @@ const reaches = (code, from) => {
   return [...seen].map(name => [name, all.get(name)]);
 };
 test('nothing is ordered, held or paid from a notification, nor by the app itself, except under a yes in advance', () => {
-  const model = swift('../ios/Detour/').find(([f]) => f === 'StallModel.swift')[1], signs = from => reaches(model, from).filter(([name, does]) => name === 'agree' || /\bpens?\b|\bworld\.pay\(/.test(does)).map(([name]) => name);
+  const model = swift('../ios/SweetWalk/').find(([f]) => f === 'StallModel.swift')[1], signs = from => reaches(model, from).filter(([name, does]) => name === 'agree' || /\bpens?\b|\bworld\.pay\(/.test(does)).map(([name]) => name);
   // Woken for the coach, it asks the coach, and that's a signed question. What's signed there can't be anything else.
   for (const from of ['answer', 'opened', 'lookByItself', 'wakesForCoach', 'calendarHasChanged', 'hear']) { assert.ok(reaches(model, from).length > 8, `${from}: the scan is looking in the right place`); assert.deepEqual(signs(from), [...['lookByItself', 'wakesForCoach'].includes(from) ? ['talkToCoach'] : [], 'ordersByItself'], from); }
   const talk = part(model, 'func talkToCoach('); assert.deepEqual([talk.match(/\bpens?\b/g).length, talk.match(/stall\.toCoach\(pens: helper\.pens, now: now, calendar: calendar\)/g).length, talk.match(/\bhelper\.\w+/g)], [2, 1, ['helper.pens', 'helper.coach']]);
-  const [[, coach]] = reaches(model, 'talkToCoach'); assert.deepEqual(coach.match(/[^\s(]+\([^()]*\bpens?\b/g), ['stall.toCoach(pens: helper.pens']); assert.match(model, /if isWoken \{ talkToCoach\(\);/); assert.match(swift('../ios/DetourKit/Sources/DetourCore/').find(([f]) => f === 'Coach.swift')[1], /mutating func toCoach\(pens: any Pens, now: Date, calendar: Calendar\) -> CoachAsk\? \{/);
+  const [[, coach]] = reaches(model, 'talkToCoach'); assert.deepEqual(coach.match(/[^\s(]+\([^()]*\bpens?\b/g), ['stall.toCoach(pens: helper.pens']); assert.match(model, /if isWoken \{ talkToCoach\(\);/); assert.match(swift('../ios/SweetWalkKit/Sources/SweetWalkCore/').find(([f]) => f === 'Coach.swift')[1], /mutating func toCoach\(pens: any Pens, now: Date, calendar: Calendar\) -> CoachAsk\? \{/);
   // What goes in by itself is the one thing left, and only under a yes they've given in advance: that hands the pens on and does nothing else, and the kit signs nothing there without one (PermitTests). Nothing that happens by itself gets to where that yes is given.
   assert.match(model, /private func ordersByItself\(\) \{ if let runner \{ stall\.ordersByItself\(pens: runner\.pens, now: now, calendar: calendar\) \} \}/);
   assert.deepEqual(['haveItReady', 'hold', 'pay', 'agree', 'letItOrder'].map(from => signs(from).includes(from)), Array(5).fill(true), 'the check itself can tell');
   // The kit is handed no pen with an answer, so there's nothing it could sign with. And whoever hears the answers from iOS only passes them on.
-  assert.doesNotMatch(swift('../ios/DetourKit/Sources/DetourCore/').find(([f]) => f === 'Reply.swift')[1], /\bpens?\b|\bPens?\b|haveItReady|\bhold\(|\bYes\b/);
-  const phone = swift('../ios/Detour/Services/').find(([f]) => f === 'OnPhone.swift')[1], ears = part(phone, 'final class Listener'); assert.deepEqual([...ears.matchAll(/\bmodel\.(\w+)\(/g)].map(m => m[1]), ['wakesForCoach', 'isCalled', 'rang', 'answer', 'opened', 'answer', 'opened'], 'that our server has woken it for the coach, what Apple calls the phone, that a friend\'s phone has rung, and the two that answer, for a friend and for the app itself');
+  assert.doesNotMatch(swift('../ios/SweetWalkKit/Sources/SweetWalkCore/').find(([f]) => f === 'Reply.swift')[1], /\bpens?\b|\bPens?\b|haveItReady|\bhold\(|\bYes\b/);
+  const phone = swift('../ios/SweetWalk/Services/').find(([f]) => f === 'OnPhone.swift')[1], ears = part(phone, 'final class Listener'); assert.deepEqual([...ears.matchAll(/\bmodel\.(\w+)\(/g)].map(m => m[1]), ['wakesForCoach', 'isCalled', 'rang', 'answer', 'opened', 'answer', 'opened'], 'that our server has woken it for the coach, what Apple calls the phone, that a friend\'s phone has rung, and the two that answer, for a friend and for the app itself');
   // iOS ends an app that says from anywhere but the main thread that it's done with an answer, and an async function in place of this one does.
   assert.match(ears, /didReceive response: UNNotificationResponse, withCompletionHandler done: @escaping @Sendable \(\) -> Void\) \{/); assert.match(ears, /Task \{ @MainActor in await hear\(said, about, kind, ring\); done\(\) \}/);
 });
 
 // Having somebody phoned takes a tap each time, also for whoever lets the helper order by itself. One button does it, and one function behind that signs.
 test('nobody is phoned without a tap on the button that says so', () => {
-  const app = swift('../ios/Detour/').filter(([f]) => !f.startsWith('Debug/')), of = name => app.find(([f]) => f === name)[1], where = what => app.flatMap(([f, code]) => [...code.matchAll(what)].map(() => f)), calls = of('CallModel.swift');
+  const app = swift('../ios/SweetWalk/').filter(([f]) => !f.startsWith('Debug/')), of = name => app.find(([f]) => f === name)[1], where = what => app.flatMap(([f, code]) => [...code.matchAll(what)].map(() => f)), calls = of('CallModel.swift');
   assert.deepEqual(where(/\bcall\??\.call\(/g), ['Screens/CallThem.swift']); assert.match(of('Screens/CallThem.swift'), /Button\(button\) \{ if let shown \{ call\.call\(shown\) \} \}/); assert.deepEqual(where(/\bPhoning\(/g), ['CallModel.swift']); assert.match(part(calls, 'func call('), /\bPhoning\(shown,/);
   for (const from of ['look', 'putBack', 'follow', 'hear', 'hangUp', 'phoneThem']) assert.ok(!reaches(calls, from).some(([name]) => name === 'call'), from);
   // The day itself only says how a call goes, and hangs up.
   assert.deepEqual([...new Set([...of('StallModel.swift').matchAll(/\bcall\?\.(\w+)/g)].map(m => m[1]))].sort(), ['hangUp', 'line']);
   // The kit writes a yes to a call in one place, and that knows of no yes in advance.
-  const kit = swift('../ios/DetourKit/Sources/DetourCore/'); assert.deepEqual(kit.filter(([, code]) => /\bYes\(toCall:/.test(code)).map(([f]) => f), ['Call.swift']); assert.doesNotMatch(kit.find(([f]) => f === 'Call.swift')[1], /\bunder\b|\bpermit|\badvance\b/i);
+  const kit = swift('../ios/SweetWalkKit/Sources/SweetWalkCore/'); assert.deepEqual(kit.filter(([, code]) => /\bYes\(toCall:/.test(code)).map(([f]) => f), ['Call.swift']); assert.doesNotMatch(kit.find(([f]) => f === 'Call.swift')[1], /\bunder\b|\bpermit|\badvance\b/i);
 });
 
 // What a friend's phone is told can't be taken back, so nothing is ever said to one but by a tap that has their name on it, or that answers what they've asked.
 test('a friend hears nothing but what somebody has tapped, and the button says who hears it', () => {
-  const app = swift('../ios/Detour/').filter(([f]) => !f.startsWith('Debug/')), model = app.find(([f]) => f === 'StallModel.swift')[1], says = /\bstall\.(ask|tell|tellItsOff|join|reply)\(/;
+  const app = swift('../ios/SweetWalk/').filter(([f]) => !f.startsWith('Debug/')), model = app.find(([f]) => f === 'StallModel.swift')[1], says = /\bstall\.(ask|tell|tellItsOff|join|reply)\(/;
   for (const [f, code] of app) if (f !== 'StallModel.swift') assert.doesNotMatch(code, says, `${f}: only the model says something`);
   const names = [...new Set([...model.matchAll(/\bfunc (\w+)[(<]/g)].map(m => m[1]))], own = name => reaches(model, name)[0][1];
   assert.deepEqual(names.filter(name => says.test(own(name))).sort(), ['agree', 'askAlong', 'join', 'says', 'setRight']);
@@ -190,7 +190,7 @@ test('a friend hears nothing but what somebody has tapped, and the button says w
   assert.match(offer, /Button\(model\.words\.yes\(outing, notAsking: who\)\) \{ go\(\) \}/, 'and the other one asks nobody');
   // Several are named as well: whoever a tap tells is in the words on it, and nobody else is told by it.
   assert.match(offer, /let who = model\.asks\(on: outing\)\n/); assert.match(own('setRight'), /for one in loose\.all \{ stall\.tell\(one\.id,/); // With another walk to take its place they hear it with the yes to that, and what they've tapped before said so.
-  const swap = readFileSync(new URL('../ios/DetourKit/Sources/DetourCore/Replace.swift', import.meta.url), 'utf8'); assert.match(swap, /guard let old, let was = planned\(old\), plan\?\.id != old else \{ return \}\n\s*for one in counts\(on: was, now: now\) \{ tellItsOff\(one\.id\) \}\n\s*drop\(old, now: now\)/);
+  const swap = readFileSync(new URL('../ios/SweetWalkKit/Sources/SweetWalkCore/Replace.swift', import.meta.url), 'utf8'); assert.match(swap, /guard let old, let was = planned\(old\), plan\?\.id != old else \{ return \}\n\s*for one in counts\(on: was, now: now\) \{ tellItsOff\(one\.id\) \}\n\s*drop\(old, now: now\)/);
   assert.match(own('agree'), /let all = isToBeReplaced \? \[\] : counting\(on: o\); if !all\.isEmpty \{ for one in all \{ stall\.tellItsOff\(one\.id\) \}; saySo\(\) \}/);
   assert.match(along, /let mates = model\.stall\.together\.filter \{ ids\.contains\(\$0\.id\) \}[^]*let says = model\.words\.drops\(mates\)[^]*Button\(model\.isToBeReplaced \? AnywayOrKeep\.words\(model\) : says\.button\) \{ model\.agree\(to: \.tells\(ids\)\) \}/);
   assert.match(along, /let asks = model\.bringingAsks\n[^]*Text\(asks \? say\("Ask \\\(who\.name\)"\) : who\.name\)/, 'whoever is picked with a plan up or out on the walk is asked, and it says so');

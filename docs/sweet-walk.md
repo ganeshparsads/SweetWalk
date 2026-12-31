@@ -248,7 +248,7 @@ It needs three things, and each has its place in your phone's Settings, under Sw
 - Nobody is left standing there. Before you drop a plan that a friend goes by, the board says that they'd hear of it, and the same tap tells them. When the plan has moved, there's a button for that.
 - Asking somebody who isn't a friend in here and sharing a walk as a picture work in every copy. The phone's own share sheet takes the sign there.
 
-Any other way of keeping friends can take the place of this one. It has to keep the promises written down at `Crew` in [Friends.swift](../ios/DetourKit/Sources/DetourCore/Friends.swift), and no page changes for it. In a copy that can sign somebody in, this one [takes an account](accounts.md): the page about friends is where a guest reads that, and an invitation waits there for whoever signs in.
+Any other way of keeping friends can take the place of this one. It has to keep the promises written down at `Crew` in [Friends.swift](../ios/SweetWalkKit/Sources/SweetWalkCore/Friends.swift), and no page changes for it. In a copy that can sign somebody in, this one [takes an account](accounts.md): the page about friends is where a guest reads that, and an invitation waits there for whoever signs in.
 
 ## My kind of walk
 
@@ -321,7 +321,7 @@ Pages with nothing on them yet show what will be: who gets asked, what your help
 ### 5. Another language
 
 - [x] English and Spanish, and °F or °C, whichever the phone is set to. When that changes, what you picked from the list is said in the new language at once. Walks are always in minutes, so there are no miles or kilometers to choose between.
-- [x] Every sentence goes through `say("...")`, and [Spanish.swift](../ios/DetourKit/Sources/DetourCore/Spanish.swift) lists each one in Spanish. A test fails if one is missing. Another language is another list like it.
+- [x] Every sentence goes through `say("...")`, and [Spanish.swift](../ios/SweetWalkKit/Sources/SweetWalkCore/Spanish.swift) lists each one in Spanish. A test fails if one is missing. Another language is another list like it.
 - [x] What you type in Spanish still finds a place on the map, for common foods and places.
 - [ ] Someone who speaks Spanish every day should read that list. It hasn't been checked by one.
 
@@ -337,7 +337,7 @@ What stays in English: weather warnings, which the US weather service writes, an
 
 ### 8. Want to go: particular places
 
-The list holds kinds of thing, such as "a pond" or "dumplings", and anywhere near will do. Some places are wanted for themselves: a bakery someone heard about, a garden across town. [SavedPlace.swift](../ios/DetourKit/Sources/DetourCore/SavedPlace.swift) keeps those.
+The list holds kinds of thing, such as "a pond" or "dumplings", and anywhere near will do. Some places are wanted for themselves: a bakery someone heard about, a garden across town. [SavedPlace.swift](../ios/SweetWalkKit/Sources/SweetWalkCore/SavedPlace.swift) keeps those.
 
 - [x] Up to 40 places. The same name a few doors apart is the same place.
 - [x] Each one stays on the phone, and "Erase everything" takes them all. Forgetting a place forgets wishing for it.

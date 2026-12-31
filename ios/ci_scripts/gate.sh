@@ -24,7 +24,7 @@ gate() {
     *) stop 'Only a push to main or the Start Build button makes a release.' ;;
   esac
   is CI_XCODEBUILD_ACTION archive
-  is CI_XCODE_SCHEME Detour
+  is CI_XCODE_SCHEME SweetWalk
   is CI_PRODUCT_PLATFORM iOS
   [[ ${CI_COMMIT:-} =~ ^[0-9a-f]{40}$ ]] || stop "CI_COMMIT isn't a commit, so nothing is released."
   [ "$(git -C "$repo" rev-parse HEAD)" = "$CI_COMMIT" ] || stop "What's here isn't the commit this release is for."
@@ -33,8 +33,8 @@ gate() {
 # Apple refuses a number that isn't higher than the last one of the same version, and says so only after the build.
 number() {
   local theirs highest rest
-  VERSION=$(sed -n 's/^MARKETING_VERSION = //p' "$repo/ios/Detour.xcconfig")
-  [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || stop 'ios/Detour.xcconfig has to name one version, such as 0.1.1.'
+  VERSION=$(sed -n 's/^MARKETING_VERSION = //p' "$repo/ios/SweetWalk.xcconfig")
+  [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || stop 'ios/SweetWalk.xcconfig has to name one version, such as 0.1.1.'
   [[ ${CI_BUILD_NUMBER:-} =~ ^[1-9][0-9]{0,17}$ ]] || stop "CI_BUILD_NUMBER isn't a whole number."
   while read -r theirs highest rest || [ -n "$theirs" ]; do
     case $theirs in '' | '#'*) continue ;; esac

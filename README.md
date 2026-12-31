@@ -1,62 +1,69 @@
 # Sweet Walk
 
-**Walk to something you already want.** Sweet Walk is an app for iPhone and iPad. Tell it what you're in the mood for, such as dumplings instead of ordering in. It finds somewhere real to go and tells you when to leave.
+**Other apps count your steps. Sweet Walk gives you a reason to take them.**
 
-[Website](https://sweetwalk.app) · [Try to trick the helper](https://sweetwalk.app/try) · [Docs](docs/development.md)
+Sweet Walk is an app for iPhone and iPad that swaps a habit for a walk to something you actually want.
 
-| Pick a trade | Get a suggestion | Go | Done |
+[![Watch the demo: the app suggests a new bakery 12 minutes away](docs/media/demo.jpg)](https://www.youtube.com/watch?v=Xcm0CnquWkU)
+
+[Watch the demo](https://www.youtube.com/watch?v=Xcm0CnquWkU) · [Website](https://sweetwalk.app) · [Try to trick our AI](https://sweetwalk.app/try)
+
+## The problem
+
+Most people who promise to move more soon stop. Willpower isn't the problem. Time is: the plan asked for an hour nobody has.
+
+## The solution
+
+Sweet Walk doesn't ask for more time. It takes back time you're already losing.
+
+Tell it what would get you out the door, such as dumplings, a friend or a pond you've never seen. Then tell it what a walk could replace: ordering in, scrolling or another night of TV. Around the time that habit usually starts, it offers something real, open and nearby: **dumplings, 14 minutes away, instead of ordering in.**
+
+| Pick a trade | Get a suggestion | Go | Arrive |
 | --- | --- | --- | --- |
 | ![Dumplings instead of ordering in, painted across the board](docs/screens/3-instead.jpg) | ![Dumplings, 14 minutes away, with a button that says when to go](docs/screens/4-suggestion.jpg) | ![The walk: a mark for every minute, and nothing else to look at](docs/screens/12-walking.jpg) | ![SWEET! with rays flying out behind it](docs/screens/24a-there.jpg) |
 
-## Demo
-
-[![The coach suggests dumplings, and the app puts up a place 14 minutes away](docs/media/coach.jpg)](docs/media/coach.mp4)
-
-[Watch the coach learn from ten walks](docs/media/coach.mp4) (1:42, no sound). The person and the places are made up. The server code and the model's answers are real.
-
 ## What it does
 
-- **Finds a walk that fits.** It checks the map, opening hours, weather, daylight and your limits first.
-- **Coaches you, if you turn it on.** It learns what gets you out and takes you [a little further](docs/coach.md) each week.
-- **Has your order ready.** A helper reads the place's website and can order, but only with [your signed yes](docs/runner.md#what-a-yes-is).
-- **Keeps your life private.** You don't need an account, and [the model](docs/model.md#what-it-hears-about-you) never hears who or where you are.
-
-For now, orders and calls run at made-up shops with test money. At restaurants that sell through Square, the helper is built to fill a cart and leave the paying to you.
+- **Fits your day.** Weather, daylight, opening hours, your calendar and your limits are checked before it suggests anything.
+- **Orders ahead.** An AI helper reads the shop's website and can have your order waiting. Nothing is ordered until you've said yes and set off.
+- **Coaches you, if you want.** [The coach](docs/coach.md) learns what gets you out and takes you a little further each week.
+- **Brings you back.** Walk with friends, keep a wish list, build a streak and share a poster.
+- **Respects your privacy.** You don't need an account, and [the AI never hears](docs/model.md#what-it-hears-about-you) who or where you are.
 
 ## How it works
 
 | Part | Built with |
 | --- | --- |
-| App | Swift and SwiftUI, with Apple's maps |
-| Server | Node.js on Cloudflare Workers, Durable Objects and Containers |
-| Rules for the helper | [Swytchcode](https://swytchcode.com) checks every action. [56 rules](docs/runner.md#who-decides) decide what may run |
-| Model | DeepSeek V4.1 Flash, hosted by [Adaption](https://adaptionlabs.ai) |
+| **App** | Swift and SwiftUI. Finds places with Apple's maps and plans on the phone |
+| **AI** | DeepSeek V4.1 Flash, hosted by [Adaption](https://adaptionlabs.ai). Helps choose the walk, reads menus and powers the coach |
+| **Safety** | [Swytchcode](https://swytchcode.com) checks every action the helper takes against [56 rules](docs/runner.md#who-decides) |
+| **Server** | Node.js on Cloudflare Workers, Durable Objects and Containers |
+
+**An AI that can spend money has to be safe.** We run [97 attacks](docs/attacks.md) against ours, from hostile web pages to a hijacked helper. None gets through. You can run them yourself with the command below.
+
+## Status
+
+The app and its server work from the first suggestion to the pickup number. Orders and calls run at made-up shops with test money for now. At real restaurants that sell through Square, the helper is built to fill the cart and leave the paying to you.
 
 ## Quick start
 
-You need Node 24 or later. No account or key is needed. In a copy of this repository, run:
+You need Node 24 or later. No account or key is needed.
 
 ```sh
-npm start -- --offline
+npm start -- --offline   # then open http://localhost:8793/try
+npm run demo             # one good order, and four that get stopped
+npm run attacks          # every attack against the helper
 ```
 
-Then open http://localhost:8793/try and try to trick the helper.
+For the app, open `ios/SweetWalk.xcodeproj` in Xcode 27 and run the SweetWalk scheme.
 
-| Command | What it does |
-| --- | --- |
-| `npm run demo` | Plays one good order and four that get stopped |
-| `npm run attacks` | Runs every attack we have against the helper |
-| `npm test` | Runs the server's tests, after `npm ci --ignore-scripts` |
+## Learn more
 
-For the app, open `ios/Detour.xcodeproj` in Xcode 27 and run the Detour scheme. [Development](docs/development.md) has the rest.
-
-## Docs
-
-- [Development](docs/development.md): running, folders and tests
+- [Development](docs/development.md): setup, folders and tests
 - [The helper and its rules](docs/runner.md)
 - [Attack your own agent](docs/attacks.md), and [use our rules](policy-pack/README.md) for it
 - [Where the data comes from](docs/sources.md)
-- [Hackathon track](docs/hackathon.md)
+- [Contributing](CONTRIBUTING.md), [security](SECURITY.md) and [what's new](CHANGELOG.md)
 
 ## License
 

@@ -31,15 +31,15 @@ Once, in this order. Nothing reaches a tester before the last click.
 
 ### The repo's owner
 
-1. See that `main` has this page and `ios/Detour.xcodeproj`, and that both checks are green there.
+1. See that `main` has this page and `ios/SweetWalk.xcodeproj`, and that both checks are green there.
 2. Open [Apple's app for GitHub](https://github.com/apps/xcode-cloud) and click Install. Choose "Only select repositories" and this repo, no other. The app may read the code and put a mark on a commit. It can't change the code.
 
 ### The Apple account's owner
 
-1. In Xcode 27, open `ios/Detour.xcodeproj` from a clean copy of `main`. Choose Integrate, Create Workflow, then the app and your team.
+1. In Xcode 27, open `ios/SweetWalk.xcodeproj` from a clean copy of `main`. Choose Integrate, Create Workflow, then the app and your team.
 2. Click Grant Access and sign in to GitHub as yourself. If that's refused, see [below](#if-that-was-refused).
 3. Click Start Build to finish. This first build ends red, as it should, because nothing is set yet.
-4. Xcode has written your team into the project. Take it out with `git checkout ios/Detour.xcodeproj`. It never belongs in the repo.
+4. Xcode has written your team into the project. Take it out with `git checkout ios/SweetWalk.xcodeproj`. It never belongs in the repo.
 5. In App Store Connect, open the app, Xcode Cloud, Manage Workflows and the workflow. Set it like this, and take out whatever isn't here:
 
 | Part | What it has to be |
@@ -48,13 +48,13 @@ Once, in this order. Nothing reaches a tester before the last click.
 | Environment | Xcode 27.2 and macOS 27.2 by name, not the latest release. Clean on, so that nothing from the last build gets in |
 | Environment Variables | `HELPER_HOME`, `HELPER_KEY`, `HELPER_RUNNER` and `HELPER_RUNNER_KEY`, each marked Secret. `RELEASES` with the word `on`. For friends also `HELPER_FRIENDS`, marked Secret. And `HELPER_MAIL`, if people should be able to write to you. `HELPER_GOOGLE` and `HELPER_FACEBOOK`, if they should be able to [sign in that way](accounts.md#what-each-way-takes). `HELPER_PLUS`, if the app sells its paid plan |
 | Start Conditions | Branch Changes, Custom Branches, `main`. No pull requests, no tags, no schedule |
-| Actions | One: Archive, iOS, scheme `Detour`. Deployment Preparation has to be "TestFlight (Internal Testing Only)" |
+| Actions | One: Archive, iOS, scheme `SweetWalk`. Deployment Preparation has to be "TestFlight (Internal Testing Only)" |
 | Post-Actions | None yet |
 
-6. The four values are in your own `ios/Local.xcconfig`, as `DETOUR_HOME`, `DETOUR_KEY`, `DETOUR_RUNNER` and `DETOUR_RUNNER_KEY`. This copies one without showing it: `sed -n 's/^DETOUR_KEY = //p' ios/Local.xcconfig | tr -d '\n' | pbcopy`
-7. `HELPER_FRIENDS` is there as `DETOUR_FRIENDS`. With it the app has [friends](friends.md), and asks for five more rights: a friend's link opens it, a friend's phone can ring it, it shares one place in the keychain with the part that opens what they've sent, whoever likes can [sign in with Apple](accounts.md), and finished walks can go into Apple Health. So first go to Certificates, Identifiers & Profiles in your Apple account, or Apple may refuse to sign it. For the app's ID switch on Associated Domains, Push Notifications, Sign in with Apple and HealthKit. The other part is a program of its own inside the app and needs an ID too, `app.sweetwalk.ios.knock`. If it isn't in the list yet, make it with +, App IDs, App, and leave everything in it switched off. For friends' phones to ring, the helper also needs [a key from Apple](friends.md#a-key-from-apple). Without `HELPER_FRIENDS` the app says no word about friends, signing in or Apple Health, and everything else is as it was.
-   `HELPER_MAIL` is there as `DETOUR_MAIL`: the address behind "Write to us" in the settings and on a friend's page. Everybody who has the app can read it, so take one that's made for this. The server has the same address on [its page about privacy](runner.md#try-it), as `CONTACT`. Without it neither of them is there. Apple wants an app in which people see each other's names to have one.
-   `HELPER_PLUS` is there as `DETOUR_PLUS`: the product ID of the subscription in App Store Connect. With it the app has a board about the paid plan. Without it nothing is sold, and walks are planned for whoever has signed in and said yes to better picks. Apple takes the first subscription only together with a new version of the app, in the same review.
+6. The four values are in your own `ios/Local.xcconfig`, as `SWEETWALK_HOME`, `SWEETWALK_KEY`, `SWEETWALK_RUNNER` and `SWEETWALK_RUNNER_KEY`. This copies one without showing it: `sed -n 's/^SWEETWALK_KEY = //p' ios/Local.xcconfig | tr -d '\n' | pbcopy`
+7. `HELPER_FRIENDS` is there as `SWEETWALK_FRIENDS`. With it the app has [friends](friends.md), and asks for five more rights: a friend's link opens it, a friend's phone can ring it, it shares one place in the keychain with the part that opens what they've sent, whoever likes can [sign in with Apple](accounts.md), and finished walks can go into Apple Health. So first go to Certificates, Identifiers & Profiles in your Apple account, or Apple may refuse to sign it. For the app's ID switch on Associated Domains, Push Notifications, Sign in with Apple and HealthKit. The other part is a program of its own inside the app and needs an ID too, `app.sweetwalk.ios.knock`. If it isn't in the list yet, make it with +, App IDs, App, and leave everything in it switched off. For friends' phones to ring, the helper also needs [a key from Apple](friends.md#a-key-from-apple). Without `HELPER_FRIENDS` the app says no word about friends, signing in or Apple Health, and everything else is as it was.
+   `HELPER_MAIL` is there as `SWEETWALK_MAIL`: the address behind "Write to us" in the settings and on a friend's page. Everybody who has the app can read it, so take one that's made for this. The server has the same address on [its page about privacy](runner.md#try-it), as `CONTACT`. Without it neither of them is there. Apple wants an app in which people see each other's names to have one.
+   `HELPER_PLUS` is there as `SWEETWALK_PLUS`: the product ID of the subscription in App Store Connect. With it the app has a board about the paid plan. Without it nothing is sold, and walks are planned for whoever has signed in and said yes to better picks. Apple takes the first subscription only together with a new version of the app, in the same review.
 8. In Users and Access, Xcode Cloud, Infrastructure Validation, switch it off. Otherwise Apple may run a release twice to try out its own computers, and both count against your 25 hours a month.
 9. Click Start Build for `main`. When it's green, open it in TestFlight. It has to be marked as internal. Add yourself under Individual Testers, install it, and see that it reaches the helper.
 10. Set `RELEASES` to `off`, click Start Build and see it stop. Set it to `on` again.
@@ -98,7 +98,7 @@ A red build never reaches a tester. The log is in App Store Connect, under the a
 | `Nobody answers where the helper should be` | See whether it's up: `node edge/cloud.mjs --log`. If it is, look at `HELPER_RUNNER` in the workflow |
 | `isn't what ios/project.yml makes` | Run `npm run project`, and commit what it changes |
 | `is missing in the workflow` or `has to be` | Put the right value into the workflow |
-| `is too low` | Raise `MARKETING_VERSION` in `ios/Detour.xcconfig`. Or give Apple a higher number to go on from: the app, Xcode Cloud, Settings, Build Number, Edit |
+| `is too low` | Raise `MARKETING_VERSION` in `ios/SweetWalk.xcconfig`. Or give Apple a higher number to go on from: the app, Xcode Cloud, Settings, Build Number, Edit |
 | `Start a new build of main instead` | Click Start Build, not Rebuild |
 | `This needs Xcode 27` or `This needs macOS 27` | Choose it in the workflow, under Environment |
 | `isn't the file whose hash is in` | Don't change the hash to make it green. First find out why that file is another one |
@@ -108,7 +108,7 @@ A red build never reaches a tester. The log is in App Store Connect, under the a
 | `may do something new` | The app asks for a new right. If that's meant, `ios/ci_scripts/inside.py` has to know it |
 | `isn't the app that a friend's link to our own address opens` | Switch on Associated Domains for the app's ID at Apple. If it's on, look whether `HELPER_FRIENDS` was changed while the build ran |
 | `can't be rung by a friend's phone` | Switch on Push Notifications for the app's ID at Apple, and click Start Build |
-| `doesn't leave the names beside the bells where` | Look in `ios/Detour/Friends.entitlements` and at `DetourKnock` in `ios/project.yml`: both have to name the same place, and the app's own has to come first |
+| `doesn't leave the names beside the bells where` | Look in `ios/SweetWalk/Friends.entitlements` and at `SweetWalkKnock` in `ios/project.yml`: both have to name the same place, and the app's own has to come first |
 | `isn't marked for internal testers only` | Look in TestFlight. If the build isn't marked there either, somebody changed Deployment Preparation: set it back, and expire that build. If it is, Apple marks it in another way than we knew, and `ios/ci_scripts/inside.py` has to learn that |
 
 ## Pause it
@@ -128,14 +128,14 @@ Set `RELEASES` to `off` in the workflow, which takes an Admin or App Manager of 
 Apple marks what Xcode Cloud makes for us as internal, and such a build can never be submitted. So this one is made on the Mac of the Apple account's owner, and three looks hold it to what Apple asks for. What goes into Apple's forms is in [the papers for the App Store](store.md).
 
 1. **Decide the address.** Every copy of the app goes on asking there for as long as somebody has it, so it has to be on a domain of ours. An address that a host only lends us, such as one at `workers.dev`, is refused.
-2. In a clean copy of the commit, run `npm ci --ignore-scripts`, `npm test` and `swift test --package-path ios/DetourKit`.
-3. Put your own `ios/Local.xcconfig` there, with `DETOUR_SHARED = YES`, `DETOUR_MAIL`, a `CURRENT_PROJECT_VERSION` that's higher than any this version has at Apple, and one more line, `DETOUR_FINAL`, with the address you've decided on. From then on a release build in this copy is held to what Apple asks for, and one that lacks something doesn't get done.
+2. In a clean copy of the commit, run `npm ci --ignore-scripts`, `npm test` and `swift test --package-path ios/SweetWalkKit`.
+3. Put your own `ios/Local.xcconfig` there, with `SWEETWALK_SHARED = YES`, `SWEETWALK_MAIL`, a `CURRENT_PROJECT_VERSION` that's higher than any this version has at Apple, and one more line, `SWEETWALK_FINAL`, with the address you've decided on. From then on a release build in this copy is held to what Apple asks for, and one that lacks something doesn't get done.
 4. Run `node ios/ci_scripts/understood.mjs for-review`. It asks the server that's live whether it understands this app, and [whether it's ready for the App Store](runner.md#try-it): somebody can write to us at `/support`, and it's the address the app has. An account ends at Apple too. Practice is open, because that's how a reviewer sees an order through. Test money is taken at the made-up shop and nowhere else.
 5. In Xcode, archive it. In the Organizer click Distribute App, Custom, App Store Connect, and Export. Take care not to choose TestFlight Internal Only.
 6. Look at the very file Apple would get:
 
    ```
-   dir=$(mktemp -d) && unzip -q Detour.ipa -d "$dir" && python3 -I ios/ci_scripts/inside.py for-review "$dir/Payload/Detour.app"
+   dir=$(mktemp -d) && unzip -q SweetWalk.ipa -d "$dir" && python3 -I ios/ci_scripts/inside.py for-review "$dir/Payload/SweetWalk.app"
    ```
 
    It says nothing when all is well. It refuses a build that's marked for internal testers, one that leads anywhere but to the final address, one that nobody can write to us from, and one that may do more on a phone than we know of.
@@ -144,9 +144,9 @@ Apple marks what Xcode Cloud makes for us as internal, and such a build can neve
 
 | It says | What to do |
 | --- | --- |
-| `nobody has said which address is the final one` | Put `DETOUR_FINAL` into `ios/Local.xcconfig` |
+| `nobody has said which address is the final one` | Put `SWEETWALK_FINAL` into `ios/Local.xcconfig` |
 | `only lends us` | Put the server at a domain of yours first, `node edge/cloud.mjs --at walk.your.domain` |
-| `has no address where people can write to us` | Put `DETOUR_MAIL` into `ios/Local.xcconfig`, and the same address into the server |
+| `has no address where people can write to us` | Put `SWEETWALK_MAIL` into `ios/Local.xcconfig`, and the same address into the server |
 | `is marked for internal testers only` | Export it again, and choose App Store Connect |
 | `isn't ready for the App Store` | `node edge/cloud.mjs` says what the server lacks, and how to put it in |
 
@@ -154,15 +154,15 @@ Apple marks what Xcode Cloud makes for us as internal, and such a build can neve
 
 For a day when Xcode Cloud is down, and for our own testers only. This takes the Apple account's owner.
 
-1. In a clean copy of `main`, run `npm ci --ignore-scripts`, `npm test` and `swift test --package-path ios/DetourKit`.
-2. Put your own `ios/Local.xcconfig` there, with `DETOUR_SHARED = YES` in it. Add `CURRENT_PROJECT_VERSION`, one higher than the highest number this version has in TestFlight. Don't use a date, because Xcode Cloud has to count on from there. Then run `node ios/ci_scripts/understood.mjs by-hand`, which asks the helper that's live whether it understands this app.
-3. Archive it in Xcode. Then run `python3 -I ios/ci_scripts/inside.py by-hand` with the path of the `Detour.app` in the archive. It says what's wrong, and nothing when nothing is.
+1. In a clean copy of `main`, run `npm ci --ignore-scripts`, `npm test` and `swift test --package-path ios/SweetWalkKit`.
+2. Put your own `ios/Local.xcconfig` there, with `SWEETWALK_SHARED = YES` in it. Add `CURRENT_PROJECT_VERSION`, one higher than the highest number this version has in TestFlight. Don't use a date, because Xcode Cloud has to count on from there. Then run `node ios/ci_scripts/understood.mjs by-hand`, which asks the helper that's live whether it understands this app.
+3. Archive it in Xcode. Then run `python3 -I ios/ci_scripts/inside.py by-hand` with the path of the `SweetWalk.app` in the archive. It says what's wrong, and nothing when nothing is.
 4. In the Organizer, click Distribute App and choose TestFlight Internal Only.
 5. Write the version and the number into `ios/ci_scripts/by-hand.txt`, and give Xcode Cloud a next number that's one higher.
 6. Leave behind what this build saves on a phone, so that the ones after it can show that nobody loses anything. On the commit that went out, with its number instead of 57:
 
    ```
-   KEPT_OUT="$PWD/ios/DetourKit/Tests/Fixtures/stall-57.json" swift test --package-path ios/DetourKit --filter thisVersionWritesDownWhatItSaves
+   KEPT_OUT="$PWD/ios/SweetWalkKit/Tests/Fixtures/stall-57.json" swift test --package-path ios/SweetWalkKit --filter thisVersionWritesDownWhatItSaves
    ```
 
    Commit the file and never make it again. `npm test` is red until it's there.

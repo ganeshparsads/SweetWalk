@@ -128,7 +128,7 @@ The people, places and numbers in the pictures are made up.
 
 "That walk was SWEET!" is something people say, so the app says it loudly, and only that. Each screen has one loud thing: a title from edge to edge, or one bright block. Everything around it is quiet, so nobody has to look for what to do.
 
-One piece of geometry runs through it. A walk of 18 minutes is 18 rays. Standing in a ring around their number, they're the price. In the ring that breathes, they're the walk. At the end they burst out from behind the word you pick. The day tiles are the same rays, all from [`Burst.swift`](ios/DetourKit/Sources/DetourCore/Burst.swift). The logo is a shoe print with twelve soft rays behind it: the grooves in the sole make an S and a W, and thirty small bare feet walk around its edge. Its drawings are in [`docs/art/logo`](docs/art/logo), and at 48 points and under it has a drawing of its own with wider grooves, ten rays and no feet.
+One piece of geometry runs through it. A walk of 18 minutes is 18 rays. Standing in a ring around their number, they're the price. In the ring that breathes, they're the walk. At the end they burst out from behind the word you pick. The day tiles are the same rays, all from [`Burst.swift`](ios/SweetWalkKit/Sources/SweetWalkCore/Burst.swift). The logo is a shoe print with twelve soft rays behind it: the grooves in the sole make an S and a W, and thirty small bare feet walk around its edge. Its drawings are in [`docs/art/logo`](docs/art/logo), and at 48 points and under it has a drawing of its own with wider grooves, ten rays and no feet.
 
 **Key characteristics:**
 
@@ -192,7 +192,7 @@ The kind comes from what the walk was for, and never from chance. When the kind 
 
 ## 3. Typography
 
-**Sign face:** Detour Sign, made from [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) under the [Open Font License](ios/DetourKit/Sources/DetourDesign/Fonts/OFL.txt). SF Rounded Black steps in for scripts it doesn't cover.
+**Sign face:** Detour Sign, made from [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex) under the [Open Font License](ios/SweetWalkKit/Sources/SweetWalkDesign/Fonts/OFL.txt). SF Rounded Black steps in for scripts it doesn't cover.
 **Everything else:** SF Rounded, which grows with the reader's text size.
 
 ### Hierarchy
@@ -277,12 +277,12 @@ With Reduce Motion on, boards fade, the bar at the foot changes its colors along
 All of them are recordings of real wood being tapped, never a tune and never a note for each color. "Sweet!" is two quick taps, the second higher and louder. That's the app's own sound.
 
 - **There are six:** opening the app, "I'll go", "I'm there", a new label, something that was stopped, and somebody saying sweet to a friend's walk. The one for something that was stopped is two low knocks without the two taps, because it's no reason to be glad.
-- **A sound lands with what moves.** Its times come from the same numbers as the movement, in [`Chime.swift`](ios/DetourKit/Sources/DetourCore/Chime.swift).
+- **A sound lands with what moves.** Its times come from the same numbers as the movement, in [`Chime.swift`](ios/SweetWalkKit/Sources/SweetWalkCore/Chime.swift).
 - **Quiet everywhere else:** none while somebody walks, none halfway, and none for a button, a page or a week.
 - **The phone decides:** the switch for silent mode silences them, and somebody's own music or podcast goes on. With VoiceOver on there are none.
 - **Nothing is only heard.** Whatever a sound says is on the screen too.
 
-What each file is and where it's from is in [its folder](ios/DetourKit/Sources/DetourDesign/Sounds/README.md).
+What each file is and where it's from is in [its folder](ios/SweetWalkKit/Sources/SweetWalkDesign/Sounds/README.md).
 
 ### Big moments
 
@@ -489,7 +489,7 @@ Everything here is part of a screen being done.
 - **Do** put a color's name by its job in the code: `forThisWalk`, not `honey`.
 - **Do** say what happened in plain words, and what comes next: "Rain is likely. Good for a walk after that: Saturday at 11:00."
 - **Do** name a habit only as what a treat takes the place of: "Instead of ordering in."
-- **Do** draw the icons with `swift run detour-art`, so they can't drift from the app.
+- **Do** draw the icons with `swift run sweetwalk-art`, so they can't drift from the app.
 
 ### Don't:
 

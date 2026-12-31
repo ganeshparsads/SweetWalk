@@ -1,16 +1,16 @@
 # Development
 
-How to run Sweet Walk from this code, what each folder is for, and how to test it. The code still says Detour, the app's old name.
+How to run Sweet Walk from this code, what each folder is for, and how to test it.
 
 ## Run the app
 
 You need a Mac with Xcode 27.
 
 ```
-open ios/Detour.xcodeproj
+open ios/SweetWalk.xcodeproj
 ```
 
-Choose an iPhone or iPad simulator and run the Detour scheme. Then give the simulator somewhere to be: Features, Location, Custom Location. Pick a spot in the US with shops nearby, because the forecast covers only the US.
+Choose an iPhone or iPad simulator and run the SweetWalk scheme. Then give the simulator somewhere to be: Features, Location, Custom Location. Pick a spot in the US with shops nearby, because the forecast covers only the US.
 
 **On your own phone,** make a file called `ios/Local.xcconfig` with one line, and choose your phone in Xcode. The file is never committed.
 
@@ -18,9 +18,9 @@ Choose an iPhone or iPad simulator and run the Detour scheme. Then give the simu
 DEVELOPMENT_TEAM = your team ID
 ```
 
-**After you add a file or change `ios/project.yml`,** run `npm run project` and commit what it changes. It makes `ios/Detour.xcodeproj` again, with [XcodeGen](https://github.com/yonaskolb/XcodeGen). What you change in the project itself is gone the next time, and so is the team that Xcode writes into it, which never belongs in the repo.
+**After you add a file or change `ios/project.yml`,** run `npm run project` and commit what it changes. It makes `ios/SweetWalk.xcodeproj` again, with [XcodeGen](https://github.com/yonaskolb/XcodeGen). What you change in the project itself is gone the next time, and so is the team that Xcode writes into it, which never belongs in the repo.
 
-**To see any screen without walking anywhere,** add launch arguments to the scheme, such as `-staged start`, `-staged results` or `-staged paid`. Add `-page you`, `friends`, `people`, `calendar`, `walks`, `limits`, `privacy` or `share` to open a page. The full list is in [Staged.swift](../ios/Detour/Debug/Staged.swift). Those places and people are made up, and release builds leave them out. For friends who are real letters away, `node test/friend.mjs` [plays the other person](friends.md#try-it).
+**To see any screen without walking anywhere,** add launch arguments to the scheme, such as `-staged start`, `-staged results` or `-staged paid`. Add `-page you`, `friends`, `people`, `calendar`, `walks`, `limits`, `privacy` or `share` to open a page. The full list is in [Staged.swift](../ios/SweetWalk/Debug/Staged.swift). Those places and people are made up, and release builds leave them out. For friends who are real letters away, `node test/friend.mjs` [plays the other person](friends.md#try-it).
 
 **To see it find the gap in a day,** let it into the simulator's calendar, start it with a made-up day, and go to the Home Screen within eight seconds:
 
@@ -61,9 +61,9 @@ No app at hand? `node test/phone.mjs` plays the phone.
 
 | Folder | What it does |
 | --- | --- |
-| `ios/DetourKit` | The rules, the learning, the words and the drawing. All of it is tested without a phone |
-| `ios/Detour` | The screens. [Outside.swift](../ios/Detour/Services/Outside.swift) is the only file that can reach the network |
-| `ios/DetourWidgets` | The walk on your lock screen |
+| `ios/SweetWalkKit` | The rules, the learning, the words and the drawing. All of it is tested without a phone |
+| `ios/SweetWalk` | The screens. [Outside.swift](../ios/SweetWalk/Services/Outside.swift) is the only file that can reach the network |
+| `ios/SweetWalkWidgets` | The walk on your lock screen |
 | `agent` | The runner: what it reads, what it asks for, the sealed door your phone talks to, and [the one way to Adaption](../agent/hosted.mjs) |
 | `edge` | The way in from anywhere: a small Worker at Cloudflare that passes on a few kinds of message and nothing else, [the page for tricks](runner.md#tricks) in a browser, and the container the runner can live in |
 | `gate`, `.swytchcode` | Swytchcode and its rules. Everything the runner does goes through here, with a witness beside it who writes down what was stopped |
@@ -100,9 +100,9 @@ npm test          # no account, no network and no Mac needed. A few minutes
 | --- | --- |
 | `npm test` | Our server, the helper and its rules, every attack, the pages in a browser, and that nothing secret is in what gets published |
 | `npm run test:later` | The helper's own tests as if it were a year from now, so nothing in them runs out |
-| `cd ios/DetourKit && swift test` | On a Mac: planning, learning, daylight, privacy, Spanish, and that saved files still open |
+| `cd ios/SweetWalkKit && swift test` | On a Mac: planning, learning, daylight, privacy, Spanish, and that saved files still open |
 | `npm run test:app -- BoardsTests` | On a Mac, in an iPhone simulator of its own: one suite of the app's tests. Without a name it's all of them, with every journey through the app at every size, and takes hours. In two of them the app talks to a real helper, once after somebody broke into the shop's website |
-| `cd ios && xcodebuild test -scheme Detour -destination 'platform=iOS Simulator,name=iPhone 17'` | The same journeys by touch, the lock screen, Apple's accessibility audit on every screen, and the largest text size |
+| `cd ios && xcodebuild test -scheme SweetWalk -destination 'platform=iOS Simulator,name=iPhone 17'` | The same journeys by touch, the lock screen, Apple's accessibility audit on every screen, and the largest text size |
 | `npm run test:released` | Practice by touch in a copy built like the one people get, from the order to the money back. `-- --live` and a device does it with the helper that copy really has, and then somebody has to pay on Square's test page |
 | `npm run test:live` | Four whole trips through the real Swytchcode. It needs `npx swy login` and uses 42 calls. `npm run test:app -- --real` does the first two with the app |
 | `npm run breaks -- weather` | Breaks what the tests with that word promise, one at a time, and checks that each is noticed. Without a word it takes hours |

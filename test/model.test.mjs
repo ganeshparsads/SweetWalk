@@ -25,7 +25,7 @@ test('the question names every field and every kind, and says the limits', () =>
 });
 
 test('the phone\'s own model picks from the list, and has no room to write', () => {
-  const here = new URL('../ios/Detour/', import.meta.url), at = path => readFileSync(new URL(path, here), 'utf8'), reader = at('Services/Reader.swift');
+  const here = new URL('../ios/SweetWalk/', import.meta.url), at = path => readFileSync(new URL(path, here), 'utf8'), reader = at('Services/Reader.swift');
   const all = readdirSync(here, { recursive: true }).filter(f => f.endsWith('.swift')).map(at).join(''); assert.equal(all.split('LanguageModelSession(').length, 2, 'it\'s asked in one place'); assert.equal(reader.split('.respond(').length, 2);
   assert.match(reader, /\.respond\(to: Venue\.ask\(words\), schema: shape,/); assert.match(reader, /DynamicGenerationSchema\(arrayOf: DynamicGenerationSchema\(name: "Place", anyOf: places\.map\(\\\.name\)\)/);
   assert.doesNotMatch(reader, /@Generable|@Guide|generating:|type: String\.self/, 'a field for words of its own');

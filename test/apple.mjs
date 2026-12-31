@@ -8,8 +8,8 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { newKey } from '../answers/server.mjs';
 
-export const ROOT = fileURLToPath(new URL('..', import.meta.url)), APP = 'app.sweetwalk.ios', WIDGETS = 'PlugIns/DetourWidgets.appex', KNOCK = 'PlugIns/DetourKnock.appex';
-export const PROJECT = ['Detour.xcodeproj/project.pbxproj', 'Detour.xcodeproj/project.xcworkspace/contents.xcworkspacedata', 'Detour.xcodeproj/xcshareddata/xcschemes/Detour.xcscheme', 'Detour.xcodeproj/xcshareddata/xcschemes/Released.xcscheme', 'Detour/Info.plist', 'DetourWidgets/Info.plist', 'DetourKnock/Info.plist'];
+export const ROOT = fileURLToPath(new URL('..', import.meta.url)), APP = 'app.sweetwalk.ios', WIDGETS = 'PlugIns/SweetWalkWidgets.appex', KNOCK = 'PlugIns/SweetWalkKnock.appex';
+export const PROJECT = ['SweetWalk.xcodeproj/project.pbxproj', 'SweetWalk.xcodeproj/project.xcworkspace/contents.xcworkspacedata', 'SweetWalk.xcodeproj/xcshareddata/xcschemes/SweetWalk.xcscheme', 'SweetWalk.xcodeproj/xcshareddata/xcschemes/Released.xcscheme', 'SweetWalk/Info.plist', 'SweetWalkWidgets/Info.plist', 'SweetWalkKnock/Info.plist'];
 export const read = path => readFileSync(join(ROOT, path), 'utf8');
 export const put = (path, text, mode) => { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); if (mode) chmodSync(path, mode); };
 
@@ -18,7 +18,7 @@ export const VALUES = { HELPER_HOME: 'answers.nobody.madeup', HELPER_KEY: newKey
 /** An address for friends, which a release may have and doesn't need. */
 export const FRIENDS = 'friends.nobody.madeup';
 /** What such a copy is signed with, and no other one is. */
-export const RIGHT = 'Detour/Friends.entitlements';
+export const RIGHT = 'SweetWalk/Friends.entitlements';
 /** What codesign says about whoever signed. No log may repeat it. */
 export const SOMEBODY = { person: 'Quincy Madeup', team: 'Q7MADEUP42' };
 /** Everything any of the scripts said, in all of the tests. */
@@ -59,7 +59,7 @@ let base;
 function start() {
   if (base) return base.dir;
   const dir = temp(), repo = join(dir, 'repository'), shelf = join(dir, 'shelf'), kit = temp(); made.push(dir, kit); mkdirSync(shelf);
-  for (const f of ['ios/ci_scripts', 'ios/project.yml', 'ios/Detour.xcconfig', 'ios/Detour', 'ios/Shared', 'ios/DetourWidgets', 'ios/DetourKnock', 'ios/DetourKit/Sources/DetourCore', ...PROJECT.map(f => `ios/${f}`), 'shared/places.json', 'shared/sealed.json', 'package.json', 'package-lock.json', '.gitignore']) cpSync(join(ROOT, f), join(repo, f), { recursive: true, filter: from => !from.includes('__pycache__') });
+  for (const f of ['ios/ci_scripts', 'ios/project.yml', 'ios/SweetWalk.xcconfig', 'ios/SweetWalk', 'ios/Shared', 'ios/SweetWalkWidgets', 'ios/SweetWalkKnock', 'ios/SweetWalkKit/Sources/SweetWalkCore', ...PROJECT.map(f => `ios/${f}`), 'shared/places.json', 'shared/sealed.json', 'package.json', 'package-lock.json', '.gitignore']) cpSync(join(ROOT, f), join(repo, f), { recursive: true, filter: from => !from.includes('__pycache__') });
   // The pretend XcodeGen makes what's in the repo now, whatever a test has done to its own copy.
   put(join(kit, 'xcodegen/bin/xcodegen'), '#!/bin/sh\nheard xcodegen "$@" && cp -R "$(dirname "$0")/../share/made/." ios/\n', 0o755);
   for (const f of PROJECT) put(join(kit, 'xcodegen/share/made', f), read(`ios/${f}`));
@@ -83,7 +83,7 @@ export function apple(t, { change, red = [], mac = {} } = {}) {
   for (const [name, text] of Object.entries({ ...TOOLS, uname: `#!/bin/sh\ncase $1 in -s) echo ${its.system} ;; *) echo ${its.chip} ;; esac\n`, sw_vers: `#!/bin/sh\necho ${its.macos}\n`, xcodebuild: `#!/bin/sh\necho "${its.xcode}"\n` })) put(join(dir, 'bin', name), text, 0o755);
   const commit = change ? git(repo, 'rev-parse', 'HEAD') : base.commit, around = {
     PATH: `${join(dir, 'bin')}:/usr/bin:/bin:/usr/sbin:/sbin`, HOME: join(dir, 'home'), TMPDIR: join(dir, 'tmp'), ...VALUES, RELEASES: 'on', APPLES_OWN: 'something only Apple knows',
-    CI: 'TRUE', CI_XCODE_CLOUD: 'TRUE', CI_BRANCH: 'main', CI_GIT_REF: 'refs/heads/main', CI_START_CONDITION: 'push', CI_XCODEBUILD_ACTION: 'archive', CI_XCODE_SCHEME: 'Detour', CI_PRODUCT_PLATFORM: 'iOS', CI_BUILD_NUMBER: '12', CI_COMMIT: commit,
+    CI: 'TRUE', CI_XCODE_CLOUD: 'TRUE', CI_BRANCH: 'main', CI_GIT_REF: 'refs/heads/main', CI_START_CONDITION: 'push', CI_XCODEBUILD_ACTION: 'archive', CI_XCODE_SCHEME: 'SweetWalk', CI_PRODUCT_PLATFORM: 'iOS', CI_BUILD_NUMBER: '12', CI_COMMIT: commit,
   };
   const go = (command, args, more = {}) => new Promise(done => {
     const env = Object.fromEntries(Object.entries({ ...around, ...more }).filter(([, v]) => v !== undefined)), p = spawn(command, args, { cwd: scripts, env, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -97,8 +97,8 @@ export function apple(t, { change, red = [], mac = {} } = {}) {
     /** What the last two do with an app, without everything around it. */
     look: (how, app) => go('python3', ['-I', join(scripts, 'inside.py'), how, app]),
     /** The last step of the build, with what Xcode puts around it, and with the poorest language there is. Linux doesn't have the Mac's, and its bash would say so. */
-    built: (app, more) => run('built.sh', { LC_ALL: process.platform === 'darwin' ? 'en_US.US-ASCII' : 'C', CONFIGURATION: 'Release', SWIFT_ACTIVE_COMPILATION_CONDITIONS: '', TARGET_BUILD_DIR: dirname(app), WRAPPER_NAME: 'Detour.app', DETOUR_COMMIT: commit, ...more }),
-    after: (app, more) => { const signed = mkdtempSync(join(dir, 'signed-')); zip(dirname(dirname(app)), 'Payload/', join(signed, 'Detour.ipa')); return run('ci_post_xcodebuild.sh', { CI_XCODEBUILD_EXIT_CODE: '0', CI_APP_STORE_SIGNED_APP_PATH: signed, ...more }); },
+    built: (app, more) => run('built.sh', { LC_ALL: process.platform === 'darwin' ? 'en_US.US-ASCII' : 'C', CONFIGURATION: 'Release', SWIFT_ACTIVE_COMPILATION_CONDITIONS: '', TARGET_BUILD_DIR: dirname(app), WRAPPER_NAME: 'SweetWalk.app', SWEETWALK_COMMIT: commit, ...more }),
+    after: (app, more) => { const signed = mkdtempSync(join(dir, 'signed-')); zip(dirname(dirname(app)), 'Payload/', join(signed, 'SweetWalk.ipa')); return run('ci_post_xcodebuild.sh', { CI_XCODEBUILD_EXIT_CODE: '0', CI_APP_STORE_SIGNED_APP_PATH: signed, ...more }); },
     note: join(repo, 'ios/TestFlight/WhatToTest.en-US.txt'),
   };
 }
@@ -115,13 +115,13 @@ export const rights = (id, more = {}, team = SOMEBODY.team) => `<?xml version="1
 
 /** The app the way Xcode leaves it: the lists from the repo with the settings filled in, and the three programs. `with` changes a setting, `more` adds to the app's list, and `change` does anything else to the folder. */
 export function app({ dir, commit }, { with: other = {}, widget = {}, knock = {}, more = {}, change = () => {} } = {}) {
-  const all = join(mkdtempSync(join(dir, 'app-')), 'Payload/Detour.app'), values = { DEVELOPMENT_LANGUAGE: 'en', AppIdentifierPrefix: `${SOMEBODY.team}.`, EXECUTABLE_NAME: 'Detour', PRODUCT_NAME: 'Detour', PRODUCT_BUNDLE_IDENTIFIER: APP, MARKETING_VERSION: /^MARKETING_VERSION = (.*)$/m.exec(read('ios/Detour.xcconfig'))[1], CURRENT_PROJECT_VERSION: '12', DETOUR_FRIENDS: '', DETOUR_RIGHTS: other.DETOUR_FRIENDS ? RIGHT : '', DETOUR_MAIL: '', DETOUR_GOOGLE: '', DETOUR_FACEBOOK: '', DETOUR_PLUS: '', DETOUR_HOME: VALUES.HELPER_HOME, DETOUR_KEY: VALUES.HELPER_KEY, DETOUR_RUNNER: VALUES.HELPER_RUNNER, DETOUR_RUNNER_KEY: VALUES.HELPER_RUNNER_KEY, DETOUR_SHARED: 'YES', DETOUR_COMMIT: commit, ...other };
-  put(join(all, 'Info.plist'), list('Detour', values, { DTPlatformName: 'iphoneos', TFInternalTestingOnly: true, ...more }));
-  put(join(all, WIDGETS, 'Info.plist'), list('DetourWidgets', { ...values, EXECUTABLE_NAME: 'DetourWidgets', PRODUCT_NAME: 'DetourWidgets', PRODUCT_BUNDLE_IDENTIFIER: `${APP}.widgets`, ...widget }));
-  put(join(all, KNOCK, 'Info.plist'), list('DetourKnock', { ...values, EXECUTABLE_NAME: 'DetourKnock', PRODUCT_NAME: 'DetourKnock', PRODUCT_BUNDLE_IDENTIFIER: `${APP}.knock`, ...knock }));
+  const all = join(mkdtempSync(join(dir, 'app-')), 'Payload/SweetWalk.app'), values = { DEVELOPMENT_LANGUAGE: 'en', AppIdentifierPrefix: `${SOMEBODY.team}.`, EXECUTABLE_NAME: 'SweetWalk', PRODUCT_NAME: 'SweetWalk', PRODUCT_BUNDLE_IDENTIFIER: APP, MARKETING_VERSION: /^MARKETING_VERSION = (.*)$/m.exec(read('ios/SweetWalk.xcconfig'))[1], CURRENT_PROJECT_VERSION: '12', SWEETWALK_FRIENDS: '', SWEETWALK_RIGHTS: other.SWEETWALK_FRIENDS ? RIGHT : '', SWEETWALK_MAIL: '', SWEETWALK_GOOGLE: '', SWEETWALK_FACEBOOK: '', SWEETWALK_PLUS: '', SWEETWALK_HOME: VALUES.HELPER_HOME, SWEETWALK_KEY: VALUES.HELPER_KEY, SWEETWALK_RUNNER: VALUES.HELPER_RUNNER, SWEETWALK_RUNNER_KEY: VALUES.HELPER_RUNNER_KEY, SWEETWALK_SHARED: 'YES', SWEETWALK_COMMIT: commit, ...other };
+  put(join(all, 'Info.plist'), list('SweetWalk', values, { DTPlatformName: 'iphoneos', TFInternalTestingOnly: true, ...more }));
+  put(join(all, WIDGETS, 'Info.plist'), list('SweetWalkWidgets', { ...values, EXECUTABLE_NAME: 'SweetWalkWidgets', PRODUCT_NAME: 'SweetWalkWidgets', PRODUCT_BUNDLE_IDENTIFIER: `${APP}.widgets`, ...widget }));
+  put(join(all, KNOCK, 'Info.plist'), list('SweetWalkKnock', { ...values, EXECUTABLE_NAME: 'SweetWalkKnock', PRODUCT_NAME: 'SweetWalkKnock', PRODUCT_BUNDLE_IDENTIFIER: `${APP}.knock`, ...knock }));
   // The names for a debugger say Staged.o and somebody's folder. No phone loads them, and Apple takes them out.
-  put(join(all, 'Detour'), program('Sweet Walk\0places\0Outside\0', '/Users/somebody/Staged.o\0PretendWorld\0'));
-  put(join(all, WIDGETS, 'DetourWidgets'), program('WalkCard\0')); put(join(all, KNOCK, 'DetourKnock'), program('Knock\0'));
+  put(join(all, 'SweetWalk'), program('Sweet Walk\0places\0Outside\0', '/Users/somebody/Staged.o\0PretendWorld\0'));
+  put(join(all, WIDGETS, 'SweetWalkWidgets'), program('WalkCard\0')); put(join(all, KNOCK, 'SweetWalkKnock'), program('Knock\0'));
   put(join(all, 'places.json'), read('shared/places.json')); put(join(all, '_CodeSignature/rights'), rights(APP)); for (const [at, id] of [[WIDGETS, 'widgets'], [KNOCK, 'knock']]) put(join(all, at, '_CodeSignature/rights'), rights(`${APP}.${id}`));
   change(all);
   return all;

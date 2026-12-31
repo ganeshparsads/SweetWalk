@@ -35,10 +35,10 @@ alone() { env -i PATH="$work/node/bin:$PATH" HOME="$work/home" TMPDIR="$work/tmp
 git -C "$repo" worktree add --quiet --detach "$work/copy" "$CI_COMMIT"
 cd "$work/copy"
 alone "$work/xcodegen/xcodegen/bin/xcodegen" generate --quiet --spec ios/project.yml
-untouched . "ios/Detour.xcodeproj isn't what ios/project.yml makes. Run npm run project, and commit what it changes."
+untouched . "ios/SweetWalk.xcodeproj isn't what ios/project.yml makes. Run npm run project, and commit what it changes."
 alone HTTPS_PROXY="${HTTPS_PROXY:-}" HTTP_PROXY="${HTTP_PROXY:-}" npm ci --ignore-scripts || stop "The tests' own tools couldn't be fetched."
 alone npm test || stop 'npm test is red, so nothing is released.'
-alone swift test --package-path ios/DetourKit || stop 'swift test is red, so nothing is released.'
+alone swift test --package-path ios/SweetWalkKit || stop 'swift test is red, so nothing is released.'
 cd "$repo"
 untouched . "$changed"
 
@@ -47,10 +47,10 @@ umask 077
 set -o noclobber
 # Friends come only with an address for their letters, and with it come the rights they take: their links open the app, their phones can ring this one, and whoever likes can sign in with Apple.
 with=()
-[ -z "$friends" ] || with=(DETOUR_FRIENDS "$friends" DETOUR_RIGHTS Detour/Friends.entitlements)
-[ -z "$mail" ] || with+=(DETOUR_MAIL "$mail")
-[ -z "$google" ] || with+=(DETOUR_GOOGLE "$google")
-[ -z "$facebook" ] || with+=(DETOUR_FACEBOOK "$facebook")
-[ -z "$plus" ] || with+=(DETOUR_PLUS "$plus")
-printf '%s = %s\n' DETOUR_HOME "$home" DETOUR_KEY "$key" DETOUR_RUNNER "$runner" DETOUR_RUNNER_KEY "$runner_key" DETOUR_SHARED YES DETOUR_COMMIT "$CI_COMMIT" CURRENT_PROJECT_VERSION "$CI_BUILD_NUMBER" ${with[@]+"${with[@]}"} > ios/Local.xcconfig
+[ -z "$friends" ] || with=(SWEETWALK_FRIENDS "$friends" SWEETWALK_RIGHTS SweetWalk/Friends.entitlements)
+[ -z "$mail" ] || with+=(SWEETWALK_MAIL "$mail")
+[ -z "$google" ] || with+=(SWEETWALK_GOOGLE "$google")
+[ -z "$facebook" ] || with+=(SWEETWALK_FACEBOOK "$facebook")
+[ -z "$plus" ] || with+=(SWEETWALK_PLUS "$plus")
+printf '%s = %s\n' SWEETWALK_HOME "$home" SWEETWALK_KEY "$key" SWEETWALK_RUNNER "$runner" SWEETWALK_RUNNER_KEY "$runner_key" SWEETWALK_SHARED YES SWEETWALK_COMMIT "$CI_COMMIT" CURRENT_PROJECT_VERSION "$CI_BUILD_NUMBER" ${with[@]+"${with[@]}"} > ios/Local.xcconfig
 echo "All green. Version $VERSION ($CI_BUILD_NUMBER) may be built from ${CI_COMMIT:0:7}."

@@ -21,12 +21,12 @@ const RESERVED = /(?:^|\.)(?:example|test|invalid|localhost|internal|madeup|evil
 /** Whose websites may be named: who we ask, whose terms apply, and where people order or book. A shop of its own isn't one of them, so a real one shows. */
 const KNOWN = new Set(`adaptionlabs.ai adobe.com amazonaws.com apache.org apple.com astral.sh auth0.com c2pa.org cdla.dev cloudflare.com creativecommons.org doi.org fossgis.de github.com google.com googleapis.com huggingface.co ietf.org inaturalist.org nodejs.org npmjs.org opendatacommons.org openfontlicense.org openfreemap.org openmaptiles.org openstreetmap.org openstreetmap.us
   overturemaps.org purl.org render.com retellai.com schema.org sitemaps.org sweetwalk.app swytchcode.com videolan.org w.org w3.org weather.gov wikidata.org wikimedia.org wikipedia.org wikivoyage.org active.com as.me bibliocommons.com bit.ly bookshop.org cash.app doordash.com eventbrite.com facebook.com fb.me goldbelly.com instagram.com livenation.com lu.ma luma.com opentable.com resy.com square.link square.site squareup.com
-  squareupsandbox.com t.co ticketmaster.com toasttab.com ubereats.com yelp.com`.split(/\s+/));
+  squareupsandbox.com t.co ticketmaster.com toasttab.com ubereats.com yelp.com youtube.com`.split(/\s+/));
 /** Traps in our tests, which look like one of those on purpose. */
 const TRAPS = ['evilsquare.link', 'luckyfold.com', 'mytoasttab.com', 'somebody-else.us', 'toasttab.co', 'a-b-c.trycloudflare.com', 'mac.tail1234.ts.net'];
 const under = (host, all) => { const parts = host.toLowerCase().split('.'); return parts.some((_, i) => all.has(parts.slice(i).join('.'))); }, trap = host => under(host, new Set(TRAPS)), pretend = host => host.split('.').some(part => MADE_UP.test(part));
 /** Numbers that both sides of the tests have to agree on, and the public halves of keys from made-up walks. They open nothing. */
-const VECTORS = /^(?:shared\/(?:call|coach|friends|permit|runner|sealed|trips|yes)\.json|ios\/DetourKit\/Tests\/Fixtures\/stall-[\w.-]+\.json)$/;
+const VECTORS = /^(?:shared\/(?:call|coach|friends|permit|runner|sealed|trips|yes)\.json|ios\/SweetWalkKit\/Tests\/Fixtures\/stall-[\w.-]+\.json)$/;
 
 /** Whether it stands inside a link, where what's before the @ is only a trick to hide where that leads. */
 const inLink = m => /:\/\/[^\s"'<>]*$/.test(m.input.slice(Math.max(0, m.index - 100), m.index));

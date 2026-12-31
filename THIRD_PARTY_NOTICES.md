@@ -6,8 +6,8 @@ Sweet Walk's own code is under the [MIT license](LICENSE). These parts come from
 
 | What | License |
 | --- | --- |
-| Lettering made from Google Sans Flex, copyright 2015 The Google Sans Flex Authors | [SIL Open Font License 1.1](ios/DetourKit/Sources/DetourDesign/Fonts/OFL.txt) |
-| Sounds made from the Versilian Community Sample Library | CC0 1.0. [What each file is](ios/DetourKit/Sources/DetourDesign/Sounds/README.md) |
+| Lettering made from Google Sans Flex, copyright 2015 The Google Sans Flex Authors | [SIL Open Font License 1.1](ios/SweetWalkKit/Sources/SweetWalkDesign/Fonts/OFL.txt) |
+| Sounds made from the Versilian Community Sample Library | CC0 1.0. [What each file is](ios/SweetWalkKit/Sources/SweetWalkDesign/Sounds/README.md) |
 
 ## Used to run it
 

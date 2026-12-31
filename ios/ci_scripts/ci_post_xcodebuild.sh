@@ -14,7 +14,7 @@ set -- "$CI_APP_STORE_SIGNED_APP_PATH"/*.ipa
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 unzip -q "$1" -d "$work"
-look signed "$work/Payload/Detour.app"
+look signed "$work/Payload/SweetWalk.app"
 
 # Testers read this above the build.
 mkdir -p "$repo/ios/TestFlight"

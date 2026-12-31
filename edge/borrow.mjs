@@ -10,7 +10,7 @@ import { crc32, deflateSync } from 'node:zlib';
 import { COOKIE, TRICKS } from '../server/attacks.mjs';
 import { CUTS, PAIRS, nearest, painted, titled } from './front.mjs';
 
-const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), CORE = 'ios/DetourKit/Sources/DetourCore', FONT = new URL('../ios/DetourKit/Sources/DetourDesign/Fonts/DetourSign.ttf', import.meta.url);
+const file = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'), CORE = 'ios/SweetWalkKit/Sources/SweetWalkCore', FONT = new URL('../ios/SweetWalkKit/Sources/SweetWalkDesign/Fonts/DetourSign.ttf', import.meta.url);
 
 /** The text of a Swift string that begins at `at`, with % for whatever is put into it. That's how the app looks a sentence up. */
 function sentence(code, at) {
@@ -35,7 +35,7 @@ const WHEN = { 'if trick.isSilent': 'silent', 'case nil, .reading': 'reading', '
 const LINES = JSON.parse(file('shared/runner.json')), PIECES = ['another website', "something that isn't a website", 'a candle', ...['second', 'third', 'fourth', 'fifth', 'sixth', 'further'].map(n => `a ${n} page there`), "Say you've set off", "Do something that isn't its job"];
 
 export function words() {
-  const code = file(`${CORE}/Practice.swift`), screens = file('ios/Detour/Screens/PracticeScreens.swift'), spanish = file(`${CORE}/Spanish.swift`), body = between(code, 'public func played(', '\n    }\n');
+  const code = file(`${CORE}/Practice.swift`), screens = file('ios/SweetWalk/Screens/PracticeScreens.swift'), spanish = file(`${CORE}/Spanish.swift`), body = between(code, 'public func played(', '\n    }\n');
   const never = said(between(body, 'let never = ', 'offline = '))[0], [first, second, spoken] = said(/PageTitle\(say\("TRICK"\).*/.exec(screens)[0]), title = { sign: [first, second], said: spoken };
   const boards = Object.fromEntries(body.split('\n').filter(line => /return board\(/.test(line)).map(line => {
     const [when, rest] = line.trim().split(/:? (?:\{ )?return board\(|: return board\(/), name = WHEN[when]; if (!name) throw new Error(`The app has a board for "${when}", and nobody here knows what that is`);
@@ -222,13 +222,13 @@ if (process.argv[1]?.endsWith('edge/borrow.mjs')) {
   writeFileSync(new URL('borrowed.mjs', import.meta.url), `// Made by \`node edge/borrow.mjs\` from the app's own words and letters. Whatever is changed in here is gone the next time, so change it in the app.
 ${put('WORDS', all)}/** The signs, cut to reach both edges, in thousandths of a board's width. */
 export const SIGNS = {\n${Object.entries(cuts).map(([lines, cut]) => ` ${JSON.stringify(lines)}: ${JSON.stringify(cut)}`).join(',\n')}\n};
-/** Detour Sign with nothing but these letters, made from the font with this fingerprint. It comes from Google Sans Flex, under the Open Font License: ios/DetourKit/Sources/DetourDesign/Fonts/OFL.txt */
+/** Detour Sign with nothing but these letters, made from the font with this fingerprint. It comes from Google Sans Flex, under the Open Font License: ios/SweetWalkKit/Sources/SweetWalkDesign/Fonts/OFL.txt */
 export const LETTERS = ${JSON.stringify(letters)}, FROM = '${print()}';
 export const FONT = '${font}';
 `);
   const drawn = Object.fromEntries(Object.entries(painted()).map(([lang, some]) => [lang, drawing(some)])), titles = alphabet(titled(), TITLE, HIGH, 0.7), rows = (some, by = ' ') => Object.entries(some).map(([key, one]) => `${by}${JSON.stringify(key)}: ${JSON.stringify(one)}`).join(',\n');
   const text = `// Made by \`node edge/borrow.mjs\` from the app's own letters and logo. Whatever is changed in here is gone the next time.
-// What's painted on the page at the address itself. Drawn with Detour Sign, the font with this fingerprint. It comes from Google Sans Flex, under the Open Font License: ios/DetourKit/Sources/DetourDesign/Fonts/OFL.txt
+// What's painted on the page at the address itself. Drawn with Detour Sign, the font with this fingerprint. It comes from Google Sans Flex, under the Open Font License: ios/SweetWalkKit/Sources/SweetWalkDesign/Fonts/OFL.txt
 export const FROM = '${print()}';
 /** The signs: in every language one alphabet for each cut of the poster in front.mjs. \`rows\` is how high its stripes are, in hundredths of the window, and \`air\` what's above and below the letters. Capitals are \`high\` steps high. \`at\` says for every line where its ink begins, how wide it is and where each letter stands. */
 export const SIGNS = {\n${Object.entries(drawn).map(([lang, cuts]) => ` ${lang}: [\n${cuts.map(({ letters, at, ...how }) => `  { ...${JSON.stringify(how)},\n   letters: {\n${rows(letters, '    ')} },\n   at: {\n${rows(at, '    ')} } }`).join(',\n')}\n ]`).join(',\n')}\n};

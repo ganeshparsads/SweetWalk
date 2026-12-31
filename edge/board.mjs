@@ -1,5 +1,5 @@
 // The page at /try, where anybody can try to trick the helper in a browser: what's on it, how it looks and what it does. The door behind it is in try.mjs.
-// It's the app's two boards about tricks (ios/Detour/Screens/PracticeScreens.swift). What they say, the signs and their letters are taken from the app (borrowed.mjs), and the tricks and the price from the lists the helper plays by.
+// It's the app's two boards about tricks (ios/SweetWalk/Screens/PracticeScreens.swift). What they say, the signs and their letters are taken from the app (borrowed.mjs), and the tricks and the price from the lists the helper plays by.
 import { board as practice } from '../agent/practice.mjs';
 import { safe } from '../server/street.mjs';
 import { FONT, SIGNS, WORDS } from './borrowed.mjs';

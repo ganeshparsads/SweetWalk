@@ -1,33 +1,33 @@
-# npm run project makes Detour.xcodeproj from this. Commit both: Apple builds the one in the repo.
-name: Detour
+# npm run project makes SweetWalk.xcodeproj from this. Commit both: Apple builds the one in the repo.
+name: SweetWalk
 options:
   bundleIdPrefix: app.sweetwalk
   deploymentTarget:
     iOS: "27.0"
 packages:
-  DetourKit:
-    path: DetourKit
+  SweetWalkKit:
+    path: SweetWalkKit
 settings:
   base:
     SWIFT_VERSION: "6.0"
     TARGETED_DEVICE_FAMILY: "1,2"
 configFiles:
-  Debug: Detour.xcconfig
-  Release: Detour.xcconfig
+  Debug: SweetWalk.xcconfig
+  Release: SweetWalk.xcconfig
 targets:
-  Detour:
+  SweetWalk:
     type: application
     platform: iOS
     sources:
-      - Detour
+      - SweetWalk
       - Shared
       # Which of the places a map finds go with what was asked. The small model's test goes by the same file.
       - path: ../shared/places.json
         buildPhase: resources
     dependencies:
-      - package: DetourKit
-      - target: DetourWidgets
-      - target: DetourKnock
+      - package: SweetWalkKit
+      - target: SweetWalkWidgets
+      - target: SweetWalkKnock
     # Has to stay the last step. Apple uploads whatever comes out of here, so a wrong app has to end the build now. On your own Mac it does nothing.
     postBuildScripts:
       - name: Look at what was built
@@ -36,7 +36,7 @@ targets:
         basedOnDependencyAnalysis: false
         showEnvVars: false
     info:
-      path: Detour/Info.plist
+      path: SweetWalk/Info.plist
       properties:
         CFBundleDisplayName: Sweet Walk
         CFBundleName: Sweet Walk
@@ -69,41 +69,41 @@ targets:
         # Lets it talk to a helper on this very network without a certificate, and changes nothing about the internet. The app as Apple gets it is tried out with one on the same Mac (npm run test:released).
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
-        DetourHome: $(DETOUR_HOME)
-        DetourKey: $(DETOUR_KEY)
-        DetourRunner: $(DETOUR_RUNNER)
-        DetourRunnerKey: $(DETOUR_RUNNER_KEY)
-        DetourFriends: $(DETOUR_FRIENDS)
-        # Where in the keychain the app leaves the names beside the bells: in the place of its own that DetourKnock has. Apple's number for the team comes first, and only Xcode knows that.
-        DetourKnock: $(AppIdentifierPrefix)app.sweetwalk.ios.knock
+        SweetWalkHome: $(SWEETWALK_HOME)
+        SweetWalkKey: $(SWEETWALK_KEY)
+        SweetWalkRunner: $(SWEETWALK_RUNNER)
+        SweetWalkRunnerKey: $(SWEETWALK_RUNNER_KEY)
+        SweetWalkFriends: $(SWEETWALK_FRIENDS)
+        # Where in the keychain the app leaves the names beside the bells: in the place of its own that SweetWalkKnock has. Apple's number for the team comes first, and only Xcode knows that.
+        SweetWalkKnock: $(AppIdentifierPrefix)app.sweetwalk.ios.knock
         # The very setting that signs it with its rights, so a copy knows whether it may ask Apple who somebody is.
-        DetourRights: $(DETOUR_RIGHTS)
+        SweetWalkRights: $(SWEETWALK_RIGHTS)
         # The ways back from Google's and Facebook's pages into this copy. iOS closes such a page only for the address it was opened with, so neither has to be among those above, and nothing outside can open the app by one.
-        DetourGoogle: $(DETOUR_GOOGLE)
-        DetourFacebook: $(DETOUR_FACEBOOK)
-        DetourMail: $(DETOUR_MAIL)
-        DetourPlus: $(DETOUR_PLUS)
-        DetourShared: $(DETOUR_SHARED)
-        DetourCommit: $(DETOUR_COMMIT)
+        SweetWalkGoogle: $(SWEETWALK_GOOGLE)
+        SweetWalkFacebook: $(SWEETWALK_FACEBOOK)
+        SweetWalkMail: $(SWEETWALK_MAIL)
+        SweetWalkPlus: $(SWEETWALK_PLUS)
+        SweetWalkShared: $(SWEETWALK_SHARED)
+        SweetWalkCommit: $(SWEETWALK_COMMIT)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        # What friends and signing in take, and nothing else is ever asked for: a friend's link opens it right from a message, a friend's phone can ring this one and DetourKnock finds the names beside the bells, and whoever likes can sign in with Apple. Only a copy with a real address for friends asks for any of it.
-        CODE_SIGN_ENTITLEMENTS: $(DETOUR_RIGHTS)
+        # What friends and signing in take, and nothing else is ever asked for: a friend's link opens it right from a message, a friend's phone can ring this one and SweetWalkKnock finds the names beside the bells, and whoever likes can sign in with Apple. Only a copy with a real address for friends asks for any of it.
+        CODE_SIGN_ENTITLEMENTS: $(SWEETWALK_RIGHTS)
       configs:
         # Only a copy for trying things out can have its helper on the same network, so only that one ever asks for it. inside.py stops a release that does.
         Debug:
           GENERATE_INFOPLIST_FILE: YES
           INFOPLIST_KEY_NSLocalNetworkUsageDescription: To reach your helper, if it's on this network. Sweet Walk talks to nothing else on your network.
-  DetourWidgets:
+  SweetWalkWidgets:
     type: app-extension
     platform: iOS
-    sources: [DetourWidgets, Shared]
+    sources: [SweetWalkWidgets, Shared]
     dependencies:
-      - package: DetourKit
+      - package: SweetWalkKit
     info:
-      path: DetourWidgets/Info.plist
+      path: SweetWalkWidgets/Info.plist
       properties:
         CFBundleDisplayName: Sweet Walk
         CFBundleName: Sweet Walk
@@ -115,15 +115,15 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios.widgets
   # Opens what a friend's phone has sent and says it in our own words, before iOS shows anything. It asks for no right of its own, so all it has is one small place in the keychain. It takes the rules along and nothing that draws.
-  DetourKnock:
+  SweetWalkKnock:
     type: app-extension
     platform: iOS
-    sources: [DetourKnock]
+    sources: [SweetWalkKnock]
     dependencies:
-      - package: DetourKit
-        product: DetourCore
+      - package: SweetWalkKit
+        product: SweetWalkCore
     info:
-      path: DetourKnock/Info.plist
+      path: SweetWalkKnock/Info.plist
       properties:
         CFBundleDisplayName: Sweet Walk
         CFBundleName: Sweet Walk
@@ -131,42 +131,42 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.usernotifications.service
-          NSExtensionPrincipalClass: DetourKnock.Knock
+          NSExtensionPrincipalClass: SweetWalkKnock.Knock
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.sweetwalk.ios.knock
-  DetourTests:
+  SweetWalkTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - DetourTests
+      - SweetWalkTests
       - Journeys
       # A shop on this very Mac, for the tests about paying. It's Apple's own way to try that out, and nobody is ever charged by it. No app has this file in it.
       - path: Shop.storekit
         buildPhase: resources
     dependencies:
-      - target: Detour
+      - target: SweetWalk
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
-  DetourUITests:
+  SweetWalkUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [DetourUITests, Journeys]
+    sources: [SweetWalkUITests, Journeys]
     dependencies:
-      - target: Detour
+      - target: SweetWalk
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
 schemes:
-  Detour:
+  SweetWalk:
     build:
       targets:
-        Detour: all
-        DetourTests: [test]
-        DetourUITests: [test]
+        SweetWalk: all
+        SweetWalkTests: [test]
+        SweetWalkUITests: [test]
     test:
-      targets: [DetourTests, DetourUITests]
+      targets: [SweetWalkTests, SweetWalkUITests]
       # Without VoiceOver or a touch test the app doesn't say what's on its screen, and some logic tests press buttons by their names.
       commandLineArguments:
         "-ApplicationAccessibilityEnabled '<true/>'": true
@@ -175,13 +175,13 @@ schemes:
   Released:
     build:
       targets:
-        Detour: all
-        DetourUITests: [test]
+        SweetWalk: all
+        SweetWalkUITests: [test]
     run:
       config: Release
     test:
       config: Release
-      targets: [DetourUITests]
+      targets: [SweetWalkUITests]
       # Somebody who's being a person in here (test/hands.mjs) can take an hour, and Xcode would film all of it.
       captureScreenshotsAutomatically: false
       preferredScreenCaptureFormat: screenshots

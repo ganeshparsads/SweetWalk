@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
-const app = new URL('../ios/Detour/', import.meta.url), files = readdirSync(app, { recursive: true }).filter(f => f.endsWith('.swift') && !f.startsWith('Debug/')).map(f => [f, readFileSync(new URL(f, app), 'utf8').replace(/^\s*\/\/.*$/gm, '')]);
+const app = new URL('../ios/SweetWalk/', import.meta.url), files = readdirSync(app, { recursive: true }).filter(f => f.endsWith('.swift') && !f.startsWith('Debug/')).map(f => [f, readFileSync(new URL(f, app), 'utf8').replace(/^\s*\/\/.*$/gm, '')]);
 const where = wanted => files.flatMap(([f, code]) => [...code.matchAll(wanted)].map(m => [f, m[1] ?? m[0]])), code = f => files.find(([name]) => name === f)[1];
 /** From an opening brace to the one that closes it. */
 const block = (text, from) => { let depth = 0, i = text.indexOf('{', from); const start = i; do depth += { '{': 1, '}': -1 }[text[i]] ?? 0; while (depth && ++i < text.length); return [start, i]; };

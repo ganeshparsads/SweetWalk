@@ -1,0 +1,25 @@
+// Empty unless Local.xcconfig sets them. That file holds signing and the team's own computer, and is never committed.
+SWEETWALK_HOME =
+SWEETWALK_KEY =
+SWEETWALK_RUNNER =
+SWEETWALK_RUNNER_KEY =
+SWEETWALK_SHARED =
+// Where the letters between friends lie. Without it there are no friends in the app. With a real address, and not one at home, SWEETWALK_RIGHTS is SweetWalk/Friends.entitlements.
+// Those rights let a friend's link open the app, and whoever likes sign in with Apple or put their walks in Apple Health. Without them the app offers none of it.
+SWEETWALK_FRIENDS =
+SWEETWALK_RIGHTS =
+// The ways back from Google's and Facebook's pages about signing in, which are addresses of the app made from our numbers there: com.googleusercontent.apps.123456789012-abc and fb123456789012. The server has the numbers themselves, and only where the two belong together is there a button. Empty means there's none.
+SWEETWALK_GOOGLE =
+SWEETWALK_FACEBOOK =
+// The mail address where people can write to us. Everybody who has the app sees it, and without it the app says nothing about that.
+SWEETWALK_MAIL =
+// What Apple sells in the app, by the name it has at App Store Connect. Without it nothing is sold and no board says anything about money.
+SWEETWALK_PLUS =
+// The address the app keeps for good. Only the copy that an app for the App Store is made in has it (docs/releasing.md), and there a release build that isn't fit for Apple doesn't get done.
+SWEETWALK_FINAL =
+// The commit a release was made from. Only the release fills it in.
+SWEETWALK_COMMIT =
+// The version is raised here. A release gets its number from Apple, and docs/releasing.md says which ones are taken.
+MARKETING_VERSION = 0.3.1
+CURRENT_PROJECT_VERSION = 1
+#include? "Local.xcconfig"

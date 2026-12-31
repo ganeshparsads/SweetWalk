@@ -12,7 +12,7 @@ import { obedient } from './obedient.mjs';
 import { ANOTHER, PURSE, TRIP, go } from './world.mjs';
 
 const HOUR = 3600_000;
-/** What the app does with a yes once somebody has left: it says that they have, and a helper that doesn't know the trip hears it again, with the same yes. When nobody answers, it asks again. See `ask` in ios/DetourKit/Sources/DetourCore/Run.swift. */
+/** What the app does with a yes once somebody has left: it says that they have, and a helper that doesn't know the trip hears it again, with the same yes. When nobody answers, it asks again. See `ask` in ios/SweetWalkKit/Sources/SweetWalkCore/Run.swift. */
 async function walk({ ask }, { order, seat, told }) {
   for (let n = 0; n < 300; n++) {
     const say = !told || told.state === 'none' ? order ?? seat : seat && !told.booking?.number && ['none', undefined].includes(told.booking?.state) && told.state === 'back' ? seat : told.order.state === 'waiting' ? off : told.state === 'out' ? news : null; if (!say) return told;
